@@ -4,7 +4,7 @@
 
 ## Run locally
 
-Open `index.html`, or serve the folder with `python3 -m http.server 8080`. Open `guest-links.html` for the host-side link generator. The decorative artwork is embedded in the HTML files. Keep the photos folder beside index.html to load the main portrait and gallery. No dependencies or build step required.
+Open `index.html`, or serve the folder with `python3 -m http.server 8080`. Open `guest-links.html` for the host-side link generator. The invitation uses generated Angkorian temple artwork from the art folder and original wedding photos from the photos folder. Keep both folders beside index.html. No dependencies or build step required.
 
 ## Customize
 
