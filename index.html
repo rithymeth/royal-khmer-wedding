@@ -752,10 +752,22 @@ body.motion-off .scene:before{animation:none!important;opacity:0!important}
 #program .ceremony-timeline .event{border-color:#dda1b2;border-radius:14px;background:linear-gradient(145deg,#fffafb,#fff3f6);box-shadow:0 4px 12px #68172f0e}
 #program .ceremony-timeline .event b{color:#68172f}
 #program.visible .event{animation:eventArrive .58s calc(.12s + var(--step,0)*.38s) var(--ease) both}
-#program.visible .event .event-time{opacity:0;animation:programTextIn .4s calc(.34s + var(--step,0)*.38s) var(--ease) both}
-#program.visible .event b{opacity:0;animation:programTextIn .42s calc(.5s + var(--step,0)*.38s) var(--ease) both}
-@keyframes programTextIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){#program.visible .event,#program.visible .event .event-time,#program.visible .event b{animation:none!important;opacity:1!important;transform:none!important}}
+</style>
+<style>
+/* Paired cherry silk curtains replace the flat canopy header. */
+.cover-panel>.silk-canopy{display:block!important;height:clamp(210px,54vw,340px)!important;background:none!important;overflow:visible!important;z-index:2}
+.cover-panel>.silk-canopy .canopy-side{display:none!important}
+.cover-panel>.silk-canopy:before,.cover-panel>.silk-canopy:after{content:'';position:absolute;top:0;width:58%;height:100%;pointer-events:none;background:url("art/cherry-curtain-corner.png") center top/100% 100% no-repeat;opacity:.5;filter:drop-shadow(0 3px 8px #3f071a40)}
+.cover-panel>.silk-canopy:before{left:-2%;animation:curtainLeftIn .95s cubic-bezier(.2,.72,.25,1) both,curtainGleam 7s 1s ease-in-out infinite}
+.cover-panel>.silk-canopy:after{right:-2%;transform:scaleX(-1);animation:curtainRightIn .95s cubic-bezier(.2,.72,.25,1) both,curtainGleam 7s 1s ease-in-out infinite}
+@keyframes curtainLeftIn{from{opacity:0;transform:translate(-12px,-10px)}to{opacity:.5;transform:translate(0,0)}}
+@keyframes curtainRightIn{from{opacity:0;transform:translate(12px,-10px) scaleX(-1)}to{opacity:.5;transform:scaleX(-1)}}
+@keyframes curtainGleam{0%,100%{filter:drop-shadow(0 3px 8px #3f071a40)}50%{filter:brightness(1.045) drop-shadow(0 4px 13px #f4cd7755)}}
+body.motion-off .cover-panel>.silk-canopy:before,body.motion-off .cover-panel>.silk-canopy:after{animation:none!important;opacity:.5!important}
+@media(max-height:690px){.cover-panel>.silk-canopy{height:205px!important}}
+@media(prefers-reduced-motion:reduce){.cover-panel>.silk-canopy:before,.cover-panel>.silk-canopy:after{animation:none!important;opacity:.5!important}}
+body.motion-off #program .event-time,body.motion-off #program .event b{opacity:1!important;transform:none!important}
 </style>
 </head>
 <body>
@@ -1141,4 +1153,36 @@ v15Garden.addEventListener('pointerdown',e=>{if(reduced||document.hidden||e.butt
 function v15Clear(){if(reduced||document.hidden)v15Pool.replaceChildren()};$$('[data-motion-toggle]').forEach(b=>b.addEventListener('click',v15Clear));systemMotion.addEventListener('change',v15Clear);document.addEventListener('visibilitychange',v15Clear);
 
 
+</script><script>
+(()=>{
+  const section=document.querySelector('#program');
+  if(!section)return;
+  const rows=[...section.querySelectorAll('.ceremony-timeline .event')];
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!rows.length||reduced||document.body.classList.contains('motion-off')||!('IntersectionObserver'in window)||!Element.prototype.animate)return;
+  const queue=[];
+  let running=false;
+  rows.forEach(row=>row.querySelectorAll('.event-time,b').forEach(node=>{node.style.opacity='0';node.style.transform='translateY(7px)'}));
+  const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+  const observer=new IntersectionObserver(entries=>{
+    entries.filter(entry=>entry.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top).forEach(entry=>{observer.unobserve(entry.target);queue.push(entry.target)});
+    revealNext();
+  },{threshold:.28,rootMargin:'0px 0px -8% 0px'});
+  rows.forEach(row=>observer.observe(row));
+  async function revealNext(){
+    if(running)return;
+    running=true;
+    while(queue.length){
+      const row=queue.shift();
+      for(const node of row.querySelectorAll('.event-time,b')){
+        const motion=node.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:380,easing:'cubic-bezier(.2,.7,.25,1)',fill:'both'});
+        await motion.finished.catch(()=>{});
+        node.style.opacity='1';node.style.transform='none';motion.cancel();
+        await wait(110);
+      }
+      await wait(110);
+    }
+    running=false;
+  }
+})();
 </script></body></html>
