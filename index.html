@@ -40,7 +40,7 @@
 @media(prefers-reduced-motion:reduce){.cover.unsealing .cover-panel:before{display:none}.invitation-open .hero{animation:none}.button:after{display:none}}
 
 /* V5: original generated decorative artwork. Assets embedded for portable offline preview. */
-:root{--silk:url("art/sandstone.webp");--frame:url("art/khmer-gold-portrait-frame.webp");--corner:url("art/naga-corner.webp");--border:url("art/carved-lintel.webp");--rail:url("art/pilaster.webp");--seal:url("art/temple-seal.webp");--butterfly:url("art/bronze-butterfly.webp")}
+:root{--silk:url("art/cherry-gold-brocade.webp");--frame:url("art/khmer-gold-portrait-frame.webp");--corner:url("art/naga-corner.webp");--border:url("art/carved-lintel.webp");--rail:url("art/pilaster.webp");--seal:url("art/jasmine-rosette.webp");--butterfly:url("art/bronze-butterfly.webp")}
 .page,.cover-panel{background-image:linear-gradient(90deg,#53311950,transparent 17%,transparent 83%,#53311950),linear-gradient(#7b4b2c44,#7b4b2c44),var(--silk);background-size:100% 100%,100% 100%,660px 660px;background-repeat:no-repeat,no-repeat,repeat;background-color:#a67a4e}
 .cover-panel{background-size:100% 100%,100% 100%,660px 660px;box-shadow:0 0 80px #241407aa,inset 0 0 100px #4b271b88}
 .page:before,.cover-panel:after{opacity:.10}.goldtext{color:#ffe7a9;text-shadow:0 2px 3px #341d0d,0 0 18px #f3cf7760}.eyebrow{color:#fff0c8;text-shadow:0 1px 3px #593319}
@@ -566,10 +566,12 @@ body{background:#241b16}
 body,.cover{background:#290e19}
 .page{
   background-color:var(--cherry-deep);
-  background-image:linear-gradient(90deg,#320c1beb,transparent 17%,transparent 83%,#320c1beb),
-                   linear-gradient(#66132ae8,#4c1126e8),var(--silk);
+  background-image:linear-gradient(90deg,#320c1ba8,transparent 17%,transparent 83%,#320c1ba8),
+                   linear-gradient(#54132975,#54132975),var(--silk);
+  background-size:100% 100%,100% 100%,680px 680px;
+  background-repeat:no-repeat,no-repeat,repeat;
 }
-.cover-panel{background-image:linear-gradient(180deg,#3a0f1c5c,#420e1fa8 47%,#3a0e1ed6),var(--silk);background-size:100% 100%,560px 560px;background-repeat:no-repeat,repeat}
+.cover-panel{background-image:linear-gradient(180deg,#54132930,#54132960 47%,#320c1b9c),var(--silk);background-size:100% 100%,620px 620px;background-repeat:no-repeat,repeat;box-shadow:inset 0 0 0 1px #e5c379,inset 0 0 48px #320c1b62}
 .hero:before{background-image:linear-gradient(180deg,#420f2490,#54132990 63%,transparent),var(--palace)}
 .cover-panel .cover-names,.cover-panel #cover-title,.cover-panel>.eyebrow,
 .hero .names,.goldtext,.eyebrow,.cover-panel .cover-note,.gallery-count{color:#fff}
@@ -675,6 +677,12 @@ body.motion-off .invitation-open .ring-divider .ring-pair{animation:none}
 .venue-card .map-placeholder{background:linear-gradient(145deg,#fff,#f7e8ed)!important}
 .blessing-card{background:linear-gradient(150deg,#7e1a36 0%,#531329 58%,#320c1b 100%)!important}
 .portrait-shell:after{filter:drop-shadow(0 5px 7px #210913a8)!important}
+.orn{display:none!important}
+.cover-panel>.palace-emblem{background-image:none!important}
+.seal{background:var(--seal) center/contain no-repeat!important}
+.cover-date{margin:2px 0 6px;padding:4px 16px;color:#f5d88f;font-size:clamp(12px,3.6vw,15px);border-block:1px solid #dfbd7a80;text-shadow:0 1px 3px #250a14;letter-spacing:.025em}
+.cover-panel>.flower-flourish{display:flex!important;margin:5px auto 0;gap:9px}
+.cover-panel>.flower-flourish .bloom{width:27px;height:27px}
 .gallery .photo-card.selected .gallery-frame{animation:galleryReveal .78s cubic-bezier(.2,.7,.25,1) both}
 @keyframes galleryReveal{0%{opacity:.72;filter:brightness(.82);transform:translateY(9px) scale(.985)}60%{opacity:1;filter:brightness(1.08)}100%{opacity:1;filter:none;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.gallery .photo-card.selected .gallery-frame{animation:none!important}}
@@ -904,6 +912,7 @@ let v14SlideDirection=1;let lightIndex=0;function showLight(i){lightIndex=(i+pho
 let swipeStart=null;$('#lightboxPhoto').addEventListener('touchstart',e=>{swipeStart={x:e.changedTouches[0].clientX,y:e.changedTouches[0].clientY}},{passive:true});$('#lightboxPhoto').addEventListener('touchend',e=>{if(!swipeStart)return;const dx=e.changedTouches[0].clientX-swipeStart.x,dy=e.changedTouches[0].clientY-swipeStart.y;swipeStart=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4)showLight(lightIndex+(dx<0?1:-1))},{passive:true});$('#lightbox').addEventListener('close',()=>{document.body.classList.remove('lightbox-open')});
 {for(let i=0;i<6;i++){const petal=document.createElement('div');petal.className='mote petal';petal.style.cssText=`--x:${i%2?86+(i%4):8+(i%3)*4}%;--dur:${12+i%5*2}s;--delay:-${i*2.7}s;--sway:${i%2?-44:42}px;--size:${8+i%4*2}px`;$('#effects').append(petal)}}
 const date=WEDDING.dateISO?new Date(WEDDING.dateISO):null;if(date&&!isNaN(+date)){$('#weddingDate').textContent=new Intl.DateTimeFormat('km-KH',{dateStyle:'full',timeZone:'Asia/Phnom_Penh'}).format(date);$('#calendar').disabled=false;function count(){let n=Math.max(0,Math.floor((date-Date.now())/1000));$('#days').textContent=Math.floor(n/86400);$('#hours').textContent=String(Math.floor(n/3600)%24).padStart(2,'0');$('#minutes').textContent=String(Math.floor(n/60)%60).padStart(2,'0');$('#seconds').textContent=String(n%60).padStart(2,'0');$('#countNote').textContent=n>0?'រាប់ថយក្រោយដល់ថ្ងៃមង្គលការ':'កាលបរិច្ឆេទមង្គលការបានមកដល់ ឬកន្លងផុតហើយ'}count();setInterval(count,1000);$('#calendar').onclick=()=>{const fmt=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');const esc=s=>s.replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/[,;]/g,m=>'\\'+m);const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Royal Khmer Wedding//Invitation//KM','BEGIN:VEVENT','UID:'+fmt(date)+'@royal-khmer-wedding','DTSTAMP:'+fmt(new Date()),'DTSTART:'+fmt(date),'SUMMARY:'+esc('Wedding: '+WEDDING.groomEnglish+' & '+WEDDING.brideEnglish),'LOCATION:'+esc(WEDDING.venue+', '+WEDDING.venueAddress),'END:VEVENT','END:VCALENDAR'].join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='wedding.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}}
+if(WEDDING.dateISO){const openingDate=new Date(WEDDING.dateISO);if(!isNaN(+openingDate)){const coverDate=document.createElement('p');coverDate.id='coverDate';coverDate.className='cover-date';coverDate.textContent=new Intl.DateTimeFormat('km-KH',{dateStyle:'full',timeZone:'Asia/Phnom_Penh'}).format(openingDate);$('.cover-names').after(coverDate)}}
 if(WEDDING.mapURL){
   try{
     const map=new URL(WEDDING.mapURL);
