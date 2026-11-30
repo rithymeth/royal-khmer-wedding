@@ -493,41 +493,52 @@ body.v14-lite .v15-garden-flares i:nth-child(3){display:none;}
 @media(prefers-reduced-motion:reduce){.v15-garden *, .names.v15-live>*{animation:none!important;}.v15-ripple-pool{display:none!important;}}
 
 
-/* Version 16: an opt-in, viewport-gated evening blessing using the shared garden artwork. */
-.v16-blessing{position:relative;isolation:isolate;contain:paint;overflow:hidden;margin:36px auto 28px;min-height:480px;aspect-ratio:2/3;border-radius:46% 46% 18px 18px / 10% 10% 18px 18px;background:#171d28;border:1px solid #dfba74;box-shadow:0 0 0 3px #9a7139,0 0 0 4px #f5d697,0 16px 30px #291a13a0;color:#fff2d4;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:33px 16px 18px;text-align:center;}
-.v16-sky,.v16-night-art,.v16-night-haze,.v16-stars,.v16-fireworks{position:absolute;inset:0;pointer-events:none;}
-.v16-sky{z-index:-1;overflow:hidden;background:#222332;}
-.v16-night-art{background-image:var(--royal-garden);background-size:cover;background-position:center;filter:brightness(.48) saturate(.66) hue-rotate(5deg);transform:scale(1.02);}
-.v16-night-haze{background:linear-gradient(180deg,#1c2039b0,#202b466e 32%,#312b3f18 60%,#25233325 73%,#151a23e8);}
-.v16-moon{position:absolute;top:13%;right:21%;width:24px;height:24px;border-radius:50%;background:#ffecc7;box-shadow:0 0 18px 5px #ffe4b344,0 0 54px 20px #e5cf9526;opacity:.83;}
-.v16-stars i{position:absolute;width:2px;height:2px;background:#ffedc7;border-radius:50%;box-shadow:0 0 7px #ffe8a0;opacity:.65;}
-.v16-stars i:nth-child(1){left:27%;top:11%}.v16-stars i:nth-child(2){left:37%;top:17%}.v16-stars i:nth-child(3){left:65%;top:9%}.v16-stars i:nth-child(4){left:54%;top:15%}.v16-stars i:nth-child(5){left:21%;top:31%}.v16-stars i:nth-child(6){left:80%;top:36%}.v16-stars i:nth-child(7){left:67%;top:29%}.v16-stars i:nth-child(8){left:38%;top:42%}
-.v16-water{position:absolute;inset:67% 10% 0;background:repeating-linear-gradient(179deg,transparent 0 11px,#eec77d38 12px,transparent 14px 21px);mask-image:radial-gradient(ellipse at center,#000,transparent 72%);opacity:.26;}
-.v16-float{position:absolute;left:var(--lx);top:var(--ly);width:var(--ls);max-width:30%;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 4px #171a23);opacity:.85;}
-.v16-float svg{display:block;width:100%;overflow:visible;position:relative;}
-.v16-glow{position:absolute;inset:-30% -20% -18%;background:radial-gradient(ellipse,#ffce6d70,transparent 67%);opacity:.28;transition:opacity 1s ease;}
-.v16-blessing.is-lit .v16-glow{opacity:1;}.v16-blessing.is-lit .v16-float{opacity:1;}.v16-blessing.is-lit .v16-reflect{opacity:.8;}.v16-flame{opacity:.5;transition:opacity 1s ease;}.v16-blessing.is-lit .v16-flame{opacity:1;}
-.v16-copy{width:100%;padding:5px 9px 13px;background:linear-gradient(180deg,#1b1d2bc2,#232637a8 75%,transparent);border-radius:16px;text-shadow:0 1px 5px #131821;}
-.v16-emblem{width:38px;height:38px;color:#f3c877;filter:drop-shadow(0 1px 3px #1d1c20);display:block;margin:0 auto 6px;}
-.v16-kicker{font-size:11px;letter-spacing:.02em;color:#f5d49b;margin:0 0 7px;}
-.v16-copy h3{font-family:var(--display);font-weight:400;font-size:clamp(18px,4.8vw,24px);line-height:1.85;margin:0 0 10px;color:#fff0c6;overflow-wrap:anywhere;}
-.v16-copy>p:not(.v16-kicker){font-size:clamp(12px,3.4vw,14px);line-height:1.95;margin:0 auto;max-width:260px;color:#fff6e6;}
-.v16-rule{display:block;width:96px;height:1px;background:linear-gradient(90deg,transparent,#e8c489,transparent);margin:12px auto 0;}
-.v16-action{width:100%;position:relative;z-index:1;margin-top:130px;}
-.v16-light-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;width:min(100%,238px);border:1px solid #ffe5b0;border-radius:100px;background:linear-gradient(150deg,#fff0c5,#ecc47d 45%,#c5964d);box-shadow:0 4px 16px #141c23a0,inset 0 1px 1px #fff9e1;font:600 13px/1.7 var(--body);padding:10px 14px;color:#4b321f;cursor:pointer;transition:transform .2s,box-shadow .2s;}
-.v16-light-button svg{width:17px;height:17px;flex:none;}.v16-light-button:hover{box-shadow:0 4px 20px #ffd28355,inset 0 1px 1px #fff9e1;}.v16-light-button:active{transform:scale(.97);}.v16-light-button:focus-visible{outline:3px solid #fff4ce;outline-offset:4px;}
-#blessingStatus{font-size:11px;line-height:1.8;color:#fff0d3;min-height:40px;margin:9px auto 0;max-width:250px;}
-.v16-live .v16-float{animation:v16Float 6s var(--ld) ease-in-out infinite alternate;}.v16-live .v16-water{animation:v16Water 8s ease-in-out infinite alternate;}.v16-live.is-lit .v16-glow{animation:v16Glow 5s ease-in-out infinite alternate;}
-@keyframes v16Float{from{transform:translate(-50%,-50%) rotate(-2deg)}to{transform:translate(-50%,calc(-50% - 6px)) rotate(2deg)}}
-@keyframes v16Water{from{opacity:.18;transform:translateX(-2%)}to{opacity:.4;transform:translateX(2%)}}
-@keyframes v16Glow{from{opacity:.68}to{opacity:1}}
-.v16-spark{position:absolute;left:var(--sx);top:var(--sy);width:3px;height:3px;border-radius:50%;background:#ffe6a7;box-shadow:0 0 6px #ffc46d;opacity:0;animation:v16Burst 2.45s var(--sd) cubic-bezier(.16,.58,.25,1) both;}
-@keyframes v16Burst{0%{transform:translate(0,0) scale(.25);opacity:0}18%{opacity:.75}70%{opacity:.5}100%{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
-.v16-spark:after{content:'';position:absolute;right:0;top:1px;width:9px;height:1px;background:linear-gradient(90deg,transparent,#ffe2a4);transform-origin:right center;transform:rotate(var(--angle));opacity:.7;}
-body.page-paused .v16-blessing *{animation-play-state:paused!important;}body.motion-off .v16-fireworks{display:none;}body.motion-off .v16-float{transform:translate(-50%,-50%)!important;}
+.blessing-card{
+  position:relative;
+  display:grid;
+  justify-items:center;
+  align-content:end;
+  min-height:clamp(300px,91vw,420px);
+  margin:24px auto 28px;
+  padding:clamp(19px,6vw,34px);
+  border:1px solid #d6ae74;
+  border-radius:16px;
+  background:
+    linear-gradient(180deg,#230b180a 0%,#230b183d 38%,#360d20de 71%,#320c1b 100%),
+    var(--temple-night) center 65%/cover no-repeat #320c1b;
+  box-shadow:0 12px 28px #260e186e;
+  text-align:center;
+  color:#fff;
+}
+.blessing-card:before{
+  content:'';
+  position:absolute;
+  inset:6px;
+  border:1px solid #e6c08b61;
+  border-radius:10px;
+  pointer-events:none;
+}
+.blessing-flower{
+  display:block;
+  width:clamp(34px,10vw,47px);
+  height:auto;
+  margin:0 auto .5rem;
+  filter:drop-shadow(0 2px 4px #260a18);
+}
+.blessing-card h3{
+  margin:0 0 .4rem;
+  font-size:clamp(17px,4.8vw,23px);
+  line-height:1.85;
+  text-wrap:balance;
+}
+.blessing-card p{
+  max-width:25em;
+  color:#fff6ee;
+  font-size:clamp(13px,3.7vw,16px);
+  line-height:1.9;
+  text-wrap:balance;
+}
 .scene>h2.goldtext{line-height:1.85;text-wrap:balance;}.paper h3{line-height:1.85;}
-@media(max-width:355px){.v16-blessing{min-height:440px;padding:25px 10px 13px;}.v16-copy{padding:4px 4px 10px;}.v16-copy h3{font-size:17px;}.v16-action{margin-top:105px;}.v16-light-button{font-size:12px;}.v16-float{max-width:28%;}}
-@media(prefers-reduced-motion:reduce){.v16-fireworks{display:none!important;}.v16-blessing *{animation:none!important;transition:none!important;}}
 
 /* Ancient Khmer temple artwork. */
 :root{--temple-night:url("art/temple-by-night.webp");--temple-crest:url("art/temple-crest.webp");--temple-column:url("art/door-colonnette.webp")}
@@ -543,8 +554,6 @@ body{background:#241b16}
 .program-ornament{height:auto;max-height:87px;object-fit:contain}
 .v15-garden-art,.v15-pond-reflection{background-size:cover}
 .v15-garden .v15-garden-silk{height:50%;width:15%;top:0;background:var(--temple-column) center top/contain no-repeat;clip-path:none;opacity:.85;animation:none}
-.v16-night-art{background-image:var(--temple-night);filter:brightness(.85)}
-.v16-night-haze{background:linear-gradient(180deg,#18223350,#1a263318 60%,#131e2866)}
 .venue-card .map-placeholder{background:linear-gradient(#25170e99,#2b1d14a0),var(--palace) center 40%/cover}
 /* Cherry and white palette with sandstone relief. */
 :root{
@@ -581,16 +590,16 @@ body,.cover{background:#290e19}
   background:var(--cherry-deep);color:#fff;border-color:#dfadc0;
 }
 .ceremony-timeline:before,.timeline-trace{background:#cb829c}
-.button,.v16-light-button{background:var(--cherry);color:#fff;border-color:#f1cbd8}
+.button{background:var(--cherry);color:#fff;border-color:#f1cbd8}
 .cover-panel #open,.nav a.active{
   background:#fff;color:var(--cherry-deep);border-color:#fff;
   box-shadow:0 4px 14px #320c1b68;
 }
 .nav a:not(.active){color:#fff}
 .v15-garden-caption{background:#fffffff2;color:var(--cherry-shadow);border-color:#e0aabf}
-.v16-copy{background:linear-gradient(#380e20e8,#380e2096,transparent)}
 .progress,.story-rail span{background:#f3bed3}
 :focus-visible,.nav a:focus-visible,.fx-toggle:focus-visible,.music:focus-visible{outline-color:#fff}
+#home:focus,#home:focus-visible{outline:none}
 
 /* Preserve the entire photograph in cards, thumbnails and full-screen playback. */
 .gallery{align-items:flex-start;overflow-y:hidden}
@@ -710,7 +719,11 @@ body.motion-off .invitation-open .ring-divider .ring-pair{animation:none}
   </div>
 </section>
 </article><div class="chapter-divider" aria-hidden="true"><i><svg class="v13-bloom divider-bloom" aria-hidden="true" viewBox="0 0 100 82"><image class="v13-petal" href="art/jasmine-rosette.webp" x="6" y="1" width="88" height="80"/></svg></i></div></section><section class="scene reveal" id="venueSection"><svg class="orn" aria-hidden="true"><use href="#crest"/></svg><h2 class="goldtext">ទីតាំងប្រារព្ធពិធី</h2><div class="eyebrow">Wedding location</div><article class="paper venue-card"><div class="map-placeholder" data-venue-pending aria-hidden="true"><div class="pin">♧</div><p>ទីតាំងនឹងបញ្ជាក់</p></div><h3 id="venue" lang="en">Lov Koemseng Restaurant (Building A)</h3><p lang="en">Stoeng Sen City, Kampong Thom Province</p><p data-venue-pending>ព័ត៌មានទីតាំងលម្អិតនឹងជូនដំណឹងពេលក្រោយ</p><a class="button hidden" id="mapLink" target="_blank" rel="noopener noreferrer">ស្វែងរកទីតាំងលើផែនទី</a><button class="button outline" id="mapDisabled" data-venue-pending disabled>ផែនទីមិនទាន់បញ្ជាក់</button><button class="button outline" id="calendar" disabled>រក្សាទុកកាលបរិច្ឆេទទទួលភ្ញៀវ</button></article><div class="chapter-divider" aria-hidden="true"><i><svg class="v13-bloom divider-bloom" aria-hidden="true" viewBox="0 0 100 82"><image class="v13-petal" href="art/jasmine-rosette.webp" x="6" y="1" width="88" height="80"/></svg></i></div></section>
-<section class="scene reveal"><article class="v16-blessing" id="blessingScene" aria-labelledby="blessingTitle"><div class="v16-sky" aria-hidden="true"><div class="v16-night-art"></div><div class="v16-night-haze"></div><div class="v16-moon"></div><div class="v16-stars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="v16-water"></div><div class="v16-float" style="--lx:22%;--ly:76%;--ls:70px;--ld:-2s"><div class="v16-glow"></div><svg viewBox="0 0 100 83" aria-hidden="true"><image href="art/jasmine-rosette.webp" x="13" y="12" width="74" height="70"/><g class="v16-flame"><path d="M50 3c-2 8-7 11-7 16a7 7 0 0 0 14 0c0-5-5-8-7-16Z" fill="#ffbe54"/><path d="M50 11c-1 4-4 7-4 10a4 4 0 0 0 8 0c0-3-3-6-4-10Z" fill="#fff5c8"/></g></svg></div><div class="v16-float" style="--lx:50%;--ly:85%;--ls:94px;--ld:0s"><div class="v16-glow"></div><svg viewBox="0 0 100 83" aria-hidden="true"><image href="art/jasmine-rosette.webp" x="13" y="12" width="74" height="70"/><g class="v16-flame"><path d="M50 3c-2 8-7 11-7 16a7 7 0 0 0 14 0c0-5-5-8-7-16Z" fill="#ffbe54"/><path d="M50 11c-1 4-4 7-4 10a4 4 0 0 0 8 0c0-3-3-6-4-10Z" fill="#fff5c8"/></g></svg></div><div class="v16-float" style="--lx:78%;--ly:72%;--ls:60px;--ld:-4s"><div class="v16-glow"></div><svg viewBox="0 0 100 83" aria-hidden="true"><image href="art/jasmine-rosette.webp" x="13" y="12" width="74" height="70"/><g class="v16-flame"><path d="M50 3c-2 8-7 11-7 16a7 7 0 0 0 14 0c0-5-5-8-7-16Z" fill="#ffbe54"/><path d="M50 11c-1 4-4 7-4 10a4 4 0 0 0 8 0c0-3-3-6-4-10Z" fill="#fff5c8"/></g></svg></div><div class="v16-fireworks" id="blessingFireworks"></div></div><div class="v16-copy"><svg class="v16-emblem" viewBox="0 0 48 48" aria-hidden="true"><use href="#flower-rosette"/></svg><p class="v16-kicker">ពន្លឺនៃក្តីស្រឡាញ់</p><h3 id="blessingTitle">សូមជូនពរគូស្វាមីភរិយា</h3><p>សូមឱ្យសេចក្តីស្រឡាញ់ និងសុភមង្គលនៅជាមួយគ្នាជានិច្ច។</p><span class="v16-rule" aria-hidden="true"></span></div><div class="v16-action"><button class="v16-light-button" type="button" id="lightBlessing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 14 9 21 12 14 15 12 22 10 15 3 12 10 9Z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>បំភ្លឺផ្កា</span></button><p id="blessingStatus" aria-live="polite">ចុចដើម្បីបំភ្លឺផ្កាជូនពរ</p></div></article><div class="footer"><svg class="orn"><use href="#crest"/></svg><h2 class="goldtext">សូមអរគុណ</h2><p>សូមអរគុណសម្រាប់វត្តមាន និងពាក្យជូនពររបស់លោកអ្នក។</p><p class="names"><span data-groom>តាន់ ផារ៉ាដា</span><span class="amp">&amp;</span><span data-bride>ញ៉ូវ គឹមលាង</span></p><button class="button outline" id="share" type="button" style="color:#fff2ca;border-color:#f4d694">ចម្លងតំណធៀបអញ្ជើញទូទៅ</button><p id="shareStatus" role="status" class="note" style="margin-top:10px"></p><input id="shareLink" class="share-link hidden" type="text" readonly aria-label="តំណធៀបអញ្ជើញទូទៅ"><div class="flower-flourish" aria-hidden="true"><svg class="bloom" viewBox="0 0 48 48"><use href="#flower-rosette"/></svg><svg class="bloom" viewBox="0 0 48 48"><use href="#flower-rosette"/></svg><svg class="bloom" viewBox="0 0 48 48"><use href="#flower-rosette"/></svg></div><button class="replay" id="replayIntro" type="button">មើលការបើកធៀបម្តងទៀត ↻</button></div></section>
+<section class="scene reveal"><article class="blessing-card" id="blessingScene" aria-labelledby="blessingTitle">
+  <img class="blessing-flower" src="art/jasmine-rosette.webp" width="160" height="149" alt="" loading="lazy" decoding="async">
+  <h3 id="blessingTitle">សូមជូនពរគូស្វាមីភរិយា</h3>
+  <p>សូមឱ្យសេចក្តីស្រឡាញ់ និងសុភមង្គលនៅជាមួយគ្នាជានិច្ច។</p>
+</article><div class="footer"><svg class="orn"><use href="#crest"/></svg><h2 class="goldtext">សូមអរគុណ</h2><p>សូមអរគុណសម្រាប់វត្តមាន និងពាក្យជូនពររបស់លោកអ្នក។</p><p class="names"><span data-groom>តាន់ ផារ៉ាដា</span><span class="amp">&amp;</span><span data-bride>ញ៉ូវ គឹមលាង</span></p><button class="button outline" id="share" type="button" style="color:#fff2ca;border-color:#f4d694">ចម្លងតំណធៀបអញ្ជើញទូទៅ</button><p id="shareStatus" role="status" class="note" style="margin-top:10px"></p><input id="shareLink" class="share-link hidden" type="text" readonly aria-label="តំណធៀបអញ្ជើញទូទៅ"><div class="flower-flourish" aria-hidden="true"><svg class="bloom" viewBox="0 0 48 48"><use href="#flower-rosette"/></svg><svg class="bloom" viewBox="0 0 48 48"><use href="#flower-rosette"/></svg><svg class="bloom" viewBox="0 0 48 48"><use href="#flower-rosette"/></svg></div><button class="replay" id="replayIntro" type="button">មើលការបើកធៀបម្តងទៀត ↻</button></div></section>
 </div></main><nav class="nav" aria-label="ម៉ឺនុយ"><a class="active" href="#home" aria-current="location"><svg><use href="#i-home"/></svg>ទំព័រដើម</a><a href="#invite"><svg><use href="#i-invite"/></svg>ធៀប</a><a href="#gallery"><svg><use href="#i-photo"/></svg>រូបភាព</a><a href="#program"><svg><use href="#i-calendar"/></svg>កម្មវិធី</a><a href="#venueSection"><svg><use href="#i-pin"/></svg>ទីតាំង</a></nav></div>
 <dialog class="lightbox" id="lightbox" aria-label="រូបភាពពង្រីក"><button class="arrow close" id="closeGallery" aria-label="បិទ">×</button><div class="story-rail" id="lightStory" aria-hidden="true"></div><div class="photo" id="lightboxPhoto"></div><p id="lightCaption" class="light-caption"></p><div class="controls"><button class="arrow" id="lightPrev" aria-label="រូបភាពមុន">‹</button><span id="lightIndex" aria-live="polite"></span><button class="arrow" id="lightNext" aria-label="រូបភាពបន្ទាប់">›</button></div><div class="slide-track" aria-hidden="true"><span id="slideProgress"></span></div><div class="slide-toolbar"><button id="slideToggle" type="button" class="slide-toggle" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l12-7z"/></svg><span>ចាក់រូបភាព</span></button></div><p class="slide-hint">ចុចប៊ូតុង ឬអូសដើម្បីប្តូររូបភាព</p></dialog>
 <div id="butterflyResponse" class="butterfly-response" aria-hidden="true"></div><div id="touchEffects" class="touch-effects" aria-hidden="true"></div><script>
@@ -1014,14 +1027,5 @@ const v15Pool=v15Garden.querySelector('.v15-ripple-pool');
 v15Garden.addEventListener('pointerdown',e=>{if(reduced||document.hidden||e.button!==0)return;const rect=v15Garden.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width,y=(e.clientY-rect.top)/rect.height;if(y<.68||x<.18||x>.82)return;while(v15Pool.childElementCount>=3)v15Pool.firstElementChild.remove();const ring=document.createElement('i');ring.style.setProperty('--rx',`${x*100}%`);ring.style.setProperty('--ry',`${y*100}%`);v15Pool.append(ring);setTimeout(()=>ring.remove(),1650);});
 function v15Clear(){if(reduced||document.hidden)v15Pool.replaceChildren()};$$('[data-motion-toggle]').forEach(b=>b.addEventListener('click',v15Clear));systemMotion.addEventListener('change',v15Clear);document.addEventListener('visibilitychange',v15Clear);
 
-
-// V16: bounded, opt-in celebratory particles; no autoplay and no flashing.
-const v16Scene=$('#blessingScene'),v16Fire=$('#blessingFireworks'),v16Button=$('#lightBlessing'),v16Status=$('#blessingStatus');
-let v16Timer=0;
-function v16Clear(){clearTimeout(v16Timer);v16Timer=0;v16Fire.replaceChildren();}
-function v16CanMove(){return !reduced&&!document.hidden&&v16Scene.classList.contains('v16-live');}
-if('IntersectionObserver' in window){const v16Observer=new IntersectionObserver(([entry])=>{v16Scene.classList.toggle('v16-live',entry.isIntersecting);if(!entry.isIntersecting)v16Clear();},{threshold:.02});v16Observer.observe(v16Scene);}else v16Scene.classList.add('v16-live');
-v16Button.addEventListener('click',()=>{v16Scene.classList.add('is-lit');v16Status.textContent='សូមឱ្យជីវិតគូពោរពេញដោយក្តីស្រឡាញ់ និងសុភមង្គល។';v16Clear();if(!v16CanMove())return;const fragment=document.createDocumentFragment();const small=innerWidth<=430;const groups=small?[[28,47,.05],[71,40,.24]]:[[25,43,.05],[74,37,.24],[52,53,.43]];const count=small?12:16;for(const [x,y,d] of groups){for(let i=0;i<count;i++){const a=i*Math.PI*2/count;const radius=(small?43:57)+(i%3)*6;const p=document.createElement('i');p.className='v16-spark';p.style.cssText=`--sx:${x}%;--sy:${y}%;--sd:${d}s;--dx:${Math.cos(a)*radius}px;--dy:${Math.sin(a)*radius}px;--angle:${a*180/Math.PI}deg`;fragment.append(p);}}v16Fire.append(fragment);v16Timer=setTimeout(v16Clear,3100);});
-function v16CheckMotion(){if(reduced||document.hidden)v16Clear();}$$('[data-motion-toggle]').forEach(b=>b.addEventListener('click',v16CheckMotion));systemMotion.addEventListener('change',v16CheckMotion);document.addEventListener('visibilitychange',v16CheckMotion);
 
 </script></body></html>
