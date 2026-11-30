@@ -1,3 +1,17 @@
-# Royal Khmer Wedding
+# Royal Khmer Wedding — Version 16
 
-Open index.html in a browser. Edit the wedding object near the bottom to configure names, date (ISO with +07:00), venue, map and photos. Personalized links use ?guest=GuestName. Static site; no RSVP backend. Connect the repository to Netlify with publish directory `.` and no build command.
+**Royal Khmer Evening Blessings** is an animated, mobile-first Khmer wedding invitation with original generated artwork, personalized guest links, a gallery, a garden scene and an interactive evening blessing.
+
+## Run locally
+
+Open `index.html`, or serve the folder with `python3 -m http.server 8080`. Open `guest-links.html` for the host-side link generator. All artwork used by the site is embedded in the HTML files. No dependencies or build step required.
+
+## Customize
+
+Edit `const WEDDING` in `index.html` with the confirmed names, date (ISO 8601 with +07:00), venue, map link and media. Update the program and family names when confirmed. All generated couple photographs are fictional samples. RSVP is local-only; no shared database is connected. Guest links contain guest names, so share them privately.
+
+## Vercel
+
+Import this repository on Vercel, select Other (static HTML), leave root at `.`, use no build or install command and output directory `.`. The included `vercel.json` discourages search indexing while allowing direct public links. No environment variables are required. Keep `main` as the production branch.
+
+See `TEST-RESULTS.txt` for the local Chromium checks and limitations.

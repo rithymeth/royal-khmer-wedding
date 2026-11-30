@@ -1,0 +1,29 @@
+New animated palace lanterns: PASS
+Generated silk, natural flight and petal art: PASS
+Generated palace artwork and bounded touch sparkle: PASS
+Pointer-controlled depth, 3D tilt, crest and butterfly wings: PASS
+Envelope, palace door transition, portrait and floral layer: PASS
+Adaptive particle budget and viewport-gated portrait trails: PASS
+Interlocking ring reveal: PASS
+Garden artwork, animated reflections and silk layers: PASS
+Pond touch ripple budget and cleanup: PASS
+Editable couple name reveal: PASS
+Animated lotus geometry and ceremony timeline: PASS
+Butterfly proximity reaction and cleanup: PASS
+Dock navigation and gallery thumbnails: PASS
+Keyboard-accessible gallery navigation: PASS
+Photo story indicator and playback motion: PASS
+Directional photo crossfade and rapid navigation: PASS
+Slideshow progress, timed advance, pause, manual navigation, loop and close: PASS
+Evening scene and viewport-gated lotus lanterns: PASS
+Opt-in fireworks, rapid replay budget and automatic cleanup: PASS
+Offscreen blessing effects cleanup: PASS
+Motion toggle suppresses decorative effects: PASS
+RSVP feedback and replay: PASS
+320x640: responsive, reduced motion, slideshow, garden and static blessing fit: PASS
+390x844: responsive, reduced motion, slideshow, garden and static blessing fit: PASS
+768x1024: responsive, reduced motion, slideshow, garden and static blessing fit: PASS
+1440x900: responsive, reduced motion, slideshow, garden and static blessing fit: PASS
+Guest generator regression: PASS
+No uncaught page errors
+Chromium in-memory rendering, external requests blocked. Live navigation, external fonts, physical devices/Safari, RSVP persistence, clipboard and deployment unverified.
