@@ -675,7 +675,50 @@ const date=WEDDING.dateISO?new Date(WEDDING.dateISO):null;if(date&&!isNaN(+date)
 if(WEDDING.mapURL){try{const u=new URL(WEDDING.mapURL);if(['https:','http:'].includes(u.protocol)){$('#mapLink').href=u.href;$('#mapLink').classList.remove('hidden');$('#mapDisabled').classList.add('hidden')}}catch{}}
 if(WEDDING.videoURL){$('#weddingVideo').src=WEDDING.videoURL;$('#weddingVideo').classList.remove('hidden');$('#videoPlaceholder').classList.add('hidden')}
 const audio=$('#audio');if(WEDDING.musicURL)audio.src=WEDDING.musicURL;let noticeTimer;function notice(message){const el=$('#musicStatus');el.textContent=message;el.classList.remove('hidden');clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>el.classList.add('hidden'),3200)}async function playMusic(){if(!WEDDING.musicURL){notice('តន្ត្រីនឹងបញ្ចូលពេលក្រោយ');return}try{await audio.play();$('#music').setAttribute('aria-pressed','true');$('#music').textContent='Ⅱ'}catch{notice('សូមចុចម្តងទៀតដើម្បីចាក់តន្ត្រី')}}$('#music').onclick=()=>{if(!audio.paused){audio.pause();$('#music').setAttribute('aria-pressed','false');$('#music').textContent='♫'}else playMusic()};
-const rsvp=$('#rsvpForm');const storageKey='royal-khmer-rsvp-v4:'+encodeURIComponent(guest||'default');function previewWish(data){if(!data.wish||!data.wish.trim()){$('#wishPreview').classList.add('hidden');return}$('#wishAuthor').textContent=data.guest;$('#wishText').textContent=data.wish;$('#wishPreview').classList.remove('hidden')}try{const saved=JSON.parse(localStorage.getItem(storageKey)||'null');if(saved&&(!guest||saved.guest===guest)){rsvp.elements.guest.value=saved.guest||'';rsvp.elements.attendance.value=saved.attendance||'yes';rsvp.elements.wish.value=saved.wish||'';previewWish(saved)}}catch{}rsvp.onsubmit=e=>{e.preventDefault();const data=Object.fromEntries(new FormData(rsvp));try{localStorage.setItem(storageKey,JSON.stringify(data));previewWish(data);$('#rsvpResult').textContent='បានរក្សាទុកក្នុងឧបករណ៍នេះ។'}catch{$('#rsvpResult').textContent='មិនអាចរក្សាទុកក្នុងឧបករណ៍នេះបានទេ។'}};
+const rsvp=$('#rsvpForm'), rsvpName=$('#rsvpName'), rsvpResult=$('#rsvpResult');
+const rsvpStoragePrefix='royal-khmer-rsvp-v4:';
+const storageKey=rsvpStoragePrefix+(guest==='default'?'guest:default':encodeURIComponent(guest||'default'));
+function previewWish(data){
+  const preview=$('#wishPreview');
+  preview.classList.toggle('hidden',!data.wish.trim());
+  $('#wishAuthor').textContent=data.guest;
+  $('#wishText').textContent=data.wish;
+}
+try{
+  // The invitation in the URL identifies the saved response. The form name is editable.
+  let saved=JSON.parse(localStorage.getItem(storageKey)||'null');
+  if(!saved&&guest==='default'){
+    const legacy=JSON.parse(localStorage.getItem(rsvpStoragePrefix+'default')||'null');
+    if(legacy?.guest===guest)saved=legacy;
+  }
+  if(typeof saved?.guest==='string'&&saved.guest.trim()){
+    rsvpName.value=saved.guest.trim();
+    rsvp.elements.attendance.value=saved.attendance==='no'?'no':'yes';
+    rsvp.elements.wish.value=typeof saved.wish==='string'?saved.wish:'';
+    previewWish({guest:rsvpName.value,wish:rsvp.elements.wish.value});
+  }
+}catch{}
+rsvpName.addEventListener('input',()=>rsvpName.setCustomValidity(''));
+rsvp.addEventListener('input',()=>{rsvpResult.textContent=''});
+rsvp.addEventListener('submit',e=>{
+  e.preventDefault();
+  const data=Object.fromEntries(new FormData(rsvp));
+  data.guest=data.guest.trim();
+  if(!data.guest){
+    rsvpName.setCustomValidity('សូមបញ្ចូលឈ្មោះភ្ញៀវ។');
+    rsvpName.reportValidity();
+    return;
+  }
+  try{
+    localStorage.setItem(storageKey,JSON.stringify(data));
+  }catch{
+    rsvpResult.textContent='មិនអាចរក្សាទុកក្នុងឧបករណ៍នេះបានទេ។';
+    return;
+  }
+  rsvpName.value=data.guest;
+  previewWish(data);
+  rsvpResult.textContent='បានរក្សាទុកក្នុងឧបករណ៍នេះ។';
+});
 $('#share').onclick=async()=>{if(!/^https?:$/.test(location.protocol)){$('#shareStatus').textContent='សូមដាក់គេហទំព័រលើអ៊ីនធឺណិតជាមុនសិន។';return}try{await navigator.clipboard.writeText(location.href.split('#')[0]);$('#shareStatus').textContent='បានចម្លងតំណរួចរាល់។'}catch{$('#shareStatus').textContent='សូមចម្លងតំណពីកម្មវិធីរុករក។'}};
 
 // V8 effect controls and navigation. The preference is local to the browser.
