@@ -756,15 +756,15 @@ body.motion-off #program .event{opacity:1!important;transform:none!important}
 /* Paired cherry silk curtains replace the flat canopy header. */
 .cover-panel>.silk-canopy{display:block!important;height:clamp(210px,54vw,340px)!important;background:none!important;overflow:visible!important;z-index:2}
 .cover-panel>.silk-canopy .canopy-side{display:none!important}
-.cover-panel>.silk-canopy:before,.cover-panel>.silk-canopy:after{content:'';position:absolute;top:0;width:58%;height:100%;pointer-events:none;background:url("art/cherry-curtain-corner.png") center top/100% 100% no-repeat;opacity:.5;filter:drop-shadow(0 3px 8px #3f071a40)}
+.cover-panel>.silk-canopy:before,.cover-panel>.silk-canopy:after{content:'';position:absolute;top:0;width:58%;height:100%;pointer-events:none;background:url("art/cherry-curtain-corner.png") center top/100% 100% no-repeat;opacity:.75;filter:drop-shadow(0 3px 8px #3f071a40)}
 .cover-panel>.silk-canopy:before{left:-2%;animation:curtainLeftIn .95s cubic-bezier(.2,.72,.25,1) both,curtainGleam 7s 1s ease-in-out infinite}
 .cover-panel>.silk-canopy:after{right:-2%;transform:scaleX(-1);animation:curtainRightIn .95s cubic-bezier(.2,.72,.25,1) both,curtainGleam 7s 1s ease-in-out infinite}
-@keyframes curtainLeftIn{from{opacity:0;transform:translate(-12px,-10px)}to{opacity:.5;transform:translate(0,0)}}
-@keyframes curtainRightIn{from{opacity:0;transform:translate(12px,-10px) scaleX(-1)}to{opacity:.5;transform:scaleX(-1)}}
+@keyframes curtainLeftIn{from{opacity:0;transform:translate(-12px,-10px)}to{opacity:.75;transform:translate(0,0)}}
+@keyframes curtainRightIn{from{opacity:0;transform:translate(12px,-10px) scaleX(-1)}to{opacity:.75;transform:scaleX(-1)}}
 @keyframes curtainGleam{0%,100%{filter:drop-shadow(0 3px 8px #3f071a40)}50%{filter:brightness(1.045) drop-shadow(0 4px 13px #f4cd7755)}}
-body.motion-off .cover-panel>.silk-canopy:before,body.motion-off .cover-panel>.silk-canopy:after{animation:none!important;opacity:.5!important}
+body.motion-off .cover-panel>.silk-canopy:before,body.motion-off .cover-panel>.silk-canopy:after{animation:none!important;opacity:.75!important}
 @media(max-height:690px){.cover-panel>.silk-canopy{height:205px!important}}
-@media(prefers-reduced-motion:reduce){.cover-panel>.silk-canopy:before,.cover-panel>.silk-canopy:after{animation:none!important;opacity:.5!important}}
+@media(prefers-reduced-motion:reduce){.cover-panel>.silk-canopy:before,.cover-panel>.silk-canopy:after{animation:none!important;opacity:.75!important}}
 body.motion-off #program .event-time,body.motion-off #program .event b{opacity:1!important;transform:none!important}
 </style>
 <style>
