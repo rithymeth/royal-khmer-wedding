@@ -4,7 +4,7 @@
 
 ## Run locally
 
-Open `index.html`, or serve the folder with `python3 -m http.server 8080`. Open `guest-links.html` for the host-side link generator. All artwork used by the site is embedded in the HTML files. No dependencies or build step required.
+Open `index.html`, or serve the folder with `python3 -m http.server 8080`. Open `guest-links.html` for the host-side link generator. The decorative artwork is embedded in the HTML files. Keep the photos folder beside index.html to load the main portrait and gallery. No dependencies or build step required.
 
 ## Customize
 
