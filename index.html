@@ -655,6 +655,24 @@ body.motion-off .invitation-open .ring-divider .ring-pair{animation:none}
 .cover-panel>.cover-names,.hero .names,.paper .names{
   font-family:var(--display);font-weight:400;font-style:normal;line-height:1.7;letter-spacing:normal;
 }
+.program-summary{
+  margin:0 0 1.5rem;
+  padding:clamp(.75rem,4vw,1.15rem);
+  border:1px solid #dda9bc;
+  border-radius:12px;
+  background:#fff5f8;
+  color:var(--cherry-shadow);
+  font:400 .875rem/1.5 system-ui,sans-serif;
+}
+.program-summary h4,.program-summary h5{margin:0;color:var(--cherry-deep)}
+.program-summary h4{font-size:1rem}
+.program-summary h5{margin-top:.85rem;font-size:.875rem}
+.program-summary p{margin:.2rem 0 0;font-size:.8rem;color:var(--cherry-deep)}
+.program-summary ul{display:grid;gap:.3rem;margin:.3rem 0 0;padding:0;list-style:none}
+.program-summary li{display:grid;grid-template-columns:5.25em minmax(0,1fr);gap:.65rem}
+.program-summary li time{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.program-summary a{color:var(--cherry-deep);text-underline-offset:.17em}
+.program-summary a:focus-visible{outline-color:var(--cherry)}
 </style></head>
 <body>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden"><defs>
@@ -683,6 +701,22 @@ body.motion-off .invitation-open .ring-divider .ring-pair{animation:none}
 <section id="program" class="scene reveal"><div class="v13-lanterns program-lanterns" aria-hidden="true"><svg class="v13-lantern left" viewBox="0 0 64 136"><use href="#v13-lantern"/></svg><svg class="v13-lantern right" viewBox="0 0 64 136"><use href="#v13-lantern"/></svg></div><img class="program-ornament" alt="" loading="lazy" decoding="async" width="720" height="166"
   src="art/program-lintel.webp">
 <h2 class="goldtext">កម្មវិធីមង្គលការ</h2><div class="eyebrow">Wedding ceremony</div><article class="paper"><h3>កម្មវិធីប្រារព្ធពិធី</h3>
+<section class="program-summary" lang="en" aria-labelledby="english-schedule">
+  <h4 id="english-schedule">English schedule</h4>
+  <p>All times are local to Cambodia (UTC+7).</p>
+  <h5><time datetime="2026-12-25">Friday, 25 December</time></h5>
+  <ul>
+    <li><time datetime="2026-12-25T15:00:00+07:00">3:00 p.m.</time><span>Traditional ceremonies begin</span></li>
+    <li><time datetime="2026-12-25T17:00:00+07:00">5:00 p.m.</time><span>Wedding blessings</span></li>
+    <li><time datetime="2026-12-25T18:30:00+07:00">6:30 p.m.</time><span>Dinner</span></li>
+  </ul>
+  <h5><time datetime="2026-12-26">Saturday, 26 December</time></h5>
+  <ul>
+    <li><time datetime="2026-12-26T07:00:00+07:00">7:00 a.m.</time><span>Wedding procession</span></li>
+    <li><time datetime="2026-12-26T11:00:00+07:00">11:00 a.m.</time><span>Wrist-tying ceremony</span></li>
+    <li><time datetime="2026-12-26T16:30:00+07:00">4:30 p.m.</time><span>Reception dinner <a href="#venueSection">at Building A</a></span></li>
+  </ul>
+</section>
 <section class="program-day" aria-labelledby="program-friday">
   <h4 id="program-friday"><time datetime="2026-12-25">ថ្ងៃសុក្រ ទី២៥ ខែធ្នូ ឆ្នាំ២០២៦</time></h4>
   <p class="program-date-en" lang="en">Friday, 25 December 2026</p>
@@ -908,7 +942,7 @@ function focusSection(target){
   target.focus({preventScroll:true});
 }
 // In-page navigation stays reliable in embedded previews and file URLs.
-$$('.nav a,.scroll-cue').forEach(a=>a.addEventListener('click',e=>{
+$$('.nav a,.scroll-cue,.program-summary a').forEach(a=>a.addEventListener('click',e=>{
   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
   const target=invitationSection(a.hash);
   if(!target)return;
