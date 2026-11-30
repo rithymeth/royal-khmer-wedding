@@ -8,7 +8,7 @@ Open `index.html`, or serve the folder with `python3 -m http.server 8080`. Open 
 
 ## Customize
 
-Edit `const WEDDING` in `index.html` with the confirmed names, date (ISO 8601 with +07:00), venue, map link and media. Update the program and family names when confirmed. All generated couple photographs are fictional samples. RSVP is local-only; no shared database is connected. Guest links contain guest names, so share them privately.
+Edit `const WEDDING` in `index.html` with the confirmed names, date (ISO 8601 with +07:00), venue, map link and media. Update the program and family names when confirmed. RSVP is local-only; no shared database is connected. Guest links contain guest names, so share them privately.
 
 ## Vercel
 
