@@ -736,6 +736,27 @@ body.motion-off .invitation-open .ring-divider .ring-pair{animation:none}
 body.motion-off .scene:before{animation:none!important;opacity:0!important}
 @media(prefers-reduced-motion:reduce){.scene:before{animation:none!important;opacity:0!important}}
 </style>
+<style>
+/* Cherry-and-gold canopy inspired by the supplied reference crop. */
+.cover-panel>.silk-canopy{display:block!important;position:absolute;inset:0 0 auto;height:clamp(92px,20vw,118px);z-index:1;opacity:1;overflow:visible;pointer-events:none;background:url("art/cherry-silk-canopy.png") center top/100% 100% no-repeat}
+.cover-panel>.silk-canopy .canopy-side{display:none!important}
+.cover-panel .envelope{width:min(100%,320px);height:162px;margin:20px auto 16px;filter:drop-shadow(0 13px 12px #210713a8)}
+.cover-panel .env-back{border-radius:3px;border:2px solid #e8c77d;box-shadow:0 2px 3px #260a1480,inset 0 0 0 3px #541329,inset 0 0 0 5px #d6ae66}
+.cover-panel .env-front{border:1px solid #edce85;box-shadow:inset 0 0 0 3px #68172f,inset 0 0 0 5px #d6ae66,inset 0 -10px 24px #320c1b75}
+.cover-panel .env-front:after{height:27px;background:url("art/carved-lintel.webp") center/auto 100% repeat-x;border-top:1px solid #f4d99a;box-shadow:inset 0 1px #fff2cb}
+.cover-panel .seal{width:66px;height:66px;border:3px double #f3dda9;border-radius:50%;background-color:#65172f;box-shadow:0 0 0 3px #541329,0 4px 10px #260a148c,inset 0 0 10px #e6c77873}
+@media(max-height:690px){.cover-panel .envelope{height:142px;margin:12px auto 10px}}
+/* Gold double-line frame and staggered text for the ceremony schedule. */
+#program .paper{border:7px double #c09149;border-radius:22px;box-shadow:0 0 0 1px #fff5d8,0 0 0 4px #68172f,0 0 0 6px #d7b36c,0 12px 30px #21071355,inset 0 0 0 3px #fff8e7}
+#program .paper:before{inset:8px;border:1px solid #e3c57e;border-radius:12px}
+#program .ceremony-timeline .event{border-color:#dda1b2;border-radius:14px;background:linear-gradient(145deg,#fffafb,#fff3f6);box-shadow:0 4px 12px #68172f0e}
+#program .ceremony-timeline .event b{color:#68172f}
+#program.visible .event{animation:eventArrive .58s calc(.12s + var(--step,0)*.38s) var(--ease) both}
+#program.visible .event .event-time{opacity:0;animation:programTextIn .4s calc(.34s + var(--step,0)*.38s) var(--ease) both}
+#program.visible .event b{opacity:0;animation:programTextIn .42s calc(.5s + var(--step,0)*.38s) var(--ease) both}
+@keyframes programTextIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#program.visible .event,#program.visible .event .event-time,#program.visible .event b{animation:none!important;opacity:1!important;transform:none!important}}
+</style>
 </head>
 <body>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden"><defs>
