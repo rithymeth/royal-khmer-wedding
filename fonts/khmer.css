@@ -1,0 +1,8 @@
+@font-face {
+  font-family: Angkor;
+  src: url("angkor-khmer.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+1780-17FF, U+19E0-19FF, U+200C-200D, U+25CC;
+}
