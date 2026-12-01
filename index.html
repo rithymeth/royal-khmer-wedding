@@ -1965,6 +1965,8 @@ body.motion-off #effects,body.page-paused #effects{display:none!important}
 #paymentGiftCard .payment-download{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:12px auto;padding:8px 16px;color:#641b32;border:1px solid #c9a266;background:#fff9ef;border-radius:9px;text-decoration:none;font-size:12px}
 .payment-safety{margin:5px 0 0;font-size:11px;line-height:1.9;color:#765a49}.payment-safety span{display:block;margin-top:5px;font-family:system-ui,sans-serif;font-size:10px;line-height:1.6;color:#765a49}
 @media(max-width:480px){#paymentGiftCard{padding:18px 12px}.payment-qr-frame{padding:10px}}
+</style><style>
+#myTableCard[hidden],#personalPhotosCard[hidden]{display:none!important}#myTableCard,#personalPhotosCard{text-align:center;background:linear-gradient(145deg,#fffdf6,#f7ecdf);border:1px solid #d9b778}.my-table-name{display:block;font-size:clamp(24px,7vw,36px);color:#641b32;line-height:1.8;margin:10px auto;overflow-wrap:anywhere}.personal-photo-note{font-size:12px;line-height:1.9;margin:10px auto;color:#765a49}.personal-photo-list{display:grid;gap:13px;margin-top:15px}.personal-photo-item{min-width:0;padding:10px;border:1px solid #dfc4a4;background:#fffdf8;border-radius:12px}.personal-photo-item img{display:block;width:100%;height:auto;max-height:600px;object-fit:contain;margin:0 auto;border-radius:7px;filter:none!important;transform:none!important}.personal-photo-item p{font-size:12px;line-height:1.8;margin:7px auto;white-space:pre-wrap;overflow-wrap:anywhere}.personal-photo-item .button{min-height:44px;margin:7px auto;color:#641b32;font-size:12px}.personal-photo-item [hidden]{display:none!important}.payment-gift-list{display:grid;gap:17px}.payment-option{padding:10px 0;border-bottom:1px solid #dfc5a1}.payment-option:last-child{border:0}.payment-option .payment-qr-frame img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;border:0;border-radius:0;filter:none!important;transform:none!important;opacity:1!important}.payment-option[hidden]{display:none!important}
 </style></head>
 <body>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden"><defs>
@@ -2053,7 +2055,7 @@ body.motion-off #effects,body.page-paused #effects{display:none!important}
 <label for="rsvpCount">ចំនួនភ្ញៀវ រួមទាំងអ្នក · Total attending</label>
 <input id="rsvpCount" type="number" min="1" max="10" value="1" required inputmode="numeric">
 <div class="wish-actions"><button class="button" id="rsvpSubmit" type="submit">បញ្ជាក់ · Confirm RSVP</button></div>
-</form><p id="rsvpStatus" class="wish-status" role="status"></p></article><article class="wish-card" id="weddingWishes" aria-labelledby="wishTitle">
+</form><p id="rsvpStatus" class="wish-status" role="status"></p></article><article class="wish-card" id="myTableCard" hidden><h3>តុរបស់ខ្ញុំ · My table</h3><p class="wish-subtitle">Your assigned table</p><strong id="myTableName" class="my-table-name"></strong></article><article class="wish-card" id="personalPhotosCard" hidden><svg class="royal-flourish payment-flourish" viewBox="0 0 300 48" aria-hidden="true"><use href="#royal-lotus-flourish"/></svg><h3>រូបភាពអនុស្សាវរីយ៍របស់លោកអ្នក</h3><p class="wish-subtitle" lang="en">Your personal wedding memories</p><p class="personal-photo-note">រូបភាពទាំងនេះត្រូវបានចែករំលែកជូនលោកអ្នកដោយអ្នករៀបចំកម្មវិធី។</p><div id="personalPhotoList" class="personal-photo-list"></div><p class="personal-photo-note" lang="en">Private invitation link — share only with people you trust.</p></article><article class="wish-card" id="weddingWishes" aria-labelledby="wishTitle">
 <h3 id="wishTitle">សូមជូនពរគូស្វាមីភរិយា</h3>
 <p class="wish-subtitle" lang="en">Wedding wishes</p>
 <label for="wishName">ឈ្មោះ · Name</label>
@@ -2068,9 +2070,7 @@ body.motion-off #effects,body.page-paused #effects{display:none!important}
 <svg class="royal-flourish payment-flourish" viewBox="0 0 300 48" aria-hidden="true" focusable="false"><use href="#royal-lotus-flourish"/></svg>
 <h3 id="paymentGiftTitle">ចំណងដៃអាពាហ៍ពិពាហ៍</h3><p class="wish-subtitle" lang="en">Wedding gift</p>
 <p class="payment-intro">សម្រាប់ភ្ញៀវកិត្តិយសដែលមានបំណងចងដៃតាមអនឡាញ សូមស្កេនកូដ QR ខាងក្រោមដោយកម្មវិធីធនាគារ។</p>
-<div class="payment-qr-frame"><img id="paymentGiftImage" alt="កូដ QR ទទួលចំណងដៃ · Wedding gift payment QR" decoding="async"></div>
-<p id="paymentGiftRecipient" class="payment-recipient"></p><p id="paymentGiftBank" class="payment-bank"></p>
-<a class="button outline payment-download" id="paymentGiftDownload" download="wedding-gift-qr">រក្សាទុកកូដ QR · Save QR</a>
+<div id="paymentGiftList" class="payment-gift-list"></div>
 <p class="payment-safety">ការចងដៃគឺតាមស្ម័គ្រចិត្ត។ សូមផ្ទៀងផ្ទាត់ឈ្មោះអ្នកទទួលក្នុងកម្មវិធីធនាគារមុនផ្ទេរប្រាក់។<span lang="en">Optional gift. Verify the recipient in your banking app before transferring. Save the QR to scan from your phone's gallery if supported.</span></p>
 </article><div class="footer"><svg class="royal-flourish heading-flourish" viewBox="0 0 300 48" aria-hidden="true" focusable="false"><use href="#royal-lotus-flourish"/></svg><h2 class="goldtext">សូមអរគុណ</h2><p lang="en" class="invite-en" style="color:#f7e0b0">Thank You</p><p>សូមអរគុណសម្រាប់វត្តមាន និងពាក្យជូនពររបស់លោកអ្នក។</p><p class="names"><span data-groom>តាន់ ផារ៉ាដា</span><span class="amp">&amp;</span><span data-bride>ញ៉ូវ គឹមលាង</span></p><button class="button outline" id="share" type="button">ចម្លងតំណធៀបអញ្ជើញទូទៅ</button><p id="shareStatus" role="status" class="note" style="margin-top:10px"></p><input id="shareLink" class="share-link hidden" type="text" readonly aria-label="តំណធៀបអញ្ជើញទូទៅ"><button class="replay" id="replayIntro" type="button">មើលការបើកធៀបម្តងទៀត ↻</button></div></section>
 </div></main><nav class="nav" aria-label="ម៉ឺនុយ"><a class="active" href="#home" aria-current="location"><svg><use href="#i-home"/></svg><span class="nav-km">ទំព័រដើម</span><span class="nav-en" lang="en">Home</span></a><a href="#invite"><svg><use href="#i-invite"/></svg><span class="nav-km">ធៀប</span><span class="nav-en" lang="en">Invite</span></a><a href="#gallery"><svg><use href="#i-photo"/></svg><span class="nav-km">រូបភាព</span><span class="nav-en" lang="en">Gallery</span></a><a href="#program"><svg><use href="#i-calendar"/></svg><span class="nav-km">កម្មវិធី</span><span class="nav-en" lang="en">Programme</span></a><a href="#venueSection"><svg><use href="#i-pin"/></svg><span class="nav-km">ទីតាំង</span><span class="nav-en" lang="en">Venue</span></a></nav></div>
@@ -2528,25 +2528,61 @@ function v15Clear(){if(reduced||document.hidden)v15Pool.replaceChildren()};$$('[
   let managedInvitation=null;
   let weddingSettings={announcement:'',rsvpOpen:true,wishOpen:true,albumMode:'auto'};
 
-  let giftRevision=null;
-  function renderPaymentGift(payment){
-    const card=$('#paymentGiftCard'),img=$('#paymentGiftImage'),download=$('#paymentGiftDownload');
-    if(!payment?.enabled||!/^[a-f0-9]{24}$/.test(payment.revision||'')){
-      giftRevision=null;card.hidden=true;img.onload=null;img.onerror=null;img.removeAttribute('src');download.removeAttribute('href');return;
-    }
-    if(giftRevision===payment.revision)return;
-    giftRevision=payment.revision;card.hidden=true;
-    const revision=payment.revision,url='/api/wedding?paymentQR='+encodeURIComponent(revision);
-    $('#paymentGiftRecipient').textContent=payment.recipient||'';
-    $('#paymentGiftBank').textContent=[payment.bank,payment.currency==='both'?'USD · KHR':payment.currency].filter(Boolean).join(' · ');
-    img.onload=()=>{if(giftRevision===revision){download.href=url;card.hidden=false}};
-    img.onerror=()=>{if(giftRevision===revision){card.hidden=true;giftRevision=null;download.removeAttribute('href')}};
-    img.src=url;
-  }
 
+  let giftSignature='',photoSignature='',photoRenderRun=0;
+  function renderPaymentGift(payment,payments){
+    const card=$('#paymentGiftCard'),list=$('#paymentGiftList');
+    const items=(Array.isArray(payments)?payments:[payment]).filter(p=>p?.enabled&&/^[a-f0-9]{24}$/.test(p.revision||''));
+    const signature=items.map(p=>p.revision).join(',');
+    if(signature===giftSignature)return;
+    giftSignature=signature;card.hidden=true;list.replaceChildren();
+    for(const p of items){
+      const item=document.createElement('div');item.className='payment-option';item.hidden=true;
+      const frame=document.createElement('div');frame.className='payment-qr-frame';const img=document.createElement('img');img.alt='កូដ QR ទទួលចំណងដៃ · Wedding gift payment QR';img.decoding='async';
+      const recipient=document.createElement('p');recipient.className='payment-recipient';recipient.textContent=p.recipient||'';
+      const bank=document.createElement('p');bank.className='payment-bank';bank.textContent=[p.bank,p.currency==='both'?'USD · KHR':p.currency].filter(Boolean).join(' · ');
+      const url='/api/wedding?paymentQR='+encodeURIComponent(p.revision),download=document.createElement('a');download.className='button outline payment-download';download.href=url;download.download='wedding-gift-qr';download.textContent='រក្សាទុកកូដ QR · Save QR';
+      img.onload=()=>{if(giftSignature===signature){item.hidden=false;card.hidden=false}};
+      img.onerror=()=>{item.hidden=true};
+      frame.append(img);item.append(frame,recipient,bank,download);list.append(item);img.src=url;
+    }
+  }
+  function showGuestTable(record){
+    $('#myTableName').textContent=record?.tableName||'';$('#myTableCard').hidden=!record?.tableName;
+  }
+  function clearGuestPhotos(){
+    photoRenderRun++;photoSignature='';$('#personalPhotosCard').hidden=true;$('#personalPhotoList').replaceChildren();
+  }
+  async function refreshGuestPhotoList(){
+    if(!/^[a-f0-9]{48}$/.test(invitationToken))return;
+    try{
+      const result=await weddingAPI('guestPhotos'),photos=Array.isArray(result.photos)?result.photos.filter(p=>/^[a-f0-9]{24}$/.test(p.id)&&p.status==='ready'):[];
+      const signature=photos.map(p=>p.id).join(',');
+      if(signature===photoSignature)return;
+      photoSignature=signature;const run=++photoRenderRun,list=$('#personalPhotoList');list.replaceChildren();$('#personalPhotosCard').hidden=!photos.length;
+      for(const photo of photos){
+        const item=document.createElement('article');item.className='personal-photo-item';
+        const title=document.createElement('p');title.textContent=photo.caption||'រូបភាពអនុស្សាវរីយ៍ · Wedding memory';
+        const load=document.createElement('button');load.type='button';load.className='button outline';load.textContent='មើលរូបភាព · View photo';
+        const image=document.createElement('img');image.alt=photo.caption||'Wedding memory';image.decoding='async';image.hidden=true;
+        const save=document.createElement('a');save.className='button outline';save.textContent='រក្សាទុករូបភាព · Save photo';save.hidden=true;
+        const status=document.createElement('p');status.setAttribute('role','status');
+        load.onclick=async()=>{
+          load.disabled=true;status.textContent='កំពុងទាញយក · Loading…';
+          try{const result=await weddingAPI('guestPhotoImage',{id:photo.id});if(run!==photoRenderRun)return;
+            if(!/^data:image\/(?:png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(result.image||''))throw Error('Invalid image');
+            image.onload=()=>{if(run===photoRenderRun){image.hidden=false;save.hidden=false;load.hidden=true;status.textContent=''}};
+            image.onerror=()=>{if(run===photoRenderRun){status.textContent='មិនអាចបើករូបភាព · Unable to load photo';load.hidden=false;load.disabled=false}};
+            save.href=result.image;save.download='wedding-memory.'+(result.image.startsWith('data:image/png')?'png':'jpg');image.src=result.image;
+          }catch{if(run===photoRenderRun){status.textContent='មិនអាចទាញយក · Photo unavailable';load.disabled=false}}
+        };
+        item.append(title,load,image,save,status);list.append(item);
+      }
+    }catch{clearGuestPhotos()}
+  }
   function applyPublicSettings(settings){
     weddingSettings={...weddingSettings,...settings};
-    renderPaymentGift(weddingSettings.payment);
+    renderPaymentGift(weddingSettings.payment,weddingSettings.payments);
     const note=$('#publicAnnouncement'),album=$('#memoryAlbumLink');
     note.textContent=weddingSettings.announcement||'';note.hidden=!note.textContent;
     const afterWedding=Date.now()>=Date.parse('2026-12-27T00:00:00+07:00');
@@ -2561,7 +2597,7 @@ function v15Clear(){if(reduced||document.hidden)v15Pool.replaceChildren()};$$('[
   applyPublicSettings(weddingSettings);
   function refreshPublicSettings(){return fetch('/api/wedding',{cache:'no-store',credentials:'same-origin'}).then(r=>r.ok?r.json():null).then(data=>{if(data?.settings)applyPublicSettings(data.settings)}).catch(()=>{})}
   refreshPublicSettings();
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPublicSettings()});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshPublicSettings();if(managedInvitation){weddingAPI('guest').then(({guest})=>{showGuestTable(guest);refreshGuestPhotoList()}).catch(()=>{showGuestTable(null);clearGuestPhotos()})}}});
   async function weddingAPI(action,fields={}){
     const response=await fetch('/api/wedding',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',cache:'no-store',body:JSON.stringify({action,token:invitationToken,...fields})});
     const result=await response.json().catch(()=>({}));
@@ -2577,7 +2613,7 @@ function v15Clear(){if(reduced||document.hidden)v15Pool.replaceChildren()};$$('[
   if(/^[a-f0-9]{48}$/.test(invitationToken)){
     $('#rsvpNotice').textContent='កំពុងផ្ទៀងផ្ទាត់ · Checking invitation…';
     weddingAPI('guest').then(({guest:record,settings})=>{
-      managedInvitation=record;setGuest(record.name);
+      managedInvitation=record;setGuest(record.name);showGuestTable(record);refreshGuestPhotoList();
       if(!wishName.value.trim())wishName.value=record.name;
       if(record.wish&&!wishMessage.value.trim())wishMessage.value=record.wish;
       $('#rsvpCount').max=record.maxGuests;
@@ -2591,7 +2627,7 @@ function v15Clear(){if(reduced||document.hidden)v15Pool.replaceChildren()};$$('[
     e.preventDefault();if(!managedInvitation)return;
     const button=$('#rsvpSubmit'),answer=$('#rsvpAnswer').value,count=answer==='no'?0:Number($('#rsvpCount').value);
     button.disabled=true;
-    try{const result=await weddingAPI('rsvp',{answer,count});managedInvitation=result.guest;$('#rsvpStatus').textContent='បានរក្សាទុក · Your response was saved.'}
+    try{const result=await weddingAPI('rsvp',{answer,count});managedInvitation=result.guest;showGuestTable(result.guest);$('#rsvpStatus').textContent='បានរក្សាទុក · Your response was saved.'}
     catch(error){$('#rsvpStatus').textContent='មិនអាចរក្សាទុកបានទេ · '+error.message}
     finally{button.disabled=false}
   });

@@ -4,10 +4,11 @@ const assert=require('node:assert/strict');
 const {createHandler}=require('../api/wedding.js');
 const env={BLOB_READ_WRITE_TOKEN:'mock',WEDDING_ADMIN_KEY:'x'.repeat(48)};
 function harness(){
-  let state=null,rev=0;
+  let state=null,rev=0;const media=new Map();
   const blob={
-    get:async()=>state===null?null:{statusCode:200,blob:{etag:String(rev)},stream:new Response(state).body},
-    put:async(_path,value,opts)=>{assert.equal(opts.access,'private');if(state!==null&&opts.ifMatch!==String(rev)){const e=Error('conflict');e.name='BlobPreconditionFailedError';throw e}state=value;rev++}
+    get:async(path)=>{if(path==='wedding/v3/state.json')return state===null?null:{statusCode:200,blob:{etag:String(rev)},stream:new Response(state).body};const value=media.get(path);return value?{statusCode:200,blob:{etag:'media'},stream:new Response(value).body}:null},
+    put:async(path,value,opts)=>{assert.equal(opts.access,'private');if(path!=='wedding/v3/state.json'){if(media.has(path))throw Error('exists');media.set(path,Buffer.from(value));return}if(state!==null&&opts.ifMatch!==String(rev)){const e=Error('conflict');e.name='BlobPreconditionFailedError';throw e}state=value;rev++},
+    del:async path=>{media.delete(path)}
   };
   const handler=createHandler({loadBlob:async()=>blob,makeQR:async url=>'data:image/png;base64,'+Buffer.from(url).toString('base64'),env});
   return async(action,fields={},auth=false,method='POST',url='/api/wedding')=>{
@@ -101,4 +102,40 @@ test('payment QR is admin-managed, hidden until confirmed and revision protected
  assert.equal((await api('settings',{},false,'GET','/api/wedding?paymentQR='+live.revision)).code,404);
  const removed=(await api('adminPayment',{expectedRevision:hidden.revision,remove:true},true)).data.payment;
  assert.equal(removed.image,'');assert.equal(removed.enabled,false);
+});
+
+test('organizer photos are scoped to the managed invitation and revocable',async()=>{
+ const api=harness(),a=(await api('adminCreate',{name:'Guest A',maxGuests:2},true)).data.guest,b=(await api('adminCreate',{name:'Guest B',maxGuests:1},true)).data.guest;
+ const image=await require('qrcode').toDataURL('test picture only',{width:240});
+ const id='a'.repeat(24),payload={token:a.token,id,image,caption:'Wedding memory',confirmed:true};
+ assert.equal((await api('adminGuestPhotoAdd',payload)).code,401);
+ assert.equal((await api('adminGuestPhotoAdd',{...payload,confirmed:false},true)).code,400);
+ assert.equal((await api('adminGuestPhotoAdd',payload,true)).code,201);
+ assert.equal((await api('adminGuestPhotoAdd',payload,true)).code,200);
+ assert.equal((await api('guestPhotos',{token:a.token})).data.photos.length,1);
+ assert.equal((await api('guestPhotos',{token:b.token})).data.photos.length,0);
+ assert.equal((await api('guestPhotoImage',{token:b.token,id})).code,404);
+ assert.equal((await api('guestPhotoImage',{token:a.token,id})).data.image,image);
+ assert.equal((await api('adminGuestPhotoImage',{token:a.token,id})).code,401);
+ assert.equal((await api('settings',{},false,'GET')).data.settings.guestPhotos,undefined);
+ assert.equal((await api('adminGuestPhotoRemove',{token:a.token,id},true)).data.storageDeleted,true);
+ assert.equal((await api('guestPhotoImage',{token:a.token,id})).code,404);
+ const id2='b'.repeat(24);await api('adminGuestPhotoAdd',{...payload,id:id2},true);
+ await api('adminDelete',{token:a.token},true);assert.equal((await api('guestPhotoImage',{token:a.token,id:id2})).code,404);
+});
+test('separate currency QR codes retain primary payment and table information is scoped',async()=>{
+ const api=harness(),image=await require('qrcode').toDataURL('test QR only',{width:240});
+ const primary=await api('adminPayment',{expectedRevision:null,enabled:true,image,recipient:'Test',bank:'Test',currency:'both',confirmed:true},true);
+ assert.equal(primary.code,200);
+ const usd=await api('adminPayment',{slot:'USD',expectedRevision:null,enabled:true,image,recipient:'Test USD',bank:'Test',currency:'USD',confirmed:true},true);
+ assert.equal(usd.code,200);
+ const pub=(await api('settings',{},false,'GET')).data.settings;
+ assert.equal(pub.payments.length,2);assert.equal(pub.payment.revision,primary.data.payment.revision);assert.ok(pub.payments.every(p=>!p.image));
+ assert.equal((await api('adminPaymentGet',{slot:'USD'})).code,401);
+ assert.equal((await api('adminPaymentGet',{slot:'USD'},true)).data.payment.image,image);
+ const a=(await api('adminCreate',{name:'Assigned',maxGuests:1},true)).data.guest;
+ const t=(await api('adminTable',{name:'Table 8',capacity:4},true)).data.table;
+ await api('adminEdit',{token:a.token,name:a.name,maxGuests:1,category:'other',tableId:t.id},true);
+ const guest=(await api('guest',{token:a.token})).data.guest;
+ assert.equal(guest.tableName,'Table 8');assert.equal(guest.tableId,undefined);
 });

@@ -17,6 +17,10 @@ const CATEGORIES=['family','friends','colleagues','vip','other'];
 const currencies=['USD','KHR'];
 function normalizeState(state){
   state.payment={...blankPayment(),...(state.payment||{})};
+  state.guestPhotos=state.guestPhotos||{};
+  state.extraPayments=state.extraPayments||{};
+  state.paymentHistory=Array.isArray(state.paymentHistory)?state.paymentHistory:[];
+
   state.tables=state.tables||{};
   state.finance=state.finance||{};
   state.budget=state.budget||{USD:0,KHR:0};
@@ -86,8 +90,23 @@ function publishedPayment(p){
   return p?.enabled&&p.image&&p.revision?{enabled:true,recipient:p.recipient,bank:p.bank,currency:p.currency,revision:p.revision}:{enabled:false};
 }
 
-function publicSettings(settings,payment){return {announcement:settings.announcement,rsvpOpen:settings.rsvpOpen,wishOpen:settings.wishOpen,albumMode:settings.albumMode,payment:publishedPayment(payment)}}
-function publicGuest(r){return {name:r.name,maxGuests:r.maxGuests,rsvp:r.rsvp,count:r.count,wish:r.wish||''}}
+
+const paymentSlots=['primary','USD','KHR'];
+function paymentAt(state,slot){return slot==='primary'?state.payment:{...blankPayment(),...(state.extraPayments[slot]||{})}}
+function paymentAudit(state,slot,action,p){
+  state.paymentHistory.push({slot,action,enabled:!!p.enabled,recipient:p.recipient||'',at:new Date().toISOString()});
+  state.paymentHistory=state.paymentHistory.slice(-100);
+}
+function publicSettings(settings,payment,state){return {announcement:settings.announcement,rsvpOpen:settings.rsvpOpen,wishOpen:settings.wishOpen,albumMode:settings.albumMode,payment:publishedPayment(payment),payments:state?paymentSlots.map(slot=>({slot,...publishedPayment(paymentAt(state,slot))})).filter(p=>p.enabled):[]}}
+function publicGuest(r,state){return {name:r.name,maxGuests:r.maxGuests,rsvp:r.rsvp,count:r.count,wish:r.wish||'',tableName:state?.tables?.[r.tableId]?.name||''}}
+function photoPath(id){return 'wedding/v4/guest-photos/'+id+'.bin'}
+function photoInfo(id,r){return {id,caption:r.caption,createdAt:r.createdAt,status:r.status}}
+function photosFor(state,token,includePending=false){return Object.entries(state.guestPhotos).filter(([,p])=>p.token===token&&(includePending||p.status==='ready')).map(([id,p])=>photoInfo(id,p)).sort((a,b)=>a.createdAt.localeCompare(b.createdAt))}
+async function deletePhotoBlob(blob,id,env){
+  try{if(typeof blob.del==='function'){await blob.del(photoPath(id),{token:env.BLOB_READ_WRITE_TOKEN});return true}}catch{}
+  return false;
+}
+
 function createHandler({loadBlob,makeQR,env=process.env}={}){
   loadBlob=loadBlob||(()=>import('@vercel/blob'));
   makeQR=makeQR||((url)=>require('qrcode').toDataURL(url,{width:360,margin:4,errorCorrectionLevel:'M'}));
@@ -129,41 +148,116 @@ function createHandler({loadBlob,makeQR,env=process.env}={}){
       if(revision!==null)b={action:'paymentImage',revision};
     }
     if(typeof b==='string'){if(b.length>1500000)return res.status(413).json({error:'Request too large'});try{b=JSON.parse(b)}catch{return res.status(400).json({error:'Invalid request'})}}
-    if(!b||typeof b!=='object'||Array.isArray(b)||JSON.stringify(b).length>(b.action==='adminPayment'?1500000:65536))return res.status(400).json({error:'Invalid request'});
+    if(!b||typeof b!=='object'||Array.isArray(b)||JSON.stringify(b).length>(['adminPayment','adminGuestPhotoAdd'].includes(b.action)?1500000:65536))return res.status(400).json({error:'Invalid request'});
     const action=b.action;
-    const admin=['adminList','adminCreate','adminDelete','adminSettings','adminQR','adminImport','adminEdit','adminTable','adminCheckIn','adminWishMeta','adminFinance','adminBudget','adminPayment'].includes(action);
+    const admin=['adminList','adminCreate','adminDelete','adminSettings','adminQR','adminImport','adminEdit','adminTable','adminCheckIn','adminWishMeta','adminFinance','adminBudget','adminPayment','adminPaymentGet','adminGuestPhotoAdd','adminGuestPhotoRemove','adminGuestPhotoList','adminGuestPhotoImage'].includes(action);
     if(admin&&!sameSecret((req.headers.authorization||'').replace(/^Bearer /,''),env.WEDDING_ADMIN_KEY))return res.status(401).json({error:'Admin authentication required'});
-    if(!admin&&!['settings','guest','rsvp','wish','paymentImage'].includes(action))return res.status(400).json({error:'Invalid action'});
-    if(['guest','rsvp','wish','adminDelete','adminQR','adminEdit','adminCheckIn','adminWishMeta'].includes(action)&&!validToken(b.token))return res.status(400).json({error:'Invalid invitation'});
+    if(!admin&&!['settings','guest','rsvp','wish','paymentImage','guestPhotos','guestPhotoImage'].includes(action))return res.status(400).json({error:'Invalid action'});
+    if(['guest','rsvp','wish','adminDelete','adminQR','adminEdit','adminCheckIn','adminWishMeta','adminGuestPhotoAdd','adminGuestPhotoRemove','adminGuestPhotoList','adminGuestPhotoImage','guestPhotos','guestPhotoImage'].includes(action)&&!validToken(b.token))return res.status(400).json({error:'Invalid invitation'});
     try{
       const blob=await loadBlob();
-      if(action==='settings'){const {state}=await readState(blob);return res.status(200).json({settings:publicSettings(state.settings,state.payment)})}
-      if(action==='adminList'){const {state}=await readState(blob);return res.status(200).json({guests:Object.entries(state.guests).map(([token,r])=>adminRecord(token,r)),settings:publicSettings(state.settings,state.payment),tables:Object.entries(state.tables).map(([id,r])=>({id,...r})),finance:Object.entries(state.finance).map(([id,r])=>({id,...r})),budget:state.budget,payment:state.payment})}
+      if(action==='settings'){const {state}=await readState(blob);return res.status(200).json({settings:publicSettings(state.settings,state.payment,state)})}
+      if(action==='adminList'){const {state}=await readState(blob);return res.status(200).json({guests:Object.entries(state.guests).map(([token,r])=>adminRecord(token,r)),settings:publicSettings(state.settings,state.payment,state),tables:Object.entries(state.tables).map(([id,r])=>({id,...r})),finance:Object.entries(state.finance).map(([id,r])=>({id,...r})),budget:state.budget,payment:state.payment,paymentHistory:state.paymentHistory,paymentSlots:paymentSlots.map(slot=>({slot,enabled:!!paymentAt(state,slot).enabled,configured:!!paymentAt(state,slot).image}))})}
 
       if(action==='paymentImage'){
         if(req.method!=='GET'||!validId(b.revision))throw failure(404,'Payment QR not available');
-        const {state}=await readState(blob),p=state.payment;
-        if(!p.enabled||!p.image||p.revision!==b.revision)throw failure(404,'Payment QR not available');
+        const {state}=await readState(blob),p=paymentSlots.map(slot=>paymentAt(state,slot)).find(p=>p.enabled&&p.image&&p.revision===b.revision);
+        if(!p)throw failure(404,'Payment QR not available');
         const {bytes,mime}=validPaymentImage(p.image);
         res.setHeader('Content-Type',mime);
         res.setHeader('Content-Disposition','inline; filename="wedding-gift-qr.'+(mime==='image/png'?'png':'jpg')+'"');
         res.setHeader('Content-Security-Policy',"default-src 'none'; sandbox");
         return res.status(200).send(bytes);
       }
+      if(action==='adminPaymentGet'){
+        if(!paymentSlots.includes(b.slot))throw failure(400,'Invalid payment settings');
+        const {state}=await readState(blob);return res.status(200).json({payment:paymentAt(state,b.slot)});
+      }
       if(action==='adminPayment'){
+        const slot=b.slot||'primary';
+        if(!paymentSlots.includes(slot))throw failure(400,'Invalid payment settings');
+        if(slot!=='primary'&&b.remove!==true&&b.currency!==slot)throw failure(400,'Invalid payment settings');
+        if(slot!=='primary'&&typeof b.image==='string'&&b.image.length>Math.ceil(512*1024/3)*4+64)throw failure(400,'Invalid payment QR image');
         if(!(b.expectedRevision===null||validId(b.expectedRevision)))throw failure(400,'Invalid payment settings');
         if(b.remove!==true&&(typeof b.enabled!=='boolean'||typeof b.recipient!=='string'||typeof b.bank!=='string'||!['','USD','KHR','both'].includes(b.currency)))throw failure(400,'Invalid payment settings');
         if(b.image!==undefined)validPaymentImage(b.image);
         const revision=crypto.randomBytes(12).toString('hex');
         const payment=await changeState(blob,state=>{
-          const current=state.payment;
+          const current=paymentAt(state,slot);
+          const save=p=>{if(slot==='primary')state.payment=p;else state.extraPayments[slot]=p;return p};
           if(current.revision!==b.expectedRevision)throw failure(409,'Payment QR changed; refresh first');
-          if(b.remove===true){state.payment={...blankPayment(),revision};return state.payment}
+          if(b.remove===true){const removed=save({...blankPayment(),revision});paymentAudit(state,slot,'remove',removed);return removed}
           const next={enabled:b.enabled,image:b.image===undefined?current.image:b.image,recipient:clean(b.recipient,100),bank:clean(b.bank,80),currency:b.currency,revision};
           if(next.enabled&&(!next.image||!next.recipient||b.confirmed!==true))throw failure(400,'Confirm the payment recipient and QR before publishing');
-          state.payment=next;return next;
+          paymentAudit(state,slot,'save',next);return save(next);
         });
         return res.status(200).json({payment});
+      }
+
+      // Images are separate private blobs; tokens are checked on every guest read.
+      if(action==='adminGuestPhotoList'||action==='guestPhotos'){
+        const {state}=await readState(blob),r=state.guests[b.token];
+        if(!r)throw failure(404,'Invitation not found');
+        return res.status(200).json({photos:photosFor(state,b.token,action==='adminGuestPhotoList'),name:r.name});
+      }
+      if(action==='adminGuestPhotoImage'||action==='guestPhotoImage'){
+        if(!validId(b.id))throw failure(404,'Photo not available');
+        const {state}=await readState(blob),p=state.guestPhotos[b.id];
+        if(!state.guests[b.token]||!p||p.token!==b.token||p.status!=='ready')throw failure(404,'Photo not available');
+        const result=await blob.get(photoPath(b.id),{access:'private',useCache:false,token:env.BLOB_READ_WRITE_TOKEN});
+        if(!result||result.statusCode!==200||!result.stream)throw failure(404,'Photo not available');
+        const bytes=Buffer.from(await new Response(result.stream).arrayBuffer());
+        if(bytes.length>MAX_PAYMENT_BYTES||crypto.createHash('sha256').update(bytes).digest('hex')!==p.hash)throw failure(404,'Photo not available');
+        return res.status(200).json({image:'data:'+p.mime+';base64,'+bytes.toString('base64')});
+      }
+      if(action==='adminGuestPhotoAdd'){
+        if(!validId(b.id)||b.confirmed!==true)throw failure(400,'Confirm private photo sharing');
+        const {bytes,mime}=validPaymentImage(b.image),hash=crypto.createHash('sha256').update(bytes).digest('hex'),caption=clean(b.caption,160),id=b.id;
+        const reserved=await changeState(blob,state=>{
+          if(!state.guests[b.token])throw failure(404,'Invitation not found');
+          const existing=state.guestPhotos[id];
+          if(existing){
+            if(existing.token!==b.token||existing.hash!==hash||existing.caption!==caption)throw failure(409,'Photo upload ID already used');
+            return existing;
+          }
+          if(Object.keys(state.guestPhotos).length>=500||photosFor(state,b.token,true).length>=10)throw failure(409,'Photo limit reached');
+          const record={token:b.token,caption,mime,hash,status:'uploading',createdAt:new Date().toISOString()};
+          state.guestPhotos[id]=record;return record;
+        });
+        if(reserved.status!=='ready'){
+          try{
+            await blob.put(photoPath(id),bytes,{access:'private',token:env.BLOB_READ_WRITE_TOKEN,contentType:mime,addRandomSuffix:false,allowOverwrite:false});
+          }catch(error){
+            const existing=await blob.get(photoPath(id),{access:'private',useCache:false,token:env.BLOB_READ_WRITE_TOKEN});
+            if(!existing||existing.statusCode!==200||!existing.stream)throw error;
+            const previous=Buffer.from(await new Response(existing.stream).arrayBuffer());
+            if(crypto.createHash('sha256').update(previous).digest('hex')!==hash)throw error;
+          }
+          try{
+            const result=await changeState(blob,state=>{
+              const p=state.guestPhotos[id];
+              if(!state.guests[b.token]||!p||p.token!==b.token||p.hash!==hash)throw failure(409,'Photo upload changed');
+              p.status='ready';return photoInfo(id,p);
+            });
+            return res.status(201).json({photo:result});
+          }catch(error){
+            // A concurrent revoke/removal must never make a photo visible again.
+            const {state}=await readState(blob);
+            if(!state.guestPhotos[id])await deletePhotoBlob(blob,id,env);
+            throw error;
+          }
+        }
+        return res.status(200).json({photo:photoInfo(id,reserved)});
+      }
+      if(action==='adminGuestPhotoRemove'){
+        if(!validId(b.id))throw failure(400,'Invalid photo');
+        await changeState(blob,state=>{
+          const record=state.guestPhotos[b.id];
+          if(!state.guests[b.token]||!record||record.token!==b.token)throw failure(404,'Photo not available');
+          delete state.guestPhotos[b.id];
+        });
+        const deleted=await deletePhotoBlob(blob,b.id,env);
+        return res.status(200).json({removed:b.id,storageDeleted:deleted});
       }
       if(action==='adminQR'){
         const {state}=await readState(blob);
@@ -258,17 +352,21 @@ function createHandler({loadBlob,makeQR,env=process.env}={}){
         await changeState(blob,state=>{if(Object.keys(state.finance).length>=2000)throw failure(409,'Finance entry limit reached');state.finance[id]=entry});
         return res.status(201).json({entry:{id,...entry}});
       }
-      if(action==='adminDelete'){await changeState(blob,state=>{delete state.guests[b.token]});return res.status(200).json({ok:true})}
+      if(action==='adminDelete'){
+        const removed=await changeState(blob,state=>{const ids=photosFor(state,b.token,true).map(p=>p.id);for(const id of ids)delete state.guestPhotos[id];delete state.guests[b.token];return ids});
+        const cleaned=await Promise.all(removed.map(id=>deletePhotoBlob(blob,id,env)));
+        return res.status(200).json({ok:true,storageDeleted:cleaned.every(Boolean)});
+      }
       if(action==='adminSettings'){
         if(typeof b.announcement!=='string'||typeof b.rsvpOpen!=='boolean'||typeof b.wishOpen!=='boolean'||!['auto','on','off'].includes(b.albumMode))throw failure(400,'Invalid settings');
         const settings={announcement:clean(b.announcement,400),rsvpOpen:b.rsvpOpen,wishOpen:b.wishOpen,albumMode:b.albumMode};
-        const saved=await changeState(blob,state=>{state.settings=settings;return publicSettings(settings,state.payment)});
+        const saved=await changeState(blob,state=>{state.settings=settings;return publicSettings(settings,state.payment,state)});
         return res.status(200).json({settings:saved});
       }
       if(action==='guest'){
         const {state}=await readState(blob),record=state.guests[b.token];
         if(!record)throw failure(404,'Invitation not found');
-        return res.status(200).json({guest:publicGuest(record),settings:publicSettings(state.settings,state.payment)});
+        return res.status(200).json({guest:publicGuest(record,state),settings:publicSettings(state.settings,state.payment,state)});
       }
       let value,count=0;
       if(action==='rsvp'){
@@ -286,7 +384,7 @@ function createHandler({loadBlob,makeQR,env=process.env}={}){
           if(record.wish!==value){record.wish=value;record.wishAt=new Date().toISOString();record.wishRead=false;record.wishFavorite=false}
         }
         record.updatedAt=new Date().toISOString();
-        return publicGuest(record);
+        return publicGuest(record,state);
       });
       return res.status(200).json({guest});
     }catch(error){if(error.status)return res.status(error.status).json({error:error.message});console.error('Wedding service storage or QR operation failed');return res.status(503).json({error:'Online service unavailable. Please try again later'})}
