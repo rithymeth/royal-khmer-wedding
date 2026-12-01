@@ -41,3 +41,39 @@ test('concurrent updates retain RSVP and wish',async()=>{
  assert.deepEqual(responses.map(x=>x.code),[200,200]);
  const guest=(await api('guest',{token})).data.guest;assert.equal(guest.count,2);assert.equal(guest.wish,'Happy wedding');
 });
+
+
+test('bulk import, tables, guest edits and idempotent check-in stay private',async()=>{
+ const api=harness();
+ const imported=await api('adminImport',{rows:[{name:'Family A',maxGuests:3,category:'family'},{name:'Friend B',maxGuests:2,category:'friends'}]},true);
+ assert.equal(imported.code,201);const [a,b]=imported.data.guests;
+ assert.equal((await api('adminImport',{rows:[{name:'Family A',maxGuests:1}]},true)).code,409);
+ const t=await api('adminTable',{name:'Table 1',capacity:4},true);const id=t.data.table.id;
+ assert.equal((await api('adminEdit',{token:a.token,name:a.name,maxGuests:3,category:'family',tableId:id},true)).code,200);
+ assert.equal((await api('adminEdit',{token:b.token,name:b.name,maxGuests:2,category:'friends',tableId:id},true)).code,409);
+ assert.equal((await api('adminTable',{id,remove:true},true)).code,409);
+ assert.equal((await api('adminCheckIn',{token:a.token,arrived:2})).code,401);
+ assert.equal((await api('adminCheckIn',{token:a.token,arrived:2},true)).data.guest.arrived,2);
+ assert.equal((await api('adminCheckIn',{token:a.token,arrived:2},true)).data.guest.arrived,2);
+ assert.equal((await api('adminCheckIn',{token:a.token,arrived:1},true)).code,409);
+ assert.equal((await api('adminCheckIn',{token:a.token,arrived:1,correct:true},true)).data.guest.arrived,1);
+ assert.equal((await api('guest',{token:a.token})).data.guest.tableId,undefined);
+ assert.equal((await api('guest',{token:a.token})).data.guest.arrived,undefined);
+});
+test('wish metadata is reset on new wishes; finance is admin only',async()=>{
+ const api=harness(),token=(await api('adminCreate',{name:'Guest',maxGuests:1},true)).data.guest.token;
+ await api('wish',{token,message:'First'});
+ const first=(await api('adminList',{},true)).data.guests[0];
+ assert.ok(first.wishAt);
+ const meta=await api('adminWishMeta',{token,wish:first.wish,wishAt:first.wishAt,read:true,favorite:true},true);
+ assert.equal(meta.data.guest.wishFavorite,true);
+ await api('wish',{token,message:'Second'});
+ const current=(await api('adminList',{},true)).data.guests[0];
+ assert.equal(current.wishRead,false);assert.equal(current.wishFavorite,false);
+ assert.equal((await api('adminWishMeta',{token,wish:'First',wishAt:first.wishAt,read:true,favorite:true},true)).code,409);
+ assert.equal((await api('adminFinance',{label:'Venue',type:'expense',currency:'USD',amount:10000})).code,401);
+ assert.equal((await api('adminFinance',{label:'Venue',type:'expense',currency:'USD',amount:10000},true)).code,201);
+ assert.equal((await api('adminBudget',{USD:20000,KHR:100000},true)).code,200);
+ assert.equal((await api('adminList',{},true)).data.finance.length,1);
+ assert.equal((await api('settings',{},false,'GET')).data.finance,undefined);
+});

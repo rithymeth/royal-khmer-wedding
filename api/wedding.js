@@ -11,7 +11,44 @@ function sameSecret(a,b){
   return crypto.timingSafeEqual(hash(a),hash(b));
 }
 function failure(status,message){return Object.assign(new Error(message),{status});}
-function emptyState(){return {version:1,guests:{},settings:{...DEFAULTS}}}
+function emptyState(){return normalizeState({version:1,guests:{},settings:{...DEFAULTS}})}
+
+const CATEGORIES=['family','friends','colleagues','vip','other'];
+const currencies=['USD','KHR'];
+function normalizeState(state){
+  state.tables=state.tables||{};
+  state.finance=state.finance||{};
+  state.budget=state.budget||{USD:0,KHR:0};
+  for(const r of Object.values(state.guests)){
+    if(!CATEGORIES.includes(r.category))r.category='other';
+    if(typeof r.tableId!=='string')r.tableId='';
+    if(!Number.isInteger(r.arrived))r.arrived=0;
+    if(typeof r.wishAt!=='string')r.wishAt=null;
+    if(typeof r.wishRead!=='boolean')r.wishRead=false;
+    if(typeof r.wishFavorite!=='boolean')r.wishFavorite=false;
+  }
+  return state;
+}
+const adminRecord=(token,r)=>({token,...r});
+const validId=v=>typeof v==='string'&&/^[a-f0-9]{24}$/.test(v);
+function party(input){
+  const name=clean(input?.name,100),maxGuests=Number(input?.maxGuests),category=input?.category||'other';
+  if(!name||!Number.isInteger(maxGuests)||maxGuests<1||maxGuests>10||!CATEGORIES.includes(category))throw failure(400,'Invalid guest details');
+  return {name,maxGuests,category};
+}
+function newGuest(input){
+  return {...party(input),rsvp:'pending',count:0,wish:'',createdAt:new Date().toISOString(),updatedAt:null,tableId:'',arrived:0,checkedInAt:null,wishAt:null,wishRead:false,wishFavorite:false};
+}
+function reserved(state,tableId,except=''){
+  return Object.entries(state.guests).filter(([token,r])=>token!==except&&r.tableId===tableId).reduce((sum,[,r])=>sum+r.maxGuests,0);
+}
+function checkTable(state,tableId,maxGuests,except=''){
+  if(!tableId)return;
+  if(!validId(tableId)||!state.tables[tableId])throw failure(400,'Table not found');
+  if(reserved(state,tableId,except)+maxGuests>state.tables[tableId].capacity)throw failure(409,'Not enough seats at this table');
+}
+function safeMoney(v){return Number.isSafeInteger(v)&&v>=0&&v<=1000000000000}
+
 function publicSettings(settings){return {announcement:settings.announcement,rsvpOpen:settings.rsvpOpen,wishOpen:settings.wishOpen,albumMode:settings.albumMode}}
 function publicGuest(r){return {name:r.name,maxGuests:r.maxGuests,rsvp:r.rsvp,count:r.count,wish:r.wish||''}}
 function createHandler({loadBlob,makeQR,env=process.env}={}){
@@ -23,7 +60,7 @@ function createHandler({loadBlob,makeQR,env=process.env}={}){
     if(result.statusCode!==200||!result.stream||!result.blob?.etag)throw Error('Unable to read private state');
     const state=await new Response(result.stream).json();
     if(state.version!==1||!state.guests||typeof state.guests!=='object'||Array.isArray(state.guests)||!state.settings)throw Error('Invalid private state');
-    return {state,etag:result.blob.etag};
+    return {state:normalizeState(state),etag:result.blob.etag};
   }
   async function changeState(blob,edit){
     for(let attempt=0;attempt<5;attempt++){
@@ -50,17 +87,17 @@ function createHandler({loadBlob,makeQR,env=process.env}={}){
     if(origin&&origin!=='https://'+req.headers.host)return res.status(403).json({error:'Origin not allowed'});
     if(!env.BLOB_READ_WRITE_TOKEN||(env.WEDDING_ADMIN_KEY||'').length<32)return res.status(503).json({error:'Online wedding service is not configured'});
     let b=req.method==='GET'?{action:'settings'}:req.body;
-    if(typeof b==='string'){if(b.length>16000)return res.status(413).json({error:'Request too large'});try{b=JSON.parse(b)}catch{return res.status(400).json({error:'Invalid request'})}}
-    if(!b||typeof b!=='object'||Array.isArray(b)||JSON.stringify(b).length>16000)return res.status(400).json({error:'Invalid request'});
+    if(typeof b==='string'){if(b.length>65536)return res.status(413).json({error:'Request too large'});try{b=JSON.parse(b)}catch{return res.status(400).json({error:'Invalid request'})}}
+    if(!b||typeof b!=='object'||Array.isArray(b)||JSON.stringify(b).length>65536)return res.status(400).json({error:'Invalid request'});
     const action=b.action;
-    const admin=['adminList','adminCreate','adminDelete','adminSettings','adminQR'].includes(action);
+    const admin=['adminList','adminCreate','adminDelete','adminSettings','adminQR','adminImport','adminEdit','adminTable','adminCheckIn','adminWishMeta','adminFinance','adminBudget'].includes(action);
     if(admin&&!sameSecret((req.headers.authorization||'').replace(/^Bearer /,''),env.WEDDING_ADMIN_KEY))return res.status(401).json({error:'Admin authentication required'});
     if(!admin&&!['settings','guest','rsvp','wish'].includes(action))return res.status(400).json({error:'Invalid action'});
-    if(['guest','rsvp','wish','adminDelete','adminQR'].includes(action)&&!validToken(b.token))return res.status(400).json({error:'Invalid invitation'});
+    if(['guest','rsvp','wish','adminDelete','adminQR','adminEdit','adminCheckIn','adminWishMeta'].includes(action)&&!validToken(b.token))return res.status(400).json({error:'Invalid invitation'});
     try{
       const blob=await loadBlob();
       if(action==='settings'){const {state}=await readState(blob);return res.status(200).json({settings:publicSettings(state.settings)})}
-      if(action==='adminList'){const {state}=await readState(blob);return res.status(200).json({guests:Object.entries(state.guests).map(([token,r])=>({token,...r})),settings:publicSettings(state.settings)})}
+      if(action==='adminList'){const {state}=await readState(blob);return res.status(200).json({guests:Object.entries(state.guests).map(([token,r])=>adminRecord(token,r)),settings:publicSettings(state.settings),tables:Object.entries(state.tables).map(([id,r])=>({id,...r})),finance:Object.entries(state.finance).map(([id,r])=>({id,...r})),budget:state.budget})}
       if(action==='adminQR'){
         const {state}=await readState(blob);
         if(!state.guests[b.token])throw failure(404,'Invitation not found');
@@ -70,9 +107,89 @@ function createHandler({loadBlob,makeQR,env=process.env}={}){
       if(action==='adminCreate'){
         const name=clean(b.name,100),maxGuests=Number(b.maxGuests);
         if(!name||!Number.isInteger(maxGuests)||maxGuests<1||maxGuests>10)throw failure(400,'Name and guest limit (1–10) are required');
-        const token=crypto.randomBytes(24).toString('hex'),record={name,maxGuests,rsvp:'pending',count:0,wish:'',createdAt:new Date().toISOString(),updatedAt:null};
+        const token=crypto.randomBytes(24).toString('hex'),record=newGuest({name,maxGuests,category:b.category});
         await changeState(blob,state=>{if(Object.keys(state.guests).length>=1000)throw failure(409,'Guest limit reached');if(state.guests[token])throw failure(409,'Please retry link creation');state.guests[token]=record});
         return res.status(201).json({guest:{token,...record}});
+      }
+
+      if(action==='adminImport'){
+        if(!Array.isArray(b.rows)||b.rows.length<1||b.rows.length>100)throw failure(400,'Import must contain 1–100 guests');
+        const records=b.rows.map(row=>({token:crypto.randomBytes(24).toString('hex'),record:newGuest(row)}));
+        const result=await changeState(blob,state=>{
+          // All-or-nothing import. Reject duplicate names to avoid creating duplicate invitations after a retry.
+          const seen=new Set(Object.values(state.guests).map(r=>r.name.normalize('NFC').toLowerCase()));
+          if(Object.keys(state.guests).length+records.length>1000)throw failure(409,'Guest limit reached');
+          for(const {record} of records){const name=record.name.normalize('NFC').toLowerCase();if(seen.has(name))throw failure(409,'Duplicate guest name');seen.add(name)}
+          for(const {token,record} of records){if(state.guests[token])throw failure(409,'Please retry link creation');state.guests[token]=record}
+          return records.map(({token,record})=>adminRecord(token,record));
+        });
+        return res.status(201).json({guests:result});
+      }
+      if(action==='adminEdit'){
+        const details=party(b),tableId=typeof b.tableId==='string'?b.tableId:'';
+        const guest=await changeState(blob,state=>{
+          const r=state.guests[b.token];if(!r)throw failure(404,'Invitation not found');
+          if(details.maxGuests<Math.max(r.count||0,r.arrived||0))throw failure(409,'Guest limit below confirmed or arrived count');
+          checkTable(state,tableId,details.maxGuests,b.token);
+          Object.assign(r,details,{tableId});return adminRecord(b.token,r);
+        });
+        return res.status(200).json({guest});
+      }
+      if(action==='adminTable'){
+        const id=b.id||crypto.randomBytes(12).toString('hex');
+        if(!validId(id))throw failure(400,'Invalid table');
+        if(b.remove===true){
+          await changeState(blob,state=>{if(reserved(state,id)>0)throw failure(409,'Table still has assigned guests');delete state.tables[id]});
+          return res.status(200).json({removed:id});
+        }
+        const name=clean(b.name,40),capacity=Number(b.capacity);
+        if(!name||!Number.isInteger(capacity)||capacity<1||capacity>30)throw failure(400,'Invalid table');
+        const table=await changeState(blob,state=>{
+          if(b.id&&!state.tables[id])throw failure(404,'Table not found');
+          if(!state.tables[id]&&Object.keys(state.tables).length>=100)throw failure(409,'Table limit reached');
+          if(Object.entries(state.tables).some(([k,r])=>k!==id&&r.name.normalize('NFC').toLowerCase()===name.normalize('NFC').toLowerCase()))throw failure(409,'Duplicate table name');
+          if(reserved(state,id)>capacity)throw failure(409,'Not enough seats at this table');
+          state.tables[id]={name,capacity};return {id,name,capacity};
+        });
+        return res.status(200).json({table});
+      }
+      if(action==='adminCheckIn'){
+        const count=Number(b.arrived);
+        if(!Number.isInteger(count)||count<0||count>10)throw failure(400,'Invalid arrival count');
+        const guest=await changeState(blob,state=>{
+          const r=state.guests[b.token];if(!r)throw failure(404,'Invitation not found');
+          if(count>r.maxGuests)throw failure(400,'Guest limit exceeded');
+          if(count<r.arrived&&b.correct!==true)throw failure(409,'Arrival correction requires confirmation');
+          if(count!==r.arrived){r.arrived=count;r.checkedInAt=count?new Date().toISOString():null}
+          return adminRecord(b.token,r);
+        });
+        return res.status(200).json({guest});
+      }
+      if(action==='adminWishMeta'){
+        if(typeof b.wish!=='string'||typeof b.read!=='boolean'||typeof b.favorite!=='boolean')throw failure(400,'Invalid wish update');
+        const guest=await changeState(blob,state=>{
+          const r=state.guests[b.token];if(!r||!r.wish)throw failure(404,'Invitation not found');
+          if(r.wish!==b.wish||(r.wishAt||null)!==(b.wishAt||null))throw failure(409,'Wish changed; refresh first');
+          r.wishRead=b.read;r.wishFavorite=b.favorite;return adminRecord(b.token,r);
+        });
+        return res.status(200).json({guest});
+      }
+      if(action==='adminBudget'){
+        if(!currencies.every(c=>safeMoney(b[c])))throw failure(400,'Invalid budget');
+        const budget={USD:b.USD,KHR:b.KHR};await changeState(blob,state=>{state.budget=budget});
+        return res.status(200).json({budget});
+      }
+      if(action==='adminFinance'){
+        if(b.remove===true){
+          if(!validId(b.id))throw failure(400,'Invalid finance entry');
+          await changeState(blob,state=>{delete state.finance[b.id]});
+          return res.status(200).json({removed:b.id});
+        }
+        const label=clean(b.label,120),type=b.type,currency=b.currency,amount=b.amount;
+        if(!label||!['expense','gift'].includes(type)||!currencies.includes(currency)||!safeMoney(amount)||amount===0)throw failure(400,'Invalid finance entry');
+        const id=crypto.randomBytes(12).toString('hex'),entry={label,type,currency,amount,createdAt:new Date().toISOString()};
+        await changeState(blob,state=>{if(Object.keys(state.finance).length>=2000)throw failure(409,'Finance entry limit reached');state.finance[id]=entry});
+        return res.status(201).json({entry:{id,...entry}});
       }
       if(action==='adminDelete'){await changeState(blob,state=>{delete state.guests[b.token]});return res.status(200).json({ok:true})}
       if(action==='adminSettings'){
@@ -99,7 +216,7 @@ function createHandler({loadBlob,makeQR,env=process.env}={}){
           record.rsvp=value;record.count=count;
         }else{
           if(!state.settings.wishOpen)throw failure(403,'Online wishes are closed');
-          record.wish=value;
+          if(record.wish!==value){record.wish=value;record.wishAt=new Date().toISOString();record.wishRead=false;record.wishFavorite=false}
         }
         record.updatedAt=new Date().toISOString();
         return publicGuest(record);
