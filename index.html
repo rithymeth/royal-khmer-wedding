@@ -1720,6 +1720,30 @@ body.page-paused .hero .portrait-shell:before{animation-play-state:paused!import
   box-shadow:inset 0 0 20px #320c1b77,inset 0 0 0 1px #ffe4ab44;
 }
 </style>
+<style>
+/* Program section: flower timeline markers, naga corner props, display font. */
+#program .paper>.corner{position:absolute;z-index:3;width:clamp(52px,17vw,74px);height:clamp(52px,17vw,74px);opacity:1;pointer-events:none}
+#program .paper>.tl{top:6px;left:6px}
+#program .paper>.tr{top:6px;right:6px}
+#program .paper>.bl{bottom:6px;left:6px}
+#program .paper>.br{bottom:6px;right:6px}
+#program .paper{padding-inline:clamp(26px,8vw,34px)}
+
+#program .ceremony-timeline .event:before{
+  content:'';left:-30px;top:13px;width:25px;height:25px;
+  border:0;border-radius:0;transform:none;
+  background:url("art/jasmine-rosette.webp") center/contain no-repeat;
+  box-shadow:none;filter:drop-shadow(0 1px 2px #68172f66);
+}
+
+/* Khmer display font (Moul, same as the section headings) on titles and labels. */
+h1,h2,h3,h4,.program-day h4,#program .ceremony-timeline .event b,#program .ceremony-timeline .event-time,
+.family-grid>div>b,.nav a .nav-km,.invite-khmer-title,.photo-caption,.v15-garden-caption strong,.guest-plaque strong{
+  font-family:var(--display);font-weight:400;line-height:1.8;
+}
+#program .ceremony-timeline .event b{font-size:14px;line-height:1.9}
+#program .ceremony-timeline .event-time{font-size:11.5px}
+</style>
 </head>
 <body>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden"><defs>
@@ -1749,7 +1773,7 @@ body.page-paused .hero .portrait-shell:before{animation-play-state:paused!import
 <section id="gallery" class="scene reveal"><div class="v14-jasmine-drift" aria-hidden="true"><i style="--j:0;--jx:3%;--jy:29%;--js:15px;--jd:-2s"><svg viewBox="0 0 40 40" aria-hidden="true"><image href="art/jasmine-rosette.webp" width="40" height="40"/></svg></i><i style="--j:1;--jx:91%;--jy:40%;--js:13px;--jd:-5s"><svg viewBox="0 0 40 40" aria-hidden="true"><image href="art/jasmine-rosette.webp" width="40" height="40"/></svg></i><i style="--j:2;--jx:6%;--jy:64%;--js:10px;--jd:-7s"><svg viewBox="0 0 40 40" aria-hidden="true"><image href="art/jasmine-rosette.webp" width="40" height="40"/></svg></i><i style="--j:3;--jx:93%;--jy:76%;--js:17px;--jd:-1s"><svg viewBox="0 0 40 40" aria-hidden="true"><image href="art/jasmine-rosette.webp" width="40" height="40"/></svg></i></div><div class="gallery-title"><svg class="orn"><use href="#crest"/></svg><h2 class="goldtext">កម្រងរូបភាពអនុស្សាវរីយ៍</h2><div class="eyebrow">Our memories</div></div><div class="gallery" id="galleryTrack" tabindex="0" role="region" aria-label="រូបភាព"></div><div class="controls"><button class="arrow" id="prev" aria-label="រូបភាពមុន">‹</button><div class="dots" id="dots"></div><button class="arrow" id="next" aria-label="រូបភាពបន្ទាប់">›</button></div><div class="story-rail" id="galleryStory" aria-hidden="true"></div><p class="gallery-count" id="galleryCount" aria-live="off">01 / 04</p><button type="button" class="button slideshow-launch" id="startSlideshow"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l12-7z"/></svg><span class="play-label">ទស្សនាកម្រងរូបភាព</span></button><p class="note" style="margin-top:6px">អូស ឬចុចលើរូបភាពដើម្បីមើល</p><div class="chapter-divider" aria-hidden="true"><i><svg class="v13-bloom divider-bloom" aria-hidden="true" viewBox="0 0 100 82"><image class="v13-petal" href="art/jasmine-rosette.webp" x="6" y="1" width="88" height="80"/></svg></i></div></section>
 <section id="program" class="scene reveal"><div class="v13-lanterns program-lanterns" aria-hidden="true"><svg class="v13-lantern left" viewBox="0 0 64 136"><use href="#v13-lantern"/></svg><svg class="v13-lantern right" viewBox="0 0 64 136"><use href="#v13-lantern"/></svg></div><img class="program-ornament" alt="" loading="lazy" decoding="async" width="720" height="166"
   src="art/program-lintel.webp">
-<h2 class="goldtext">កម្មវិធីមង្គលការ</h2><div class="eyebrow">Wedding ceremony</div><article class="paper"><h3>កម្មវិធីប្រារព្ធពិធី</h3>
+<h2 class="goldtext">កម្មវិធីមង្គលការ</h2><div class="eyebrow">Wedding ceremony</div><article class="paper"><svg class="corner tl" aria-hidden="true"><use href="#corner-art"/></svg><svg class="corner tr" aria-hidden="true"><use href="#corner-art"/></svg><svg class="corner bl" aria-hidden="true"><use href="#corner-art"/></svg><svg class="corner br" aria-hidden="true"><use href="#corner-art"/></svg><h3>កម្មវិធីប្រារព្ធពិធី</h3>
 <section class="program-day" aria-labelledby="program-friday">
   <h4 id="program-friday"><time datetime="2026-12-25">ថ្ងៃសុក្រ ទី២៥ ខែធ្នូ ឆ្នាំ២០២៦</time></h4>
   <p class="program-date-en" lang="en">Friday, 25 December 2026</p>
