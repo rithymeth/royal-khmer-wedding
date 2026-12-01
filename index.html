@@ -1409,194 +1409,47 @@ body.page-paused .cover-panel #open,
 body.page-paused .hero .portrait-shell:before{animation-play-state:paused!important}
 </style>
 <style>
-/* V18: Match print invitation + Invibless warm gold (champagne, bronze, cream). */
+/* V18: Print typography on the cherry-and-gold palette (keep velvet cherry). */
 :root{
-  --cherry:#b8893d;
-  --cherry-deep:#4a3420;
-  --cherry-shadow:#2a1b10;
-  --cherry-pale:#f7ecd8;
+  --ink:#2a0c16;
+  --cherry:#881c3b;
+  --cherry-deep:#541329;
+  --cherry-shadow:#320c1b;
+  --cherry-pale:#f4dce4;
   --gold:#f0d089;
-  --gold-deep:#c49a45;
+  --gold-deep:#b8893d;
   --ivory:#fff8ee;
-  --paper:#f8f3e6;
-  --ink:#3b2a18;
+  --paper:#fff9f4;
   --body:'Hanuman','Noto Serif Khmer',serif;
   --display:'Moul',Angkor,'Noto Serif Khmer',serif;
   --script:'Great Vibes',cursive;
   --latin:'Cinzel',Georgia,serif;
 }
-body,.cover{
-  background:
-    radial-gradient(ellipse at 50% 8%,#6b4a2eaa 0%,transparent 52%),
-    linear-gradient(180deg,#2a1b10,#1a120c 55%,#24180f);
-}
-.page{
-  background-color:#6e5338!important;
-  background-image:
-    radial-gradient(ellipse at 50% 6%,#ffe7b428,transparent 45%),
-    linear-gradient(90deg,#24170ecc,transparent 14%,transparent 86%,#24170ecc),
-    linear-gradient(#5a422ecc,#5a422ecc),
-    var(--silk)!important;
-  background-size:100% 100%,100% 100%,100% 100%,680px 680px!important;
-  box-shadow:0 0 100px #100a06cc;
-}
-.cover-panel{
-  background-color:#6a4e34!important;
-  background-image:
-    radial-gradient(ellipse at 50% 24%,#fff0c438 0%,transparent 48%),
-    linear-gradient(180deg,#4a342099 0%,#3b2918cc 48%,#2a1b10e8 100%),
-    var(--silk)!important;
-  background-size:100% 100%,100% 100%,640px 640px!important;
-  box-shadow:inset 0 0 0 1px #e2c07a88,inset 0 0 60px #2a1b1066!important;
-}
-/* Hide cherry curtains — Invibless/print use gold filigree, not red velvet. */
-.cover-panel>.silk-canopy{display:none!important}
-.silk-panel.palace-door{
-  background-image:linear-gradient(90deg,#2a1b10cc,#8a653888 12%,#f0d08955 45%,#4a3420cc),var(--silk)!important;
-  border-color:#d4b16a!important;
-  box-shadow:inset 0 0 0 3px #ffe3a270,inset 0 0 28px #1a120cde,0 0 18px #2a1b108c!important;
-}
-.palace-door .door-inner{border-color:#e2c07a!important;box-shadow:inset 0 0 0 2px #4a3420,inset 0 0 22px #2a1b10ab!important}
-.door-handle{border-color:#e2c07a!important;background:linear-gradient(135deg,#f8de96,#9d6525)!important}
-.veil-mark span{background:#4a342091!important;border-color:#ffe4a68c!important;color:#fff8de!important}
-.page{
-  background-color:#5c4630!important;
-  background-image:
-    radial-gradient(ellipse at 50% 0%,#ffe7b430,transparent 42%),
-    linear-gradient(180deg,#4a3420ee 0%,#5c4630 18%,#6a5338 55%,#5c4630 100%),
-    var(--silk)!important;
-  background-size:100% 100%,100% 100%,680px 680px!important;
-}
-.hero{
-  background:linear-gradient(180deg,#4a3420cc 0%,transparent 28%);
-}
+/* Restore cherry velvet curtains and palace doors from V17. */
+.cover-panel>.silk-canopy{display:block!important}
+.cover-panel>.cover-filigree{display:none!important}
 .cover-panel>.palace-emblem{display:none!important}
-.cover-panel>.cover-filigree{
-  order:0;
-  width:min(58%,180px);
-  height:36px;
-  margin:clamp(48px,12vw,78px) auto 6px;
-  color:#f0d089;
-  filter:drop-shadow(0 2px 6px #1a120c88);
-}
-.cover-panel #cover-title{
-  margin-top:0!important;
-  color:#f6df9e!important;
-  text-shadow:0 2px 10px #1a120ccc,0 0 20px #f0d08944!important;
-}
 #invite .invite-script{
-  margin:0 0 10px;
+  margin:2px 0 10px;
   font-family:var(--script)!important;
   font-size:clamp(34px,9vw,48px);
   line-height:1.1;
-  color:#8a6530!important;
+  color:var(--cherry)!important;
   text-align:center;
 }
-.cover-panel>.eyebrow,
-.hero>.eyebrow,
-.gallery-title>.eyebrow,
-#program>.eyebrow,
-#venueSection>.eyebrow{
-  font-family:var(--latin)!important;
-  letter-spacing:.28em!important;
-  color:#f3d9a0!important;
-  opacity:.85;
-}
-.cover-panel>.cover-names,
-.hero .names,
-.paper .names,
-.footer .names{
-  color:#fff4d4!important;
-  text-shadow:0 2px 12px #1a120ce0,0 0 24px #f0d08955!important;
-}
-.cover-panel>.cover-names .cover-amp,
-.hero .names .amp,
-.paper .names .amp,
-.footer .names .amp{color:#f0d089!important}
 .cover-english,
-.hero .names-english{
+.hero .names-english,
+.footer .names-english{
   font-family:var(--script)!important;
   font-size:clamp(28px,8vw,42px)!important;
   line-height:1.2!important;
-  color:#f6df9e!important;
-  text-shadow:0 2px 10px #1a120ccc!important;
-  margin:2px 0 10px!important;
-}
-.cover-panel>.cover-date,
-.hero .date-showcase .date-khmer,
-.hero .date-showcase .date-time,
-.hero .date-showcase .note,
-.hero #countNote,
-.cover-panel .cover-hint{
   color:#ffe9c0!important;
+  text-shadow:0 2px 10px #210812cc!important;
 }
-.hero .date-showcase{
-  background:linear-gradient(145deg,#5a422ef5,#3b2918f0 60%,#4a3420f2)!important;
-  border-color:#e2c07a99!important;
-  box-shadow:0 12px 28px #1a120c66,inset 0 0 0 1px #fff2c722!important;
-}
-.hero .date-split .date-day{color:#f0d089!important}
-.hero .countdown div{
-  background:linear-gradient(150deg,#fffaf0,#f3e4c4)!important;
-  border-color:#d4b16a!important;
-  color:#4a3420!important;
-}
-.hero .countdown b{color:#4a3420!important}
-.hero .countdown small{color:#7a5a34!important}
-.hero .save-date,
-.cover-panel #open,
-.button:not(.outline){
-  background:linear-gradient(155deg,#fff8e4 0%,#e8c878 45%,#c49a45 78%,#fff1c4 100%)!important;
-  color:#3b2918!important;
-  border-color:#fff6d8!important;
-  box-shadow:0 0 0 2px #4a3420,0 0 0 4px #d4b16a,0 10px 24px #1a120c88,inset 0 1px #fffefa!important;
-}
-.cover-panel #open .open-en{color:#6a4a24!important}
-.button.outline,
-.footer .button.outline,
-.footer .replay{
-  color:#ffe9c0!important;
-  border-color:#e2c07a!important;
-  background:#ffffff12!important;
-}
-.nav{
-  background:linear-gradient(145deg,#3b2918f7,#2a1b10f5)!important;
-  border-color:#e2c07a99!important;
-}
-.nav a:not(.active){color:#ffe9c0!important}
-.nav a.active{
-  background:linear-gradient(155deg,#fff8e8,#f0d089)!important;
-  color:#3b2918!important;
-}
-.music{
-  background:linear-gradient(145deg,#6a4e34,#3b2918)!important;
-  border:1px solid #f0d089!important;
-  color:#f3d58c!important;
-  box-shadow:0 0 0 2px #4a3420,0 0 0 3px #d4b16a,0 5px 14px #1a120c90!important;
-}
-.progress,.story-rail span{background:linear-gradient(90deg,#b8893d,#f0d089,#fff8e8)!important}
-
-/* Cream letter card like Invibless / print. */
-.paper,
-#invite .paper,
-#program .paper,
-#venueSection .paper,
-.apology-card{
-  background:
-    radial-gradient(ellipse at 50% 0,#fffdf8,#f8f3e6 58%,#efe4cf)!important;
-  color:var(--ink)!important;
-  border-color:#c49a45!important;
-  box-shadow:0 16px 34px #1a120c55,inset 0 0 0 5px #fffaf0,inset 0 0 0 6px #c49a45!important;
-}
-.paper:before{border-color:#d4b16a88!important}
-.paper h2,.paper h3,
-#invite .paper h2,
-#program .paper h3,
-#program .program-day h4,
-.apology-card h3,
-#venueSection h3{
-  color:#6a4a24!important;
-  font-family:var(--display)!important;
+#invite .paper .names,
+.paper .names{
+  color:var(--cherry-deep)!important;
+  text-shadow:none!important;
 }
 #invite .invite-kicker,
 #invite .invite-en,
@@ -1604,88 +1457,16 @@ body,.cover{
 .apology-card .invite-en,
 #venueSection .venue-kicker{
   font-family:var(--latin)!important;
-  color:#8a6a3a!important;
   letter-spacing:.22em;
   text-transform:uppercase;
-}
-#invite .family-grid div{
-  background:#fffaf3!important;
-  border-color:#e2c07a88!important;
-}
-#invite .family-grid b{color:#6a4a24!important}
-#invite .family-grid span,
-#invite .paper p,
-.apology-card p,
-#venueSection .venue-address{
-  color:#4a3420!important;
-}
-#invite .paper .names{
-  color:#6a4a24!important;
-  text-shadow:none!important;
+  color:var(--cherry)!important;
 }
 #invite .invite-body-en,
 .apology-card .invite-body-en{
   font-family:Georgia,'Times New Roman',serif!important;
   font-style:italic;
-  color:#6a5234!important;
+  color:#5a2340!important;
 }
-#invite .dedication{
-  background:#fff4df!important;
-  border-color:#e2c07a!important;
-  color:#4a3420!important;
-}
-.ceremony-timeline .event,
-.ceremony-timeline .event-time{
-  background:#fffaf3!important;
-  border-color:#e2c07a99!important;
-  color:#4a3420!important;
-}
-.ceremony-timeline .event:before{
-  background:linear-gradient(145deg,#f0d089,#b8893d)!important;
-  box-shadow:0 0 0 2px #d4b16a!important;
-}
-.ceremony-timeline .event b{color:#4a3420!important}
-.ceremony-timeline .event p{color:#6a5234!important}
-.ceremony-timeline:before,.timeline-trace{background:#d4b16a!important}
-#venueSection .venue-when{
-  background:#fff4df!important;
-  border-color:#e2c07a!important;
-  color:#4a3420!important;
-}
-.gallery-frame{
-  background:linear-gradient(145deg,#6a4e34,#3b2918)!important;
-  border-color:#e2c07a!important;
-  box-shadow:inset 0 0 0 3px #4a3420,inset 0 0 0 4px #d4b16a,0 7px 18px #1a120c66!important;
-}
-.photo-number{background:#4a3420!important}
-.dot.thumbnail{background:#2a1b10!important;border-color:#d4b16a!important}
-.dot.thumbnail.active{border-color:#fff;box-shadow:0 0 0 2px #d4b16a}
-.lightbox{background:#2a1b10!important;border-color:#f0d089!important}
-.blessing-card{
-  background:
-    radial-gradient(ellipse at 50% 18%,#8a6538aa,transparent 55%),
-    linear-gradient(165deg,#6a4e34 0%,#4a3420 55%,#2a1b10 100%)!important;
-  border-color:#e2c07a!important;
-}
-.blessing-photo-frame{
-  background:linear-gradient(145deg,#8a6538,#4a3420)!important;
-  border-color:#e2c07a!important;
-  box-shadow:0 0 0 3px #3b2918,0 0 0 4px #d4b16a,0 10px 24px #1a120c8a!important;
-}
-.cover-panel .guest-plaque small{color:#7a5a34!important}
-.cover-panel .guest-plaque strong{color:#4a3420!important}
-.goldtext{color:#f6df9e!important;text-shadow:0 2px 8px #1a120ccc,0 0 18px #f0d08933!important}
-.chapter-divider i{
-  background:radial-gradient(circle at 35% 30%,#fff4d0,#d4a24e 70%,#8a5a28)!important;
-  border-color:#f0d08999!important;
-}
-.portrait-shell .oval{background:#3b2918!important}
-.hero .scroll-cue{
-  background:linear-gradient(145deg,#6a4e34cc,#3b2918cc)!important;
-  border-color:#f0d08988!important;
-  color:#fff6e0!important;
-}
-#effects{opacity:.5}
 @media(max-width:355px){
   .cover-english,.hero .names-english{font-size:26px!important}
 }
