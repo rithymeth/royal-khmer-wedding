@@ -36,3 +36,7 @@ Gift Receipts is disabled by default. Enable it in the authenticated admin dashb
 ## Payment QR save recovery
 
 The dashboard reads the current slot before saving, retains unsaved edits when shared storage is busy, and offers Reload saved QR if another administrator changed that slot. Do not bypass ETag or revision checks. If a response is lost, the dashboard checks whether the intended image and metadata were saved. The server retries conditional writes with bounded backoff. Guests see enabled payment QR metadata and a retry control if the original binary request fails; a revision-checked JSON image fallback serves only currently published QR images. No QR is published automatically. Verify the saved recipient and real bank QR after deployment.
+
+## Independent payment settings storage
+
+Payment settings are now isolated at wedding/v5/payment-settings.json. First save copies existing legacy QR slots and history without modifying guest data. Once the independent document exists, all payment reads use it, including when a QR is removed. Private guest-state reads request identity encoding and bypass cache, with conditional writes retained. The guest, RSVP, photo, finance and receipt data stays at the existing path. Do not roll back to legacy payment writers without coordinating migration. Tests simulate blocked guest-state writes, transient conflicts and legacy QR removal. Production upload verification is still required.
