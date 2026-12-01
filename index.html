@@ -1567,22 +1567,9 @@ body.page-paused .hero .portrait-shell:before{animation-play-state:paused!import
 #invite .paper{
   position:relative;
   overflow:hidden;
-  padding-top:48px;
+  padding-top:32px;
   background:
     radial-gradient(ellipse at 50% 8%,#fffdf8,#fff9f4 55%,#fff1e8)!important;
-}
-#invite .paper:after{
-  content:'';
-  position:absolute;
-  top:0;left:0;right:0;
-  height:34px;
-  background:
-    url("art/carved-lintel.webp") center/auto 100% repeat-x,
-    linear-gradient(180deg,#541329,#7a1f3a);
-  opacity:.98;
-  pointer-events:none;
-  filter:brightness(1.12) saturate(1.05);
-  z-index:2;
 }
 #invite .paper>.corner{z-index:3}
 #invite .invite-khmer-title{
@@ -1736,8 +1723,8 @@ body.page-paused .hero .portrait-shell:before{animation-play-state:paused!import
   box-shadow:none;filter:drop-shadow(0 1px 2px #68172f66);
 }
 
-/* Invitation card: drop the top corner props below the carved lintel. */
-#invite .paper>.tl,#invite .paper>.tr{top:30px}
+/* Invitation card: retain the corner ornaments without the carved lintel. */
+#invite .paper>.tl,#invite .paper>.tr{top:6px}
 
 :root{--body:'Moul',Angkor,'Noto Serif Khmer',serif}
 body,p,.family-grid,.event p,.note,.cover-note{font-family:var(--body)}
@@ -1750,6 +1737,88 @@ h1,h2,h3,h4,.program-day h4,#program .ceremony-timeline .event b,#program .cerem
 }
 #program .ceremony-timeline .event b{font-size:14px;line-height:1.9}
 #program .ceremony-timeline .event-time{font-size:11.5px}
+</style>
+
+<style>
+/* Mobile and embedded-browser layout: allow the invitation cover to scroll
+   from its top, even when browser chrome leaves a short visible viewport. */
+#cover{
+  display:block;
+  bottom:auto;
+  height:100%;
+  height:100dvh;
+  height:var(--invitation-viewport-height,100dvh);
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior-y:contain;
+  -webkit-overflow-scrolling:touch;
+}
+#cover .cover-panel{
+  margin-inline:auto;
+  min-height:100%;
+  padding-inline:clamp(16px,6vw,34px);
+  padding-left:max(clamp(16px,6vw,34px),env(safe-area-inset-left,0px));
+  padding-right:max(clamp(16px,6vw,34px),env(safe-area-inset-right,0px));
+  padding-top:calc(clamp(20px,4vh,44px) + env(safe-area-inset-top,0px));
+  padding-bottom:calc(clamp(16px,3vh,28px) + env(safe-area-inset-bottom,0px));
+}
+#cover .cover-panel>*{flex-shrink:0}
+#cover #open{
+  width:fit-content;
+  min-width:0;
+  max-width:calc(100% - 12px);
+  min-height:46px;
+  padding:8px 16px;
+  gap:5px;
+  flex-wrap:wrap;
+  font-size:clamp(12px,3.45vw,14px);
+  line-height:1.6;
+  white-space:normal;
+}
+#cover #open .open-en{
+  margin-left:0;
+  font-size:11px;
+  line-height:1.4;
+}
+#cover .cover-hint{
+  max-width:100%;
+  margin-top:9px;
+  font-size:10px;
+  overflow-wrap:anywhere;
+}
+.music,#cover .cover-panel .cover-music{
+  top:max(13px,calc(env(safe-area-inset-top,0px) + 8px));
+  right:max(12px,calc((100vw - 560px)/2 + 12px),calc(env(safe-area-inset-right,0px) + 8px));
+}
+.music-status{top:max(60px,calc(env(safe-area-inset-top,0px) + 60px))}
+.nav{bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+.content{padding-bottom:calc(136px + env(safe-area-inset-bottom,0px))}
+@media(max-width:600px){
+  #cover #envelope{width:min(100%,340px);height:auto;aspect-ratio:340/196}
+  #cover .cover-panel>.cover-date{max-width:100%;padding-inline:6px}
+  #cover .cover-panel>.cover-english{max-width:100%;overflow-wrap:anywhere}
+  #cover .cover-panel>.guest-plaque{width:min(100%,290px);padding-inline:42px}
+  #cover.compact-viewport .cover-panel{
+    padding-top:calc(12px + env(safe-area-inset-top,0px));
+    padding-bottom:calc(14px + env(safe-area-inset-bottom,0px));
+  }
+  #cover.compact-viewport #cover-title{margin-top:clamp(24px,8vw,38px);font-size:clamp(12px,3.6vw,15px)}
+  #cover.compact-viewport .cover-panel>.eyebrow{margin-bottom:8px}
+  #cover.compact-viewport .cover-panel>.cover-names{font-size:clamp(22px,6.3vw,30px);gap:2px;margin-bottom:4px}
+  #cover.compact-viewport .cover-panel>.cover-english{font-size:clamp(23px,7vw,32px)!important;margin-bottom:6px}
+  #cover.compact-viewport .cover-panel>.cover-date{margin-bottom:4px;padding-block:4px;font-size:clamp(11px,3.2vw,13px)}
+  #cover.compact-viewport #envelope{width:min(100%,280px);margin-block:10px}
+  #cover.compact-viewport #envelope .seal{width:68px;height:68px}
+  #cover.compact-viewport .guest-plaque{height:70px;margin-bottom:8px}
+  #cover.compact-viewport .cover-hint{margin-top:7px}
+}
+@media(max-width:355px){
+  #cover #open{padding-inline:11px}
+  #cover .cover-panel>.guest-plaque{padding-inline:32px}
+  .content{padding-inline:14px}
+  #invite .paper{padding-inline:12px}
+  #invite .family-grid>div{min-width:0;overflow-wrap:anywhere;padding-inline:4px}
+}
 </style>
 </head>
 <body>
@@ -1770,7 +1839,7 @@ h1,h2,h3,h4,.program-day h4,#program .ceremony-timeline .event b,#program .cerem
 
 <symbol id="v13-lantern" viewBox="0 0 64 136"><image href="art/hanging-lamp.webp" width="64" height="136"/></symbol><symbol id="envelopeCrest" viewBox="0 0 200 54"><g fill="none" stroke="currentColor" stroke-width="1.1"><path d="M3 45Q24 18 49 38Q71 52 100 15Q129 52 151 38Q176 18 197 45M5 49H195M20 52H180"/><g transform="translate(84 43.0) rotate(-35) scale(0.68)"><path d="M0 0C-10 -10 -9 -23 0 -34C9 -23 10 -10 0 0Z" fill="url(#metal)" stroke="#7b532c" stroke-width=".65"/><path d="M0 -3Q-4 -15 0 -27Q4 -15 0 -3" fill="none" stroke="#fff0b7" stroke-width=".6"/></g><g transform="translate(69 40.7) rotate(-44) scale(0.615)"><path d="M0 0C-10 -10 -9 -23 0 -34C9 -23 10 -10 0 0Z" fill="url(#metal)" stroke="#7b532c" stroke-width=".65"/><path d="M0 -3Q-4 -15 0 -27Q4 -15 0 -3" fill="none" stroke="#fff0b7" stroke-width=".6"/></g><g transform="translate(54 40.1) rotate(-53) scale(0.55)"><path d="M0 0C-10 -10 -9 -23 0 -34C9 -23 10 -10 0 0Z" fill="url(#metal)" stroke="#7b532c" stroke-width=".65"/><path d="M0 -3Q-4 -15 0 -27Q4 -15 0 -3" fill="none" stroke="#fff0b7" stroke-width=".6"/></g><g transform="translate(39 41.7) rotate(-62) scale(0.48500000000000004)"><path d="M0 0C-10 -10 -9 -23 0 -34C9 -23 10 -10 0 0Z" fill="url(#metal)" stroke="#7b532c" stroke-width=".65"/><path d="M0 -3Q-4 -15 0 -27Q4 -15 0 -3" fill="none" stroke="#fff0b7" stroke-width=".6"/></g><g transform="translate(24 44.3) rotate(-71) scale(0.42000000000000004)"><path d="M0 0C-10 -10 -9 -23 0 -34C9 -23 10 -10 0 0Z" fill="url(#metal)" stroke="#7b532c" stroke-width=".65"/><path d="M0 -3Q-4 -15 0 -27Q4 -15 0 -3" fill="none" stroke="#fff0b7" stroke-width=".6"/></g><circle cx="77" cy="48" r="1.4" fill="currentColor"/><circle cx="58" cy="48" r="1.4" fill="currentColor"/><circle cx="39" cy="48" r="1.4" fill="currentColor"/><circle cx="20" cy="48" r="1.4" fill="currentColor"/><g transform="translate(116 43.0) rotate(35) scale(0.68)"><path d="M0 0C-10 -10 -9 -23 0 -34C9 -23 10 -10 0 0Z" fill="url(#metal)" stroke="#7b532c" stroke-width=".65"/><path d="M0 -3Q-4 -15 0 -27Q4 -15 0 -3" fill="none" stroke="#fff0b7" stroke-width=".6"/></g><g transform="translate(131 40.7) rotate(44) scale(0.615)"><path d="M0 0C-10 -10 -9 -23 0 -34C9 -23 10 -10 0 0Z" fill="url(#metal)" stroke="#7b532c" stroke-width=".65"/><path d="M0 -3Q-4 -15 0 -27Q4 -15 0 -3" fill="none" stroke="#fff0b7" stroke-width=".6"/></g><g transform="translate(146 40.1) rotate(53) scale(0.55)"><path d="M0 0C-10 -10 -9 -23 0 -34C9 -23 10 -10 0 0Z" fill="url(#metal)" stroke="#7b532c" stroke-width=".65"/><path d="M0 -3Q-4 -15 0 -27Q4 -15 0 -3" fill="none" stroke="#fff0b7" stroke-width=".6"/></g><g transform="translate(161 41.7) rotate(62) scale(0.48500000000000004)"><path d="M0 0C-10 -10 -9 -23 0 -34C9 -23 10 -10 0 0Z" fill="url(#metal)" stroke="#7b532c" stroke-width=".65"/><path d="M0 -3Q-4 -15 0 -27Q4 -15 0 -3" fill="none" stroke="#fff0b7" stroke-width=".6"/></g><g transform="translate(176 44.3) rotate(71) scale(0.42000000000000004)"><path d="M0 0C-10 -10 -9 -23 0 -34C9 -23 10 -10 0 0Z" fill="url(#metal)" stroke="#7b532c" stroke-width=".65"/><path d="M0 -3Q-4 -15 0 -27Q4 -15 0 -3" fill="none" stroke="#fff0b7" stroke-width=".6"/></g><circle cx="123" cy="48" r="1.4" fill="currentColor"/><circle cx="142" cy="48" r="1.4" fill="currentColor"/><circle cx="161" cy="48" r="1.4" fill="currentColor"/><circle cx="180" cy="48" r="1.4" fill="currentColor"/><g transform="translate(100 43) scale(1.13)"><path d="M0 0C-10 -10 -9 -23 0 -34C9 -23 10 -10 0 0Z" fill="url(#metal)" stroke="#7b532c" stroke-width=".65"/><path d="M0 -3Q-4 -15 0 -27Q4 -15 0 -3" fill="none" stroke="#fff0b7" stroke-width=".6"/></g><path d="M93 44L100 37L107 44L100 51Z" fill="url(#metal)"/><circle cx="100" cy="44" r="2.4" fill="#fff5cc"/></g></symbol></defs></svg>
 <div id="effects" class="effects" aria-hidden="true"></div><div class="progress" aria-hidden="true"></div><div id="sealBurst" class="seal-burst" aria-hidden="true"></div>
-<div class="cover" id="cover" role="dialog" aria-modal="true" aria-labelledby="cover-title"><div class="cover-panel"><div class="v13-lanterns cover-lanterns" aria-hidden="true"><svg class="v13-lantern left" viewBox="0 0 64 136"><use href="#v13-lantern"/></svg><svg class="v13-lantern right" viewBox="0 0 64 136"><use href="#v13-lantern"/></svg></div><div class="silk-canopy" aria-hidden="true"><i class="canopy-side left"></i><i class="canopy-side right"></i></div><div class="royal-depth" aria-hidden="true"><div class="light-field"></div><div class="silk-ripple"></div></div><div class="ambient-halo" aria-hidden="true"></div><button type="button" class="music cover-music" id="coverMusic" aria-label="តន្ត្រី" aria-pressed="false" title="តន្ត្រី"><svg class="music-bars" viewBox="0 0 24 24" aria-hidden="true"><path class="music-bar" d="M4 13v6"/><path class="music-bar" d="M9.3 8v11"/><path class="music-bar" d="M14.7 4v15"/><path class="music-bar" d="M20 11v8"/></svg></button><div class="cover-rail left" aria-hidden="true"></div><div class="cover-rail right" aria-hidden="true"></div><svg class="corner tl"><use href="#corner-art"/></svg><svg class="corner tr"><use href="#corner-art"/></svg><svg class="corner bl"><use href="#corner-art"/></svg><svg class="corner br"><use href="#corner-art"/></svg><svg class="royal-pediment" viewBox="0 0 360 100" aria-hidden="true"><image href="art/program-lintel.webp" width="360" height="100"/></svg><svg class="palace-emblem" aria-hidden="true" viewBox="0 0 48 48"><use href="#flower-rosette"/></svg><svg class="cover-filigree" aria-hidden="true" viewBox="0 0 120 40"><use href="#crest"/></svg><h1 id="cover-title" class="goldtext">សិរីមង្គលអាពាហ៍ពិពាហ៍</h1><div class="eyebrow">The Wedding Of</div><div class="cover-names"><span data-groom>តាន់ ផារ៉ាដា</span><span class="cover-amp" aria-hidden="true">&amp;</span><span data-bride>ញ៉ូវ គឹមលាង</span></div><p class="cover-english" lang="en">Tann Pharada &amp; Nhiv Koemleang</p><div class="envelope" id="envelope" aria-hidden="true"><div class="env-stage"><div class="env-ground"></div><div class="env-back"></div><div class="letter"><svg class="orn small"><use href="#envelopeCrest"/></svg><b>សូមគោរពអញ្ជើញ</b><small>ដោយក្តីគោរព និងស្រឡាញ់</small></div><div class="env-front"><svg class="env-decor" aria-hidden="true"><use href="#envelopeCrest"/></svg></div><div class="flap"><svg class="flap-decor" aria-hidden="true"><use href="#envelopeCrest"/></svg></div><div class="seal"><svg><use href="#lotus"/></svg></div><div class="env-shine"></div></div></div><div class="guest-plaque"><svg class="guest-plaque-art" viewBox="0 0 380 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="guestPlaqueGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0bd"/><stop offset=".28" stop-color="#bd8739"/><stop offset=".54" stop-color="#f7df9b"/><stop offset=".78" stop-color="#a8742f"/><stop offset="1" stop-color="#fff0bd"/></linearGradient><linearGradient id="guestPlaqueCream" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff8e3"/><stop offset="1" stop-color="#f1d99b"/></linearGradient></defs><path d="M10 60C24 51 22 40 11 31C28 34 40 28 48 16C57 3 74 9 88 12H292C306 9 323 3 332 16C340 28 352 34 369 31C358 40 356 51 370 60C356 69 358 80 369 89C352 86 340 92 332 104C323 117 306 111 292 108H88C74 111 57 117 48 104C40 92 28 86 11 89C22 80 24 69 10 60Z" fill="url(#guestPlaqueGold)" stroke="#6b421d" stroke-width="2"/><path d="M24 60C36 52 34 45 25 38C40 41 51 34 58 24C67 13 80 19 92 22H288C300 19 313 13 322 24C329 34 340 41 355 38C346 45 344 52 356 60C344 68 346 75 355 82C340 79 329 86 322 96C313 107 300 101 288 98H92C80 101 67 107 58 96C51 86 40 79 25 82C34 75 36 68 24 60Z" fill="url(#guestPlaqueCream)" stroke="#fff3cc" stroke-width="2"/><g fill="none" stroke="#a97934" stroke-width="1.7" stroke-linecap="round"><path d="M36 60C48 43 63 43 66 53C69 62 58 68 51 61C47 57 51 52 56 54M44 62C53 77 69 77 76 66M58 45C65 35 77 36 81 42"/><path d="M36 60C48 43 63 43 66 53C69 62 58 68 51 61C47 57 51 52 56 54M44 62C53 77 69 77 76 66M58 45C65 35 77 36 81 42" transform="translate(380 0) scale(-1 1)"/></g><g fill="#b68136" stroke="#fff0c5" stroke-width="1"><path d="M35 60l6-6 6 6-6 6z"/><path d="M333 60l6-6 6 6-6 6z"/></g></svg><small>ជូនចំពោះ · Dear</small><strong id="guest">ភ្ញៀវកិត្តិយស</strong></div><button class="button" id="open" autofocus>បើកធៀបអញ្ជើញ<span class="open-en" lang="en">· Open Invitation</span></button><p class="cover-hint">ចុចត្រា ឬប៊ូតុង · Tap The Seal · Turn The Sound On</p></div></div>
+<div class="cover" id="cover" role="dialog" aria-modal="true" aria-labelledby="cover-title" tabindex="-1"><div class="cover-panel"><div class="v13-lanterns cover-lanterns" aria-hidden="true"><svg class="v13-lantern left" viewBox="0 0 64 136"><use href="#v13-lantern"/></svg><svg class="v13-lantern right" viewBox="0 0 64 136"><use href="#v13-lantern"/></svg></div><div class="silk-canopy" aria-hidden="true"><i class="canopy-side left"></i><i class="canopy-side right"></i></div><div class="royal-depth" aria-hidden="true"><div class="light-field"></div><div class="silk-ripple"></div></div><div class="ambient-halo" aria-hidden="true"></div><button type="button" class="music cover-music" id="coverMusic" aria-label="តន្ត្រី" aria-pressed="false" title="តន្ត្រី"><svg class="music-bars" viewBox="0 0 24 24" aria-hidden="true"><path class="music-bar" d="M4 13v6"/><path class="music-bar" d="M9.3 8v11"/><path class="music-bar" d="M14.7 4v15"/><path class="music-bar" d="M20 11v8"/></svg></button><div class="cover-rail left" aria-hidden="true"></div><div class="cover-rail right" aria-hidden="true"></div><svg class="corner tl"><use href="#corner-art"/></svg><svg class="corner tr"><use href="#corner-art"/></svg><svg class="corner bl"><use href="#corner-art"/></svg><svg class="corner br"><use href="#corner-art"/></svg><svg class="royal-pediment" viewBox="0 0 360 100" aria-hidden="true"><image href="art/program-lintel.webp" width="360" height="100"/></svg><svg class="palace-emblem" aria-hidden="true" viewBox="0 0 48 48"><use href="#flower-rosette"/></svg><svg class="cover-filigree" aria-hidden="true" viewBox="0 0 120 40"><use href="#crest"/></svg><h1 id="cover-title" class="goldtext">សិរីមង្គលអាពាហ៍ពិពាហ៍</h1><div class="eyebrow">The Wedding Of</div><div class="cover-names"><span data-groom>តាន់ ផារ៉ាដា</span><span class="cover-amp" aria-hidden="true">&amp;</span><span data-bride>ញ៉ូវ គឹមលាង</span></div><p class="cover-english" lang="en">Tann Pharada &amp; Nhiv Koemleang</p><div class="envelope" id="envelope" aria-hidden="true"><div class="env-stage"><div class="env-ground"></div><div class="env-back"></div><div class="letter"><svg class="orn small"><use href="#envelopeCrest"/></svg><b>សូមគោរពអញ្ជើញ</b><small>ដោយក្តីគោរព និងស្រឡាញ់</small></div><div class="env-front"><svg class="env-decor" aria-hidden="true"><use href="#envelopeCrest"/></svg></div><div class="flap"><svg class="flap-decor" aria-hidden="true"><use href="#envelopeCrest"/></svg></div><div class="seal"><svg><use href="#lotus"/></svg></div><div class="env-shine"></div></div></div><div class="guest-plaque"><svg class="guest-plaque-art" viewBox="0 0 380 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="guestPlaqueGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0bd"/><stop offset=".28" stop-color="#bd8739"/><stop offset=".54" stop-color="#f7df9b"/><stop offset=".78" stop-color="#a8742f"/><stop offset="1" stop-color="#fff0bd"/></linearGradient><linearGradient id="guestPlaqueCream" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff8e3"/><stop offset="1" stop-color="#f1d99b"/></linearGradient></defs><path d="M10 60C24 51 22 40 11 31C28 34 40 28 48 16C57 3 74 9 88 12H292C306 9 323 3 332 16C340 28 352 34 369 31C358 40 356 51 370 60C356 69 358 80 369 89C352 86 340 92 332 104C323 117 306 111 292 108H88C74 111 57 117 48 104C40 92 28 86 11 89C22 80 24 69 10 60Z" fill="url(#guestPlaqueGold)" stroke="#6b421d" stroke-width="2"/><path d="M24 60C36 52 34 45 25 38C40 41 51 34 58 24C67 13 80 19 92 22H288C300 19 313 13 322 24C329 34 340 41 355 38C346 45 344 52 356 60C344 68 346 75 355 82C340 79 329 86 322 96C313 107 300 101 288 98H92C80 101 67 107 58 96C51 86 40 79 25 82C34 75 36 68 24 60Z" fill="url(#guestPlaqueCream)" stroke="#fff3cc" stroke-width="2"/><g fill="none" stroke="#a97934" stroke-width="1.7" stroke-linecap="round"><path d="M36 60C48 43 63 43 66 53C69 62 58 68 51 61C47 57 51 52 56 54M44 62C53 77 69 77 76 66M58 45C65 35 77 36 81 42"/><path d="M36 60C48 43 63 43 66 53C69 62 58 68 51 61C47 57 51 52 56 54M44 62C53 77 69 77 76 66M58 45C65 35 77 36 81 42" transform="translate(380 0) scale(-1 1)"/></g><g fill="#b68136" stroke="#fff0c5" stroke-width="1"><path d="M35 60l6-6 6 6-6 6z"/><path d="M333 60l6-6 6 6-6 6z"/></g></svg><small>ជូនចំពោះ · Dear</small><strong id="guest">ភ្ញៀវកិត្តិយស</strong></div><button class="button" id="open" type="button">បើកធៀបអញ្ជើញ<span class="open-en" lang="en">· Open Invitation</span></button><p class="cover-hint">ចុចត្រា ឬប៊ូតុង · Tap The Seal · Turn The Sound On</p></div></div>
 <div class="cinematic-veil" id="cinematicVeil" aria-hidden="true"><div class="palace-reveal"></div><div class="silk-panel palace-door left"><div class="door-inner"><svg viewBox="0 0 48 48"><use href="#flower-rosette"/></svg></div><div class="door-handle"></div></div><div class="silk-panel palace-door right"><div class="door-inner"><svg viewBox="0 0 48 48"><use href="#flower-rosette"/></svg></div><div class="door-handle"></div></div><div class="veil-ring" aria-hidden="true"></div><div class="veil-mark"><svg class="v13-bloom veil-bloom" aria-hidden="true" viewBox="0 0 100 82"><image class="v13-petal" href="art/jasmine-rosette.webp" x="6" y="1" width="88" height="80"/></svg><span>សិរីមង្គលអាពាហ៍ពិពាហ៍</span></div></div><div id="experience" inert><button class="music" id="music" aria-label="តន្ត្រី" aria-pressed="false"><svg class="music-bars" viewBox="0 0 24 24" aria-hidden="true"><path class="music-bar" d="M4 13v6"/><path class="music-bar" d="M9.3 8v11"/><path class="music-bar" d="M14.7 4v15"/><path class="music-bar" d="M20 11v8"/></svg></button><div id="musicStatus" role="status" class="music-status hidden"></div><audio id="audio" loop preload="none"></audio>
 <main class="page"><div class="royal-depth" aria-hidden="true"><div class="light-field"></div><div class="silk-ripple"></div></div><div class="rail left" aria-hidden="true"></div><div class="rail right" aria-hidden="true"></div><div class="content">
 <section id="home" class="scene hero" tabindex="-1"><div class="v14-jasmine-drift" aria-hidden="true"><i style="--j:0;--jx:3%;--jy:29%;--js:15px;--jd:-2s"><svg viewBox="0 0 40 40" aria-hidden="true"><image href="art/jasmine-rosette.webp" width="40" height="40"/></svg></i><i style="--j:1;--jx:91%;--jy:40%;--js:13px;--jd:-5s"><svg viewBox="0 0 40 40" aria-hidden="true"><image href="art/jasmine-rosette.webp" width="40" height="40"/></svg></i><i style="--j:2;--jx:6%;--jy:64%;--js:10px;--jd:-7s"><svg viewBox="0 0 40 40" aria-hidden="true"><image href="art/jasmine-rosette.webp" width="40" height="40"/></svg></i><i style="--j:3;--jx:93%;--jy:76%;--js:17px;--jd:-1s"><svg viewBox="0 0 40 40" aria-hidden="true"><image href="art/jasmine-rosette.webp" width="40" height="40"/></svg></i></div><div class="v13-lanterns hero-lanterns" aria-hidden="true"><svg class="v13-lantern left" viewBox="0 0 64 136"><use href="#v13-lantern"/></svg><svg class="v13-lantern right" viewBox="0 0 64 136"><use href="#v13-lantern"/></svg></div><svg class="orn"><use href="#crest"/></svg><h1 class="goldtext">សិរីមង្គលអាពាហ៍ពិពាហ៍</h1><div class="eyebrow">The Wedding Celebration Of</div><div class="portrait-shell"><svg class="v14-light-trails" aria-hidden="true" viewBox="0 0 340 440" preserveAspectRatio="none"><defs><linearGradient id="v14-trail-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff9da" stop-opacity="0"/><stop offset=".32" stop-color="#fff3bd"/><stop offset=".65" stop-color="#f8ce76"/><stop offset="1" stop-color="#f0b854" stop-opacity="0"/></linearGradient></defs><path class="light-trail outer" pathLength="100" d="M34 346C-5 262 6 146 75 70S174 17 170 7M306 346C345 262 334 146 265 70S166 17 170 7"/><path class="light-trail inner" pathLength="100" d="M18 291C12 360 78 408 170 427C262 408 328 360 322 291"/></svg><div class="hero-jasmine" aria-hidden="true"></div><div class="frame-light" aria-hidden="true"></div><div class="oval" id="heroPhoto"><svg viewBox="0 0 280 360" aria-label="ប្រាសាទខ្មែរ"><use href="#portrait-art"/></svg></div><svg class="portrait-frame" viewBox="0 0 280 350" aria-hidden="true"><image href="art/portrait-doorway.webp" width="280" height="350"/></svg></div><div class="names"><span data-groom>តាន់ ផារ៉ាដា</span><span class="amp ring-divider"><span class="v14-sr">&amp;</span><svg aria-hidden="true" viewBox="0 0 132 60" class="v14-rings"><image class="ring-pair" href="art/wedding-rings.webp" width="132" height="60"/></svg></span><span data-bride>ញ៉ូវ គឹមលាង</span></div><p class="names-english" lang="en">Tann Pharada &amp; Nhiv Koemleang</p><div class="date-showcase"><div class="date-split" aria-hidden="true"><div class="date-side"><span lang="km">ថ្ងៃសៅរ៍</span><span>Saturday</span></div><div class="date-day">២៦</div><div class="date-side"><span lang="km">ធ្នូ ២០២៦</span><span>Dec 2026</span></div></div><p id="weddingDate" class="date-khmer">ថ្ងៃសៅរ៍ ទី២៦ ខែធ្នូ ឆ្នាំ២០២៦</p><p class="date-time">៤:៣០ ល្ងាច · 4:30 p.m.</p><p class="note">វេលាទទួលភ្ញៀវកិត្តិយស</p></div><h3 class="goldtext count-label">រាប់ថយក្រោយ<small lang="en">Counting Down</small></h3><div class="countdown" aria-label="រាប់ថយក្រោយ"><div><b id="days">—</b><small>ថ្ងៃ</small><span class="count-en" lang="en">Days</span></div><div><b id="hours">—</b><small>ម៉ោង</small><span class="count-en" lang="en">Hours</span></div><div><b id="minutes">—</b><small>នាទី</small><span class="count-en" lang="en">Mins</span></div><div><b id="seconds">—</b><small>វិនាទី</small><span class="count-en" lang="en">Secs</span></div></div><p id="countNote" class="note" hidden></p><div class="save-wrap"><svg class="save-flourish left" aria-hidden="true" viewBox="0 0 100 100"><use href="#corner-art"/></svg><button type="button" class="button save-date" id="saveDate">សូមរក្សាទុកថ្ងៃបរិច្ឆេទ · Save The Date</button><svg class="save-flourish" aria-hidden="true" viewBox="0 0 100 100"><use href="#corner-art"/></svg></div><figure class="v15-garden" id="royalGarden" aria-labelledby="gardenCaption"><div class="v15-garden-picture" aria-hidden="true"><div class="v15-garden-art"></div><div class="v15-pond-reflection"></div><div class="v15-water-light"></div><div class="v15-garden-silk left"></div><div class="v15-garden-silk right"></div><div class="v15-garden-flares"><i></i><i></i><i></i></div><div class="v15-ripple-pool"></div></div><figcaption class="v15-garden-caption" id="gardenCaption"><span class="v15-garden-kicker">សួនរាជវង្ស</span><strong>សេចក្តីស្រឡាញ់ និងសុភមង្គល</strong><span>សូមអរគុណចំពោះវត្តមានដ៏មានតម្លៃ</span><svg viewBox="0 0 120 15" aria-hidden="true"><path d="M0 7.5H48M72 7.5H120" stroke="currentColor" stroke-width=".7"/><path d="M60 1 67 7.5 60 14 53 7.5Z" fill="currentColor"/></svg></figcaption></figure><a class="scroll-cue" href="#invite">មើលធៀបអញ្ជើញ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a><div class="chapter-divider" aria-hidden="true"><i><svg class="v13-bloom divider-bloom" aria-hidden="true" viewBox="0 0 100 82"><image class="v13-petal" href="art/jasmine-rosette.webp" x="6" y="1" width="88" height="80"/></svg></i></div></section>
@@ -1848,6 +1917,23 @@ photos:PHOTO_IDS.map((id,i)=>({
 }))};
 // dateISO example: '2027-03-01T17:00:00+07:00' (replace with confirmed date).
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));const systemMotion=matchMedia('(prefers-reduced-motion: reduce)');let reduced=systemMotion.matches;document.documentElement.classList.add('js');document.body.classList.add('locked');$('#cover').addEventListener('keydown',e=>{if(e.key!=='Tab')return;const buttons=Array.from($('#cover').querySelectorAll('button:not(:disabled)')).filter(b=>b.getClientRects().length);if(!buttons.length)return;const first=buttons[0],last=buttons[buttons.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}});
+// Use the actual visible height in webviews such as Telegram's in-app browser.
+const invitationCover=$('#cover');
+function syncInvitationViewport(){
+  const viewport=window.visualViewport;
+  // Do not reflow the cover during accessibility pinch zoom.
+  if(viewport&&Math.abs(viewport.scale-1)>.02)return;
+  const height=Math.round(viewport?.height||window.innerHeight);
+  if(height>0){
+    invitationCover.style.setProperty('--invitation-viewport-height',height+'px');
+    invitationCover.classList.toggle('compact-viewport',height<=740);
+  }
+}
+syncInvitationViewport();
+window.addEventListener('resize',syncInvitationViewport,{passive:true});
+window.visualViewport?.addEventListener('resize',syncInvitationViewport,{passive:true});
+window.addEventListener('pageshow',syncInvitationViewport);
+invitationCover.focus({preventScroll:true});
 $$('[data-groom]').forEach(el=>el.textContent=WEDDING.groom);$$('[data-bride]').forEach(el=>el.textContent=WEDDING.bride);const venueName=WEDDING.venue?.trim();
 if(venueName&&venueName!=='Placeholder')$('#venue').textContent=venueName;
 const guest=(new URLSearchParams(location.search).get('g')||'').trim().slice(0,100);if(guest){$('#guest').textContent=guest;$('#dedicationName').textContent=guest;$('#guestDedication').hidden=false}
@@ -1866,14 +1952,14 @@ async function openInvitation(){
   envelope.classList.add('opening');
 
   if(!reduced){
-    const envelopeMotion=envelope.querySelector('.env-stage').getAnimations().find(animation=>animation.animationName==='stageOpen');
+    const envelopeMotion=envelope.querySelector('.env-stage').getAnimations?.().find(animation=>animation.animationName==='stageOpen');
     await envelopeMotion?.finished.catch(()=>{});
   }
 
   let doorMotion;
   if(!reduced){
     veil.classList.add('active');
-    doorMotion=veil.querySelector('.palace-door.left').getAnimations().find(animation=>animation.animationName==='doorLeft');
+    doorMotion=veil.querySelector('.palace-door.left').getAnimations?.().find(animation=>animation.animationName==='doorLeft');
     if(doorMotion){
       // Reveal the page during the closed portion of the door animation.
       await Promise.race([new Promise(resolve=>setTimeout(resolve,850)),doorMotion.finished.catch(()=>{})]);
@@ -1898,7 +1984,7 @@ async function openInvitation(){
   veil.classList.remove('active');
   introRunning=false;
 }
-$('#open').addEventListener('click',openInvitation);$('#envelope').addEventListener('click',openInvitation);$('#replayIntro').addEventListener('click',()=>{if(introRunning)return;$('#experience').inert=true;$('#cover').inert=false;$('#cover').classList.remove('dismissed','unsealing');$('#envelope').classList.remove('opening');document.body.classList.remove('invitation-open');document.body.classList.add('locked');$('#open').disabled=false;$('#open').focus({preventScroll:true})});
+$('#open').addEventListener('click',openInvitation);$('#envelope').addEventListener('click',openInvitation);$('#replayIntro').addEventListener('click',()=>{if(introRunning)return;$('#experience').inert=true;$('#cover').inert=false;$('#cover').classList.remove('dismissed','unsealing');$('#envelope').classList.remove('opening');document.body.classList.remove('invitation-open');document.body.classList.add('locked');$('#open').disabled=false;invitationCover.scrollTop=0;syncInvitationViewport();invitationCover.focus({preventScroll:true})});
 {for(let i=0;i<22;i++){const el=document.createElement('div');const wing=i%5===0;el.className='mote '+(wing?'winged':'spark');el.style.cssText=`--x:${5+(i*37.7)%90}%;--dur:${wing?14+i%9:9+i%8}s;--delay:-${(i*3.17)%20}s;--sway:${i%2?42:-48}px;--size:${18+i%11}px`;if(wing){el.innerHTML='<span class="wing-half left"></span><span class="wing-half right"></span><span class="wing-body"></span>'}$('#effects').append(el)}}
 if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})},{threshold:.07});$$('.reveal').forEach(el=>observer.observe(el))}else{$$('.reveal').forEach(el=>el.classList.add('visible'))}
 let ticking=false;function updateScroll(){const max=document.documentElement.scrollHeight-innerHeight;$('.progress').style.width=(max>0?Math.max(0,Math.min(100,scrollY/max*100)):0)+'%';let active='home';$$('.scene[id]').forEach(s=>{if(s.getBoundingClientRect().top<=innerHeight*.38)active=s.id});$$('.nav a').forEach(a=>{const yes=a.hash==='#'+active;a.classList.toggle('active',yes);if(yes)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});ticking=false}window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(updateScroll);ticking=true}},{passive:true});window.addEventListener('resize',updateScroll);updateScroll();
