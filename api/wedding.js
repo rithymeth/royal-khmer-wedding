@@ -127,20 +127,23 @@ function createHandler({loadBlob,makeQR,env=process.env}={}){
     return {state:normalizeState(state),etag:result.blob.etag};
   }
   async function changeState(blob,edit){
-    for(let attempt=0;attempt<5;attempt++){
+    for(let attempt=0;attempt<8;attempt++){
       const {state,etag}=await readState(blob);
       const result=edit(state);
       try{
         await blob.put(STATE_PATH,JSON.stringify(state),{access:'private',token:env.BLOB_READ_WRITE_TOKEN,contentType:'application/json',addRandomSuffix:false,allowOverwrite:!!etag,...(etag?{ifMatch:etag}:{})});
         return result;
       }catch(error){
-        if(error?.name==='BlobPreconditionFailedError'||(blob.BlobPreconditionFailedError&&error instanceof blob.BlobPreconditionFailedError)){continue}
+        if(error?.name==='BlobPreconditionFailedError'||(blob.BlobPreconditionFailedError&&error instanceof blob.BlobPreconditionFailedError)){
+          if(attempt<7)await new Promise(resolve=>setTimeout(resolve,Math.min(1200,100*2**attempt)+Math.floor(Math.random()*100)));
+          continue;
+        }
         // A different writer may have initialized the store after our initial read.
-        if(!etag){const fresh=await readState(blob);if(fresh.etag)continue}
+        if(!etag){const fresh=await readState(blob);if(fresh.etag){if(attempt<7)await new Promise(resolve=>setTimeout(resolve,100+Math.floor(Math.random()*100)));continue}}
         throw error;
       }
     }
-    throw failure(409,'Another response was saved at the same time. Please retry.');
+    throw failure(409,'Wedding storage is busy. Please retry.');
   }
   return async function handler(req,res){
     res.setHeader('Cache-Control','private, no-store');
@@ -168,10 +171,11 @@ function createHandler({loadBlob,makeQR,env=process.env}={}){
       if(action==='adminList'){const {state}=await readState(blob);return res.status(200).json({guests:Object.entries(state.guests).map(([token,r])=>adminRecord(token,r)),settings:publicSettings(state.settings,state.payment,state),tables:Object.entries(state.tables).map(([id,r])=>({id,...r})),finance:Object.entries(state.finance).map(([id,r])=>({id,...r})),budget:state.budget,payment:state.payment,paymentHistory:state.paymentHistory,receipts:receiptList(state,null,true),receiptsOpen:state.receiptsOpen,paymentSlots:paymentSlots.map(slot=>({slot,enabled:!!paymentAt(state,slot).enabled,configured:!!paymentAt(state,slot).image}))})}
 
       if(action==='paymentImage'){
-        if(req.method!=='GET'||!validId(b.revision))throw failure(404,'Payment QR not available');
+        if(!validId(b.revision))throw failure(404,'Payment QR not available');
         const {state}=await readState(blob),p=paymentSlots.map(slot=>paymentAt(state,slot)).find(p=>p.enabled&&p.image&&p.revision===b.revision);
         if(!p)throw failure(404,'Payment QR not available');
         const {bytes,mime}=validPaymentImage(p.image);
+        if(req.method==='POST')return res.status(200).json({image:'data:'+mime+';base64,'+bytes.toString('base64'),revision:p.revision});
         res.setHeader('Content-Type',mime);
         res.setHeader('Content-Disposition','inline; filename="wedding-gift-qr.'+(mime==='image/png'?'png':'jpg')+'"');
         res.setHeader('Content-Security-Policy',"default-src 'none'; sandbox");
@@ -194,9 +198,13 @@ function createHandler({loadBlob,makeQR,env=process.env}={}){
           const current=paymentAt(state,slot);
           const save=p=>{if(slot==='primary')state.payment=p;else state.extraPayments[slot]=p;return p};
           if(current.revision!==b.expectedRevision)throw failure(409,'Payment QR changed; refresh first');
-          if(b.remove===true){const removed=save({...blankPayment(),revision});paymentAudit(state,slot,'remove',removed);return removed}
+          if(b.remove===true){
+            if(!current.enabled&&!current.image&&!current.recipient&&!current.bank&&!current.currency)return current;
+            const removed=save({...blankPayment(),revision});paymentAudit(state,slot,'remove',removed);return removed;
+          }
           const next={enabled:b.enabled,image:b.image===undefined?current.image:b.image,recipient:clean(b.recipient,100),bank:clean(b.bank,80),currency:b.currency,revision};
           if(next.enabled&&(!next.image||!next.recipient||b.confirmed!==true))throw failure(400,'Confirm the payment recipient and QR before publishing');
+          if(['enabled','image','recipient','bank','currency'].every(k=>current[k]===next[k]))return current;
           paymentAudit(state,slot,'save',next);return save(next);
         });
         return res.status(200).json({payment});

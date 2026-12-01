@@ -3,11 +3,11 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const {createHandler}=require('../api/wedding.js');
 const env={BLOB_READ_WRITE_TOKEN:'mock',WEDDING_ADMIN_KEY:'x'.repeat(48)};
-function harness(){
+function harness({conflicts=0}={}){
   let state=null,rev=0;const media=new Map();
   const blob={
     get:async(path)=>{if(path==='wedding/v3/state.json')return state===null?null:{statusCode:200,blob:{etag:String(rev)},stream:new Response(state).body};const value=media.get(path);return value?{statusCode:200,blob:{etag:'media'},stream:new Response(value).body}:null},
-    put:async(path,value,opts)=>{assert.equal(opts.access,'private');if(path!=='wedding/v3/state.json'){if(media.has(path))throw Error('exists');media.set(path,Buffer.from(value));return}if(state!==null&&opts.ifMatch!==String(rev)){const e=Error('conflict');e.name='BlobPreconditionFailedError';throw e}state=value;rev++},
+    put:async(path,value,opts)=>{assert.equal(opts.access,'private');if(path!=='wedding/v3/state.json'){if(media.has(path))throw Error('exists');media.set(path,Buffer.from(value));return}if(state!==null&&conflicts>0){conflicts--;const e=Error('simulated conflict');e.name='BlobPreconditionFailedError';throw e}if(state!==null&&opts.ifMatch!==String(rev)){const e=Error('conflict');e.name='BlobPreconditionFailedError';throw e}state=value;rev++},
     del:async path=>{media.delete(path)}
   };
   const handler=createHandler({loadBlob:async()=>blob,makeQR:async url=>'data:image/png;base64,'+Buffer.from(url).toString('base64'),env});
@@ -173,4 +173,21 @@ test('private receipt review creates exactly one gift, prevents duplicate refere
  assert.equal((await api('guestReceiptList',{token:a.token})).code,404);
  assert.equal((await api('adminReceiptList',{},true)).data.receipts.length,2);
  assert.equal((await api('settings',{},false,'GET')).data.settings.receipts,undefined);
+});
+
+test('payment save recovers from transient write conflicts and public image fallback only serves current enabled QR',async()=>{
+ const api=harness({conflicts:2});
+ await api('adminCreate',{name:'Existing guest',maxGuests:1},true);
+ const image=await require('qrcode').toDataURL('TEST ONLY, not a payment code',{width:240,margin:4});
+ const draft={slot:'primary',expectedRevision:null,enabled:true,image,recipient:'Test recipient',bank:'Test bank',currency:'USD',confirmed:true};
+ const save=await api('adminPayment',draft,true);assert.equal(save.code,200);
+ const p=save.data.payment;assert.equal((await api('adminList',{},true)).data.guests.length,1);
+ const fallback=await api('paymentImage',{revision:p.revision});
+ assert.equal(fallback.code,200);assert.equal(fallback.data.image,image);assert.equal(fallback.data.revision,p.revision);
+ const repeat=await api('adminPayment',{...draft,expectedRevision:p.revision},true);assert.equal(repeat.code,200);assert.equal(repeat.data.payment.revision,p.revision);
+ assert.equal((await api('adminPayment',{...draft,recipient:'Another recipient'},true)).code,409);
+ const hidden=await api('adminPayment',{...draft,enabled:false,expectedRevision:p.revision},true);assert.equal(hidden.code,200);
+ assert.equal((await api('paymentImage',{revision:p.revision})).code,404);
+ assert.equal((await api('paymentImage',{revision:hidden.data.payment.revision})).code,404);
+ assert.equal((await api('settings',{},false,'GET')).data.settings.payments.length,0);
 });
