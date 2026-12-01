@@ -3,11 +3,29 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const {createHandler}=require('../api/wedding.js');
 const env={BLOB_READ_WRITE_TOKEN:'mock',WEDDING_ADMIN_KEY:'x'.repeat(48)};
-function harness({conflicts=0}={}){
-  let state=null,rev=0;const media=new Map();
+function harness({conflicts=0,paymentConflicts=0,blockSharedWrites=false,legacyPayment=null}={}){
+  const STATE='wedding/v3/state.json',PAYMENT='wedding/v5/payment-settings.json';
+  const documents=new Map(),media=new Map();
+  if(legacyPayment)documents.set(STATE,{rev:1,value:JSON.stringify({version:1,guests:{},settings:{announcement:'',rsvpOpen:true,wishOpen:true,albumMode:'auto'},payment:legacyPayment,extraPayments:{},paymentHistory:[]})});
+  const conflict=()=>Object.assign(Error('simulated conflict'),{name:'BlobPreconditionFailedError'});
   const blob={
-    get:async(path)=>{if(path==='wedding/v3/state.json')return state===null?null:{statusCode:200,blob:{etag:String(rev)},stream:new Response(state).body};const value=media.get(path);return value?{statusCode:200,blob:{etag:'media'},stream:new Response(value).body}:null},
-    put:async(path,value,opts)=>{assert.equal(opts.access,'private');if(path!=='wedding/v3/state.json'){if(media.has(path))throw Error('exists');media.set(path,Buffer.from(value));return}if(state!==null&&conflicts>0){conflicts--;const e=Error('simulated conflict');e.name='BlobPreconditionFailedError';throw e}if(state!==null&&opts.ifMatch!==String(rev)){const e=Error('conflict');e.name='BlobPreconditionFailedError';throw e}state=value;rev++},
+    get:async(path,opts)=>{
+      if(path===STATE||path===PAYMENT){
+        assert.equal(opts.useCache,false);assert.equal(opts.headers['Accept-Encoding'],'identity');
+        const doc=documents.get(path);return doc?{statusCode:200,blob:{etag:'"'+doc.rev+'"'},stream:new Response(doc.value).body}:null;
+      }
+      const value=media.get(path);return value?{statusCode:200,blob:{etag:'media'},stream:new Response(value).body}:null
+    },
+    put:async(path,value,opts)=>{
+      assert.equal(opts.access,'private');
+      if(path!==STATE&&path!==PAYMENT){if(media.has(path))throw Error('exists');media.set(path,Buffer.from(value));return}
+      const old=documents.get(path);
+      if(old&&path===STATE&&(blockSharedWrites||conflicts>0)){if(conflicts>0)conflicts--;throw conflict()}
+      if(old&&path===PAYMENT&&paymentConflicts>0){paymentConflicts--;throw conflict()}
+      if(old&&(!opts.allowOverwrite||opts.ifMatch!=='"'+old.rev+'"'))throw conflict();
+      if(!old&&opts.ifMatch)throw conflict();
+      documents.set(path,{rev:(old?.rev||0)+1,value});
+    },
     del:async path=>{media.delete(path)}
   };
   const handler=createHandler({loadBlob:async()=>blob,makeQR:async url=>'data:image/png;base64,'+Buffer.from(url).toString('base64'),env});
@@ -176,7 +194,7 @@ test('private receipt review creates exactly one gift, prevents duplicate refere
 });
 
 test('payment save recovers from transient write conflicts and public image fallback only serves current enabled QR',async()=>{
- const api=harness({conflicts:2});
+ const api=harness({paymentConflicts:2,blockSharedWrites:true});
  await api('adminCreate',{name:'Existing guest',maxGuests:1},true);
  const image=await require('qrcode').toDataURL('TEST ONLY, not a payment code',{width:240,margin:4});
  const draft={slot:'primary',expectedRevision:null,enabled:true,image,recipient:'Test recipient',bank:'Test bank',currency:'USD',confirmed:true};
@@ -190,4 +208,26 @@ test('payment save recovers from transient write conflicts and public image fall
  assert.equal((await api('paymentImage',{revision:p.revision})).code,404);
  assert.equal((await api('paymentImage',{revision:hidden.data.payment.revision})).code,404);
  assert.equal((await api('settings',{},false,'GET')).data.settings.payments.length,0);
+});
+
+test('legacy payment migration preserves guest state and removed QR never falls back',async()=>{
+ const image=await require('qrcode').toDataURL('TEST ONLY legacy QR',{width:240});
+ const legacy={enabled:true,image,recipient:'Legacy recipient',bank:'Test bank',currency:'KHR',revision:'e'.repeat(24)};
+ const api=harness({legacyPayment:legacy,blockSharedWrites:true});
+ assert.equal((await api('settings',{},false,'GET')).data.settings.payment.revision,legacy.revision);
+ assert.equal((await api('adminPaymentGet',{slot:'primary'},true)).data.payment.image,image);
+ const save=await api('adminPayment',{slot:'USD',expectedRevision:null,enabled:true,image,recipient:'USD recipient',bank:'Test',currency:'USD',confirmed:true},true);
+ assert.equal(save.code,200);
+ let visible=(await api('settings',{},false,'GET')).data.settings;
+ assert.equal(visible.payments.length,2);assert.equal(visible.payment.revision,legacy.revision);
+ assert.equal((await api('paymentImage',{revision:legacy.revision})).data.image,image);
+ const removed=await api('adminPayment',{slot:'primary',expectedRevision:legacy.revision,remove:true},true);
+ assert.equal(removed.code,200);
+ visible=(await api('settings',{},false,'GET')).data.settings;
+ assert.deepEqual(visible.payment,{enabled:false});assert.equal(visible.payments.length,1);
+ assert.equal((await api('paymentImage',{revision:legacy.revision})).code,404);
+ const all=(await api('adminList',{},true)).data;
+ assert.equal(all.payment.image,'');assert.equal(all.extraPayments.USD.image,image);
+ assert.equal(all.paymentHistory.length,2);
+ assert.equal((await api('adminPayment',{slot:'primary',expectedRevision:legacy.revision,remove:true},true)).code,409);
 });
