@@ -1939,6 +1939,16 @@ body.motion-off #effects,body.page-paused #effects{display:none!important}
   body.invitation-open #effects{display:none!important}
 }
 </style>
+
+<style>
+/* Smart invitation UI; no new artwork. */
+#rsvpCard select{display:block;width:100%;min-height:44px;font:16px/1.5 'Hanuman','Noto Serif Khmer',serif;background:#fff;color:#541329;border:1px solid #d9b8b7;border-radius:9px;padding:10px}
+#rsvpCard [hidden],#sendWish[hidden],#weddingDayStatus[hidden]{display:none!important}
+.wedding-day-status{margin:12px auto;padding:12px 14px;border:1px solid #e5c77b99;border-radius:12px;background:#320c1bc9;color:#fff0ce;text-align:left;font-size:12px;line-height:1.8}
+.wedding-day-status p{margin:6px 0;line-height:1.8}.wedding-day-status a{display:inline-block;padding:6px 0;color:#f0d089}
+#lightbox .photo-download{display:inline-flex;margin:9px auto 2px;min-height:44px;font-size:11px;padding:7px 14px}
+@media(max-width:480px){#lightbox .photo{height:min(calc(var(--invitation-visible-height,100dvh) * .43),440px)}.wish-card input,.wish-card textarea,#rsvpCard select{font-size:16px}.wish-card .wish-actions button{min-height:44px}}
+</style>
 </head>
 <body>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden"><defs>
@@ -1973,7 +1983,7 @@ body.motion-off #effects,body.page-paused #effects{display:none!important}
 <div class="cover" id="cover" role="dialog" aria-modal="true" aria-labelledby="cover-title" tabindex="-1"><div class="cover-panel"><div class="royal-cover-corners" aria-hidden="true"><i></i><i></i></div><div class="v13-lanterns cover-lanterns" aria-hidden="true"><svg class="v13-lantern left" viewBox="0 0 64 136"><use href="#v13-lantern"/></svg><svg class="v13-lantern right" viewBox="0 0 64 136"><use href="#v13-lantern"/></svg></div><div class="silk-canopy" aria-hidden="true"><i class="canopy-side left"></i><i class="canopy-side right"></i></div><div class="royal-depth" aria-hidden="true"><div class="light-field"></div><div class="silk-ripple"></div></div><div class="ambient-halo" aria-hidden="true"></div><button type="button" class="music cover-music" id="coverMusic" aria-label="តន្ត្រី" aria-pressed="false" title="តន្ត្រី"><svg class="music-bars" viewBox="0 0 24 24" aria-hidden="true"><path class="music-bar" d="M4 13v6"/><path class="music-bar" d="M9.3 8v11"/><path class="music-bar" d="M14.7 4v15"/><path class="music-bar" d="M20 11v8"/></svg></button><div class="cover-rail left" aria-hidden="true"></div><div class="cover-rail right" aria-hidden="true"></div><svg class="corner tl"><use href="#corner-art"/></svg><svg class="corner tr"><use href="#corner-art"/></svg><svg class="corner bl"><use href="#corner-art"/></svg><svg class="corner br"><use href="#corner-art"/></svg><svg class="royal-pediment" viewBox="0 0 360 100" aria-hidden="true"><image href="art/program-lintel.webp" width="360" height="100"/></svg><svg class="palace-emblem" aria-hidden="true" viewBox="0 0 48 48"><use href="#flower-rosette"/></svg><svg class="cover-filigree" aria-hidden="true" viewBox="0 0 120 40"><use href="#crest"/></svg><h1 id="cover-title" class="goldtext">សិរីមង្គលអាពាហ៍ពិពាហ៍</h1><div class="eyebrow">The Wedding Of</div><div class="cover-names"><span data-groom>តាន់ ផារ៉ាដា</span><span class="cover-amp" aria-hidden="true">&amp;</span><span data-bride>ញ៉ូវ គឹមលាង</span></div><p class="cover-english" lang="en">Tann Pharada &amp; Nhiv Koemleang</p><div class="envelope" id="envelope" role="button" tabindex="0" aria-label="បើកធៀបអញ្ជើញ · Open Invitation" aria-describedby="coverHint" aria-disabled="false"><div class="env-stage"><div class="env-ground"></div><div class="env-back"></div><div class="letter"><svg class="orn small"><use href="#envelopeCrest"/></svg><b>សូមគោរពអញ្ជើញ</b><small>ដោយក្តីគោរព និងស្រឡាញ់</small></div><div class="env-front"><svg class="env-decor" aria-hidden="true"><use href="#envelopeCrest"/></svg></div><div class="flap"><svg class="flap-decor" aria-hidden="true"><use href="#envelopeCrest"/></svg></div><div class="seal"><svg><use href="#lotus"/></svg></div><div class="env-shine"></div></div></div><div class="guest-plaque"><svg class="guest-plaque-art" viewBox="0 0 380 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="guestPlaqueGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0bd"/><stop offset=".28" stop-color="#bd8739"/><stop offset=".54" stop-color="#f7df9b"/><stop offset=".78" stop-color="#a8742f"/><stop offset="1" stop-color="#fff0bd"/></linearGradient><linearGradient id="guestPlaqueCream" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff8e3"/><stop offset="1" stop-color="#f1d99b"/></linearGradient></defs><path d="M10 60C24 51 22 40 11 31C28 34 40 28 48 16C57 3 74 9 88 12H292C306 9 323 3 332 16C340 28 352 34 369 31C358 40 356 51 370 60C356 69 358 80 369 89C352 86 340 92 332 104C323 117 306 111 292 108H88C74 111 57 117 48 104C40 92 28 86 11 89C22 80 24 69 10 60Z" fill="url(#guestPlaqueGold)" stroke="#6b421d" stroke-width="2"/><path d="M24 60C36 52 34 45 25 38C40 41 51 34 58 24C67 13 80 19 92 22H288C300 19 313 13 322 24C329 34 340 41 355 38C346 45 344 52 356 60C344 68 346 75 355 82C340 79 329 86 322 96C313 107 300 101 288 98H92C80 101 67 107 58 96C51 86 40 79 25 82C34 75 36 68 24 60Z" fill="url(#guestPlaqueCream)" stroke="#fff3cc" stroke-width="2"/><g fill="none" stroke="#a97934" stroke-width="1.7" stroke-linecap="round"><path d="M36 60C48 43 63 43 66 53C69 62 58 68 51 61C47 57 51 52 56 54M44 62C53 77 69 77 76 66M58 45C65 35 77 36 81 42"/><path d="M36 60C48 43 63 43 66 53C69 62 58 68 51 61C47 57 51 52 56 54M44 62C53 77 69 77 76 66M58 45C65 35 77 36 81 42" transform="translate(380 0) scale(-1 1)"/></g><g fill="#b68136" stroke="#fff0c5" stroke-width="1"><path d="M35 60l6-6 6 6-6 6z"/><path d="M333 60l6-6 6 6-6 6z"/></g></svg><small>ជូនចំពោះ · Dear</small><strong id="guest">ភ្ញៀវកិត្តិយស</strong></div><p class="cover-hint" id="coverHint">ចុចត្រាដើម្បីបើក · Tap the seal to open · Turn the sound on</p><svg class="royal-flourish cover-flourish" viewBox="0 0 300 48" aria-hidden="true" focusable="false"><use href="#royal-lotus-flourish"/></svg></div></div>
 <div class="cinematic-veil" id="cinematicVeil" aria-hidden="true"><div class="palace-reveal"></div><div class="silk-panel palace-door left"><div class="door-inner"><svg viewBox="0 0 48 48"><use href="#flower-rosette"/></svg></div><div class="door-handle"></div></div><div class="silk-panel palace-door right"><div class="door-inner"><svg viewBox="0 0 48 48"><use href="#flower-rosette"/></svg></div><div class="door-handle"></div></div><div class="veil-ring" aria-hidden="true"></div><div class="veil-mark"><svg class="v13-bloom veil-bloom" aria-hidden="true" viewBox="0 0 100 82"><image class="v13-petal" href="art/jasmine-rosette.webp" x="6" y="1" width="88" height="80"/></svg><span>សិរីមង្គលអាពាហ៍ពិពាហ៍</span></div></div><div id="experience" inert><button class="music" id="music" aria-label="តន្ត្រី" aria-pressed="false"><svg class="music-bars" viewBox="0 0 24 24" aria-hidden="true"><path class="music-bar" d="M4 13v6"/><path class="music-bar" d="M9.3 8v11"/><path class="music-bar" d="M14.7 4v15"/><path class="music-bar" d="M20 11v8"/></svg></button><div id="musicStatus" role="status" class="music-status hidden"></div><audio id="audio" loop preload="none"></audio>
 <main class="page"><div class="royal-depth" aria-hidden="true"><div class="light-field"></div><div class="silk-ripple"></div></div><div class="rail left" aria-hidden="true"></div><div class="rail right" aria-hidden="true"></div><div class="content">
-<section id="home" class="scene hero" tabindex="-1"><div class="v14-jasmine-drift" aria-hidden="true"><i style="--j:0;--jx:3%;--jy:29%;--js:15px;--jd:-2s"><svg viewBox="0 0 40 40" aria-hidden="true"><image href="art/jasmine-rosette.webp" width="40" height="40"/></svg></i><i style="--j:1;--jx:91%;--jy:40%;--js:13px;--jd:-5s"><svg viewBox="0 0 40 40" aria-hidden="true"><image href="art/jasmine-rosette.webp" width="40" height="40"/></svg></i><i style="--j:2;--jx:6%;--jy:64%;--js:10px;--jd:-7s"><svg viewBox="0 0 40 40" aria-hidden="true"><image href="art/jasmine-rosette.webp" width="40" height="40"/></svg></i><i style="--j:3;--jx:93%;--jy:76%;--js:17px;--jd:-1s"><svg viewBox="0 0 40 40" aria-hidden="true"><image href="art/jasmine-rosette.webp" width="40" height="40"/></svg></i></div><div class="v13-lanterns hero-lanterns" aria-hidden="true"><svg class="v13-lantern left" viewBox="0 0 64 136"><use href="#v13-lantern"/></svg><svg class="v13-lantern right" viewBox="0 0 64 136"><use href="#v13-lantern"/></svg></div><svg class="orn"><use href="#crest"/></svg><h1 class="goldtext">សិរីមង្គលអាពាហ៍ពិពាហ៍</h1><div class="eyebrow">The Wedding Celebration Of</div><p class="guest-welcome" id="guestWelcome" hidden>សូមស្វាគមន៍ · Welcome<strong id="welcomeName"></strong></p><svg class="royal-flourish heading-flourish" viewBox="0 0 300 48" aria-hidden="true" focusable="false"><use href="#royal-lotus-flourish"/></svg><div class="portrait-shell"><svg class="v14-light-trails" aria-hidden="true" viewBox="0 0 340 440" preserveAspectRatio="none"><defs><linearGradient id="v14-trail-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff9da" stop-opacity="0"/><stop offset=".32" stop-color="#fff3bd"/><stop offset=".65" stop-color="#f8ce76"/><stop offset="1" stop-color="#f0b854" stop-opacity="0"/></linearGradient></defs><path class="light-trail outer" pathLength="100" d="M34 346C-5 262 6 146 75 70S174 17 170 7M306 346C345 262 334 146 265 70S166 17 170 7"/><path class="light-trail inner" pathLength="100" d="M18 291C12 360 78 408 170 427C262 408 328 360 322 291"/></svg><div class="hero-jasmine" aria-hidden="true"></div><div class="frame-light" aria-hidden="true"></div><div class="oval" id="heroPhoto"><svg viewBox="0 0 280 360" aria-label="ប្រាសាទខ្មែរ"><use href="#portrait-art"/></svg></div><svg class="portrait-frame" viewBox="0 0 280 350" aria-hidden="true"><image href="art/portrait-doorway.webp" width="280" height="350"/></svg></div><div class="names"><span data-groom>តាន់ ផារ៉ាដា</span><span class="amp ring-divider"><span class="v14-sr">&amp;</span><svg aria-hidden="true" viewBox="0 0 132 60" class="v14-rings"><image class="ring-pair" href="art/wedding-rings.webp" width="132" height="60"/></svg></span><span data-bride>ញ៉ូវ គឹមលាង</span></div><p class="names-english" lang="en">Tann Pharada &amp; Nhiv Koemleang</p><div class="date-showcase"><div class="date-split" aria-hidden="true"><div class="date-side"><span lang="km">ថ្ងៃសៅរ៍</span><span>Saturday</span></div><div class="date-day">២៦</div><div class="date-side"><span lang="km">ធ្នូ ២០២៦</span><span>Dec 2026</span></div></div><p id="weddingDate" class="date-khmer">ថ្ងៃសៅរ៍ ទី២៦ ខែធ្នូ ឆ្នាំ២០២៦</p><p class="date-time">៤:៣០ ល្ងាច · 4:30 p.m.</p><p class="note">វេលាទទួលភ្ញៀវកិត្តិយស</p></div><h3 class="goldtext count-label">រាប់ថយក្រោយ<small lang="en">Counting Down</small></h3><div class="countdown" aria-label="រាប់ថយក្រោយ"><div><b id="days">—</b><small>ថ្ងៃ</small><span class="count-en" lang="en">Days</span></div><div><b id="hours">—</b><small>ម៉ោង</small><span class="count-en" lang="en">Hours</span></div><div><b id="minutes">—</b><small>នាទី</small><span class="count-en" lang="en">Mins</span></div><div><b id="seconds">—</b><small>វិនាទី</small><span class="count-en" lang="en">Secs</span></div></div><p id="countNote" class="note" hidden></p><div class="save-wrap"><svg class="save-flourish left" aria-hidden="true" viewBox="0 0 100 100"><use href="#corner-art"/></svg><button type="button" class="button save-date" id="saveDate">សូមរក្សាទុកថ្ងៃបរិច្ឆេទ · Save The Date</button><svg class="save-flourish" aria-hidden="true" viewBox="0 0 100 100"><use href="#corner-art"/></svg></div><figure class="v15-garden" id="royalGarden" aria-labelledby="gardenCaption"><div class="v15-garden-picture" aria-hidden="true"><div class="v15-garden-art"></div><div class="v15-pond-reflection"></div><div class="v15-water-light"></div><div class="v15-garden-silk left"></div><div class="v15-garden-silk right"></div><div class="v15-garden-flares"><i></i><i></i><i></i></div><div class="v15-ripple-pool"></div></div><figcaption class="v15-garden-caption" id="gardenCaption"><span class="v15-garden-kicker">សួនរាជវង្ស</span><strong>សេចក្តីស្រឡាញ់ និងសុភមង្គល</strong><span>សូមអរគុណចំពោះវត្តមានដ៏មានតម្លៃ</span><svg viewBox="0 0 120 15" aria-hidden="true"><path d="M0 7.5H48M72 7.5H120" stroke="currentColor" stroke-width=".7"/><path d="M60 1 67 7.5 60 14 53 7.5Z" fill="currentColor"/></svg></figcaption></figure><a class="scroll-cue" href="#invite">មើលធៀបអញ្ជើញ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a><div class="chapter-divider" aria-hidden="true"><svg class="royal-flourish chapter-flourish" viewBox="0 0 300 48" aria-hidden="true" focusable="false"><use href="#royal-lotus-flourish"/></svg></div></section>
+<section id="home" class="scene hero" tabindex="-1"><div class="v14-jasmine-drift" aria-hidden="true"><i style="--j:0;--jx:3%;--jy:29%;--js:15px;--jd:-2s"><svg viewBox="0 0 40 40" aria-hidden="true"><image href="art/jasmine-rosette.webp" width="40" height="40"/></svg></i><i style="--j:1;--jx:91%;--jy:40%;--js:13px;--jd:-5s"><svg viewBox="0 0 40 40" aria-hidden="true"><image href="art/jasmine-rosette.webp" width="40" height="40"/></svg></i><i style="--j:2;--jx:6%;--jy:64%;--js:10px;--jd:-7s"><svg viewBox="0 0 40 40" aria-hidden="true"><image href="art/jasmine-rosette.webp" width="40" height="40"/></svg></i><i style="--j:3;--jx:93%;--jy:76%;--js:17px;--jd:-1s"><svg viewBox="0 0 40 40" aria-hidden="true"><image href="art/jasmine-rosette.webp" width="40" height="40"/></svg></i></div><div class="v13-lanterns hero-lanterns" aria-hidden="true"><svg class="v13-lantern left" viewBox="0 0 64 136"><use href="#v13-lantern"/></svg><svg class="v13-lantern right" viewBox="0 0 64 136"><use href="#v13-lantern"/></svg></div><svg class="orn"><use href="#crest"/></svg><h1 class="goldtext">សិរីមង្គលអាពាហ៍ពិពាហ៍</h1><div class="eyebrow">The Wedding Celebration Of</div><p class="guest-welcome" id="guestWelcome" hidden>សូមស្វាគមន៍ · Welcome<strong id="welcomeName"></strong></p><svg class="royal-flourish heading-flourish" viewBox="0 0 300 48" aria-hidden="true" focusable="false"><use href="#royal-lotus-flourish"/></svg><div class="portrait-shell"><svg class="v14-light-trails" aria-hidden="true" viewBox="0 0 340 440" preserveAspectRatio="none"><defs><linearGradient id="v14-trail-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff9da" stop-opacity="0"/><stop offset=".32" stop-color="#fff3bd"/><stop offset=".65" stop-color="#f8ce76"/><stop offset="1" stop-color="#f0b854" stop-opacity="0"/></linearGradient></defs><path class="light-trail outer" pathLength="100" d="M34 346C-5 262 6 146 75 70S174 17 170 7M306 346C345 262 334 146 265 70S166 17 170 7"/><path class="light-trail inner" pathLength="100" d="M18 291C12 360 78 408 170 427C262 408 328 360 322 291"/></svg><div class="hero-jasmine" aria-hidden="true"></div><div class="frame-light" aria-hidden="true"></div><div class="oval" id="heroPhoto"><svg viewBox="0 0 280 360" aria-label="ប្រាសាទខ្មែរ"><use href="#portrait-art"/></svg></div><svg class="portrait-frame" viewBox="0 0 280 350" aria-hidden="true"><image href="art/portrait-doorway.webp" width="280" height="350"/></svg></div><div class="names"><span data-groom>តាន់ ផារ៉ាដា</span><span class="amp ring-divider"><span class="v14-sr">&amp;</span><svg aria-hidden="true" viewBox="0 0 132 60" class="v14-rings"><image class="ring-pair" href="art/wedding-rings.webp" width="132" height="60"/></svg></span><span data-bride>ញ៉ូវ គឹមលាង</span></div><p class="names-english" lang="en">Tann Pharada &amp; Nhiv Koemleang</p><div class="date-showcase"><div class="date-split" aria-hidden="true"><div class="date-side"><span lang="km">ថ្ងៃសៅរ៍</span><span>Saturday</span></div><div class="date-day">២៦</div><div class="date-side"><span lang="km">ធ្នូ ២០២៦</span><span>Dec 2026</span></div></div><p id="weddingDate" class="date-khmer">ថ្ងៃសៅរ៍ ទី២៦ ខែធ្នូ ឆ្នាំ២០២៦</p><p class="date-time">៤:៣០ ល្ងាច · 4:30 p.m.</p><p class="note">វេលាទទួលភ្ញៀវកិត្តិយស</p></div><div id="weddingDayStatus" class="wedding-day-status" hidden><strong id="dayHeading"></strong><p id="dayLatest" hidden></p><p id="dayNext" hidden></p><a href="#program">កម្មវិធី · View programme</a></div><h3 class="goldtext count-label">រាប់ថយក្រោយ<small lang="en">Counting Down</small></h3><div class="countdown" aria-label="រាប់ថយក្រោយ"><div><b id="days">—</b><small>ថ្ងៃ</small><span class="count-en" lang="en">Days</span></div><div><b id="hours">—</b><small>ម៉ោង</small><span class="count-en" lang="en">Hours</span></div><div><b id="minutes">—</b><small>នាទី</small><span class="count-en" lang="en">Mins</span></div><div><b id="seconds">—</b><small>វិនាទី</small><span class="count-en" lang="en">Secs</span></div></div><p id="countNote" class="note" hidden></p><div class="save-wrap"><svg class="save-flourish left" aria-hidden="true" viewBox="0 0 100 100"><use href="#corner-art"/></svg><button type="button" class="button save-date" id="saveDate">សូមរក្សាទុកថ្ងៃបរិច្ឆេទ · Save The Date</button><svg class="save-flourish" aria-hidden="true" viewBox="0 0 100 100"><use href="#corner-art"/></svg></div><figure class="v15-garden" id="royalGarden" aria-labelledby="gardenCaption"><div class="v15-garden-picture" aria-hidden="true"><div class="v15-garden-art"></div><div class="v15-pond-reflection"></div><div class="v15-water-light"></div><div class="v15-garden-silk left"></div><div class="v15-garden-silk right"></div><div class="v15-garden-flares"><i></i><i></i><i></i></div><div class="v15-ripple-pool"></div></div><figcaption class="v15-garden-caption" id="gardenCaption"><span class="v15-garden-kicker">សួនរាជវង្ស</span><strong>សេចក្តីស្រឡាញ់ និងសុភមង្គល</strong><span>សូមអរគុណចំពោះវត្តមានដ៏មានតម្លៃ</span><svg viewBox="0 0 120 15" aria-hidden="true"><path d="M0 7.5H48M72 7.5H120" stroke="currentColor" stroke-width=".7"/><path d="M60 1 67 7.5 60 14 53 7.5Z" fill="currentColor"/></svg></figcaption></figure><a class="scroll-cue" href="#invite">មើលធៀបអញ្ជើញ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a><div class="chapter-divider" aria-hidden="true"><svg class="royal-flourish chapter-flourish" viewBox="0 0 300 48" aria-hidden="true" focusable="false"><use href="#royal-lotus-flourish"/></svg></div></section>
 <section id="invite" class="scene reveal"><article class="paper"><svg class="corner tl"><use href="#corner-art"/></svg><svg class="corner tr"><use href="#corner-art"/></svg><svg class="corner bl"><use href="#corner-art"/></svg><svg class="corner br"><use href="#corner-art"/></svg><h2 class="invite-khmer-title">សិរីមង្គលអាពាហ៍ពិពាហ៍</h2><p class="invite-kicker" lang="en">Wedding Ceremony</p><div class="family-grid"><div><b>មាតាកូនប្រុស</b><span class="family-en" lang="en">Groom’s Mother</span><span lang="en">Mrs. Tann Channa</span></div><div><b>មាតាបិតាកូនស្រី</b><span class="family-en" lang="en">Bride’s Parents</span><span lang="en">Mr. Lok Sophal<br>Mrs. Va Soklin</span></div></div><div class="invite-rule" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#flower-rosette"/></svg></div><h2>សូមគោរពអញ្ជើញ</h2>
 <p class="invite-script" lang="en">Invitation</p>
 <p class="invite-en" lang="en">Cordially Invite You</p><div class="dedication" id="guestDedication" hidden>ជូនចំពោះ<strong id="dedicationName"></strong></div><p>យើងខ្ញុំមានកិត្តិយស សូមគោរពអញ្ជើញ ឯកឧត្តម លោកជំទាវ លោក លោកស្រី និងភ្ញៀវកិត្តិយសទាំងអស់ ចូលរួមក្នុងពិធីសិរីមង្គលអាពាហ៍ពិពាហ៍របស់យើងខ្ញុំ។</p><p class="invite-body-en" lang="en">With joy, our families request the honour of your presence on the auspicious occasion of our wedding celebration.</p><div class="names"><span data-groom>តាន់ ផារ៉ាដា</span><span class="amp" style="color:#b8893d">&amp;</span><span data-bride>ញ៉ូវ គឹមលាង</span></div><p class="names-english" lang="en">Tann Pharada &amp; Nhiv Koemleang</p><p>វត្តមានរបស់លោកអ្នក គឺជាកិត្តិយសដ៏ឧត្តុង្គឧត្តមសម្រាប់យើងខ្ញុំ។</p><p>សូមអរគុណដោយស្មោះអស់ពីដួងចិត្ត។</p><svg class="royal-flourish paper-flourish" viewBox="0 0 300 48" aria-hidden="true" focusable="false"><use href="#royal-lotus-flourish"/></svg></article><div class="chapter-divider" aria-hidden="true"><svg class="royal-flourish chapter-flourish" viewBox="0 0 300 48" aria-hidden="true" focusable="false"><use href="#royal-lotus-flourish"/></svg></div></section>
@@ -2018,20 +2028,29 @@ body.motion-off #effects,body.page-paused #effects{display:none!important}
   <img class="blessing-flower" src="art/jasmine-rosette.webp" width="160" height="149" alt="" loading="lazy" decoding="async">
   <h3 id="blessingTitle">សូមជូនពរគូស្វាមីភរិយា</h3>
   <p>សូមឱ្យសេចក្តីស្រឡាញ់ និងសុភមង្គលនៅជាមួយគ្នាជានិច្ច។</p><svg class="royal-flourish blessing-flourish" viewBox="0 0 300 48" aria-hidden="true" focusable="false"><use href="#royal-lotus-flourish"/></svg>
-</article><article class="wish-card" id="weddingWishes" aria-labelledby="wishTitle">
+</article><article class="wish-card" id="rsvpCard" aria-labelledby="rsvpTitle">
+<h3 id="rsvpTitle">ការបញ្ជាក់វត្តមាន</h3><p class="wish-subtitle" lang="en">RSVP · Attendance</p>
+<p id="rsvpNotice" class="wish-local-note">សូមប្រើតំណអញ្ជើញផ្ទាល់ខ្លួនដើម្បីបញ្ជាក់វត្តមាន។<span class="wish-subnote">A managed personal invitation link is required to respond online.</span></p>
+<form id="rsvpForm" hidden>
+<label for="rsvpAnswer">វត្តមាន · Attendance</label>
+<select id="rsvpAnswer" required><option value="">ជ្រើសរើស · Choose</option><option value="yes">ចូលរួម · Attending</option><option value="no">មិនអាចចូលរួម · Decline</option></select>
+<label for="rsvpCount">ចំនួនភ្ញៀវ រួមទាំងអ្នក · Total attending</label>
+<input id="rsvpCount" type="number" min="1" max="10" value="1" required inputmode="numeric">
+<div class="wish-actions"><button class="button" id="rsvpSubmit" type="submit">បញ្ជាក់ · Confirm RSVP</button></div>
+</form><p id="rsvpStatus" class="wish-status" role="status"></p></article><article class="wish-card" id="weddingWishes" aria-labelledby="wishTitle">
 <h3 id="wishTitle">សូមជូនពរគូស្វាមីភរិយា</h3>
 <p class="wish-subtitle" lang="en">Wedding wishes</p>
 <label for="wishName">ឈ្មោះ · Name</label>
 <input id="wishName" type="text" maxlength="100" autocomplete="name">
 <label for="wishMessage">ពាក្យជូនពរ · Your wish</label>
 <textarea id="wishMessage" maxlength="500" rows="4" placeholder="សូមសរសេរពាក្យជូនពរ..."></textarea>
-<div class="wish-actions"><button id="saveWish" class="button outline" type="button">រក្សាទុក · Save draft</button><button id="shareWish" class="button" type="button">ចែករំលែក · Share wish</button></div>
+<div class="wish-actions"><button id="saveWish" class="button outline" type="button">រក្សាទុក · Save draft</button><button id="shareWish" class="button" type="button">ចែករំលែក · Share wish</button><button id="sendWish" class="button" type="button" hidden>ផ្ញើជូនគូស្វាមីភរិយា · Send wish</button></div>
 <p class="wish-local-note">ពាក្យជូនពររក្សាទុកតែក្នុងឧបករណ៍នេះ។ សូមចែករំលែកទៅកាន់គូស្វាមីភរិយាដោយផ្ទាល់។<span class="wish-subnote" lang="en">Drafts stay on this device. Share or copy your wish to send it to the couple; it is not submitted automatically.</span></p>
 <p id="wishStatus" class="wish-status" role="status" aria-live="polite"></p>
 <textarea class="wish-copy-output" id="wishCopyOutput" readonly hidden aria-label="ពាក្យជូនពរសម្រាប់ចម្លង"></textarea>
-</article><div class="footer"><svg class="royal-flourish heading-flourish" viewBox="0 0 300 48" aria-hidden="true" focusable="false"><use href="#royal-lotus-flourish"/></svg><h2 class="goldtext">សូមអរគុណ</h2><p lang="en" class="invite-en" style="color:#f7e0b0">Thank You</p><p>សូមអរគុណសម្រាប់វត្តមាន និងពាក្យជូនពររបស់លោកអ្នក។</p><p class="names"><span data-groom>តាន់ ផារ៉ាដា</span><span class="amp">&amp;</span><span data-bride>ញ៉ូវ គឹមលាង</span></p><button class="button outline" id="share" type="button">ចម្លងតំណធៀបអញ្ជើញទូទៅ</button><p id="shareStatus" role="status" class="note" style="margin-top:10px"></p><input id="shareLink" class="share-link hidden" type="text" readonly aria-label="តំណធៀបអញ្ជើញទូទៅ"><button type="button" class="replay motion-preference" data-motion-toggle>ចលនា · Motion</button><button class="replay" id="replayIntro" type="button">មើលការបើកធៀបម្តងទៀត ↻</button></div></section>
+</article><div class="footer"><svg class="royal-flourish heading-flourish" viewBox="0 0 300 48" aria-hidden="true" focusable="false"><use href="#royal-lotus-flourish"/></svg><h2 class="goldtext">សូមអរគុណ</h2><p lang="en" class="invite-en" style="color:#f7e0b0">Thank You</p><p>សូមអរគុណសម្រាប់វត្តមាន និងពាក្យជូនពររបស់លោកអ្នក។</p><p class="names"><span data-groom>តាន់ ផារ៉ាដា</span><span class="amp">&amp;</span><span data-bride>ញ៉ូវ គឹមលាង</span></p><button class="button outline" id="share" type="button">ចម្លងតំណធៀបអញ្ជើញទូទៅ</button><p id="shareStatus" role="status" class="note" style="margin-top:10px"></p><input id="shareLink" class="share-link hidden" type="text" readonly aria-label="តំណធៀបអញ្ជើញទូទៅ"><button class="replay" id="replayIntro" type="button">មើលការបើកធៀបម្តងទៀត ↻</button></div></section>
 </div></main><nav class="nav" aria-label="ម៉ឺនុយ"><a class="active" href="#home" aria-current="location"><svg><use href="#i-home"/></svg><span class="nav-km">ទំព័រដើម</span><span class="nav-en" lang="en">Home</span></a><a href="#invite"><svg><use href="#i-invite"/></svg><span class="nav-km">ធៀប</span><span class="nav-en" lang="en">Invite</span></a><a href="#gallery"><svg><use href="#i-photo"/></svg><span class="nav-km">រូបភាព</span><span class="nav-en" lang="en">Gallery</span></a><a href="#program"><svg><use href="#i-calendar"/></svg><span class="nav-km">កម្មវិធី</span><span class="nav-en" lang="en">Programme</span></a><a href="#venueSection"><svg><use href="#i-pin"/></svg><span class="nav-km">ទីតាំង</span><span class="nav-en" lang="en">Venue</span></a></nav></div>
-<dialog class="lightbox" id="lightbox" aria-label="រូបភាពពង្រីក" aria-describedby="lightboxHint"><div class="story-rail" id="lightStory" aria-hidden="true"></div><div class="photo" id="lightboxPhoto"></div><p id="lightCaption" class="light-caption"></p><div class="controls"><button class="arrow" id="lightPrev" aria-label="រូបភាពមុន">‹</button><span id="lightIndex" aria-live="polite"></span><button class="arrow" id="lightNext" aria-label="រូបភាពបន្ទាប់">›</button></div><div class="slide-track" aria-hidden="true"><span id="slideProgress"></span></div><div class="slide-toolbar"><button id="slideToggle" type="button" class="slide-toggle" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l12-7z"/></svg><span>ចាក់រូបភាព</span></button></div><p class="slide-hint" id="lightboxHint">ចុចប៊ូតុង ឬអូសដើម្បីប្តូររូបភាព<br>ចុចខាងក្រៅដើម្បីបិទ</p></dialog>
+<dialog class="lightbox" id="lightbox" aria-label="រូបភាពពង្រីក" aria-describedby="lightboxHint"><div class="story-rail" id="lightStory" aria-hidden="true"></div><div class="photo" id="lightboxPhoto"></div><p id="lightCaption" class="light-caption"></p><div class="controls"><button class="arrow" id="lightPrev" aria-label="រូបភាពមុន">‹</button><span id="lightIndex" aria-live="polite"></span><button class="arrow" id="lightNext" aria-label="រូបភាពបន្ទាប់">›</button></div><div class="slide-track" aria-hidden="true"><span id="slideProgress"></span></div><div class="slide-toolbar"><button id="slideToggle" type="button" class="slide-toggle" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l12-7z"/></svg><span>ចាក់រូបភាព</span></button></div><a class="button outline photo-download" id="downloadPhoto" download>រក្សាទុករូបភាព · Save photo</a><p class="slide-hint" id="lightboxHint">ចុចប៊ូតុង ឬអូសដើម្បីប្តូររូបភាព<br>ចុចខាងក្រៅ ឬអូសចុះក្រោមដើម្បីបិទ</p></dialog>
 <div id="butterflyResponse" class="butterfly-response" aria-hidden="true"></div><div id="touchEffects" class="touch-effects" aria-hidden="true"></div><script>
 // Edit this object when wedding details and media are confirmed.
 const PHOTO_IDS=[
@@ -2079,27 +2098,34 @@ window.addEventListener('pageshow',syncInvitationViewport);
 invitationCover.focus({preventScroll:true});
 $$('[data-groom]').forEach(el=>el.textContent=WEDDING.groom);$$('[data-bride]').forEach(el=>el.textContent=WEDDING.bride);const venueName=WEDDING.venue?.trim();
 if(venueName&&venueName!=='Placeholder')$('#venue').textContent=venueName;
-const guest=(new URLSearchParams(location.search).get('g')||'').trim().slice(0,100);if(guest){$('#guest').textContent=guest;$('#dedicationName').textContent=guest;$('#guestDedication').hidden=false;$('#welcomeName').textContent=guest;$('#guestWelcome').hidden=false}
+const invitationParams=new URLSearchParams(location.search);
+const invitationToken=invitationParams.get('i')||'';
+let guest=(invitationParams.get('g')||'').trim().slice(0,100);
+function setGuest(name){guest=name;if(name){$('#guest').textContent=name;$('#dedicationName').textContent=name;$('#guestDedication').hidden=false;$('#welcomeName').textContent=name;$('#guestWelcome').hidden=false}}
+setGuest(guest);
 function media(el,src,art,caption,kind='gallery'){el.replaceChildren();if(src){const img=document.createElement('img');img.src=src;img.alt=caption;img.decoding='async';img.loading=kind==='hero'||kind==='light'?'eager':'lazy';img.className='wedding-photo';img.onerror=()=>media(el,'',art,caption,kind);el.append(img)}else{const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 280 360');svg.setAttribute('role','img');svg.setAttribute('aria-label',caption+' (គំរូ)');const use=document.createElementNS(svg.namespaceURI,'use');use.setAttribute('href','#'+art);svg.append(use);el.append(svg)}}
 if(WEDDING.heroPhoto)media($('#heroPhoto'),WEDDING.heroPhoto,'portrait-art','រូបថតគូស្នេហ៍','hero');
-let introRunning=false;
+let introRunning=false,forceReplay=false;
+const introKey='royal-khmer-opened-v2';
+function hasOpened(){try{return sessionStorage.getItem(introKey)==='1'}catch{return false}}
 async function openInvitation(){
   const cover=$('#cover'), envelope=$('#envelope'), veil=$('#cinematicVeil');
   if(introRunning||cover.classList.contains('dismissed')||envelope.getAttribute('aria-disabled')==='true')return;
   introRunning=true;
   envelope.setAttribute('aria-disabled','true');
-  if(!reduced)burstSeal();
-  if(WEDDING.musicURL)playMusic();
+  const animateIntro=!reduced&&(forceReplay||!hasOpened());forceReplay=false;
+  if(animateIntro)burstSeal();
+  if(WEDDING.musicURL&&!musicMuted)playMusic();
   cover.classList.add('unsealing');
-  envelope.classList.add('opening');
+  if(animateIntro)envelope.classList.add('opening');
 
-  if(!reduced){
+  if(animateIntro){
     const envelopeMotion=envelope.querySelector('.env-stage').getAnimations?.().find(animation=>animation.animationName==='stageOpen');
     if(envelopeMotion)await Promise.race([envelopeMotion.finished.catch(()=>{}),new Promise(resolve=>setTimeout(resolve,1900))]);
   }
 
   let doorMotion;
-  if(!reduced){
+  if(animateIntro){
     veil.classList.add('active');
     doorMotion=veil.querySelector('.palace-door.left').getAnimations?.().find(animation=>animation.animationName==='doorLeft');
     if(doorMotion){
@@ -2108,6 +2134,7 @@ async function openInvitation(){
     }
   }
 
+  try{sessionStorage.setItem(introKey,'1')}catch{}
   cover.classList.add('dismissed');
   cover.inert=true;
   $('#experience').inert=false;
@@ -2133,7 +2160,7 @@ $('#envelope').addEventListener('keydown',e=>{
     if(!e.repeat)openInvitation();
   }
 });
-$('#replayIntro').addEventListener('click',()=>{if(introRunning)return;$('#experience').inert=true;$('#cover').inert=false;$('#cover').classList.remove('dismissed','unsealing');$('#envelope').classList.remove('opening');document.body.classList.remove('invitation-open');document.body.classList.add('locked');$('#envelope').setAttribute('aria-disabled','false');invitationCover.scrollTop=0;syncInvitationViewport();invitationCover.focus({preventScroll:true})});
+$('#replayIntro').addEventListener('click',()=>{if(introRunning)return;forceReplay=true;$('#experience').inert=true;$('#cover').inert=false;$('#cover').classList.remove('dismissed','unsealing');$('#envelope').classList.remove('opening');document.body.classList.remove('invitation-open');document.body.classList.add('locked');$('#envelope').setAttribute('aria-disabled','false');invitationCover.scrollTop=0;syncInvitationViewport();invitationCover.focus({preventScroll:true})});
 {for(let i=0;i<12;i++){const el=document.createElement('div');const wing=i%5===0;el.className='mote '+(wing?'winged':'spark');el.style.cssText=`--x:${5+(i*37.7)%90}%;--dur:${wing?14+i%9:9+i%8}s;--delay:-${(i*3.17)%20}s;--sway:${i%2?42:-48}px;--size:${18+i%11}px`;if(wing){el.innerHTML='<span class="wing-half left"></span><span class="wing-half right"></span><span class="wing-body"></span>'}$('#effects').append(el)}}
 if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})},{threshold:.07});$$('.reveal').forEach(el=>observer.observe(el))}else{$$('.reveal').forEach(el=>el.classList.add('visible'))}
 let ticking=false;function updateScroll(){const max=document.documentElement.scrollHeight-innerHeight;$('.progress').style.width=(max>0?Math.max(0,Math.min(100,scrollY/max*100)):0)+'%';let active='home';$$('.scene[id]').forEach(s=>{if(s.getBoundingClientRect().top<=innerHeight*.38)active=s.id});$$('.nav a').forEach(a=>{const yes=a.hash==='#'+active;a.classList.toggle('active',yes);if(yes)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});ticking=false}window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(updateScroll);ticking=true}},{passive:true});window.addEventListener('resize',updateScroll);updateScroll();
@@ -2219,8 +2246,8 @@ setInterval(()=>{
   else if(index<=0)galleryAutoDirection=1;
   go(index+galleryAutoDirection);
 },5200);
-let v14SlideDirection=1;let lightIndex=0;function showLight(i){lightIndex=(i+photos.length)%photos.length;const p=photos[lightIndex];media($('#lightboxPhoto'),p.src,p.art,p.caption,'light');$('#lightCaption').textContent=p.caption;$('#lightIndex').textContent=`${lightIndex+1} / ${photos.length}`;if(!$('#lightbox').open){$('#lightbox').showModal();document.body.classList.add('lightbox-open')}if(!reduced){$('#lightboxPhoto').firstElementChild?.animate?.([{opacity:0,transform:`translateX(${v14SlideDirection*2.4}%) scale(1.045)`},{opacity:1,transform:'translateX(0) scale(1)'}],{duration:520,easing:'cubic-bezier(.22,.68,.28,1)'})}}$('#lightPrev').onclick=()=>showLight(lightIndex-1);$('#lightNext').onclick=()=>showLight(lightIndex+1);$('#lightbox').addEventListener('click',e=>{if(e.target===$('#lightbox'))$('#lightbox').close()});$('#lightbox').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')showLight(lightIndex-1);if(e.key==='ArrowRight')showLight(lightIndex+1)});
-let swipeStart=null;$('#lightboxPhoto').addEventListener('touchstart',e=>{swipeStart={x:e.changedTouches[0].clientX,y:e.changedTouches[0].clientY}},{passive:true});$('#lightboxPhoto').addEventListener('touchend',e=>{if(!swipeStart)return;const dx=e.changedTouches[0].clientX-swipeStart.x,dy=e.changedTouches[0].clientY-swipeStart.y;swipeStart=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4)showLight(lightIndex+(dx<0?1:-1))},{passive:true});$('#lightbox').addEventListener('close',()=>{document.body.classList.remove('lightbox-open')});
+let v14SlideDirection=1;let lightIndex=0;function showLight(i){lightIndex=(i+photos.length)%photos.length;const p=photos[lightIndex];$('#downloadPhoto').href=p.src;media($('#lightboxPhoto'),p.src,p.art,p.caption,'light');$('#lightCaption').textContent=p.caption;$('#lightIndex').textContent=`${lightIndex+1} / ${photos.length}`;if(!$('#lightbox').open){$('#lightbox').showModal();document.body.classList.add('lightbox-open')}if(!reduced){$('#lightboxPhoto').firstElementChild?.animate?.([{opacity:0,transform:`translateX(${v14SlideDirection*2.4}%) scale(1.045)`},{opacity:1,transform:'translateX(0) scale(1)'}],{duration:520,easing:'cubic-bezier(.22,.68,.28,1)'})}}$('#lightPrev').onclick=()=>showLight(lightIndex-1);$('#lightNext').onclick=()=>showLight(lightIndex+1);$('#lightbox').addEventListener('click',e=>{if(e.target===$('#lightbox'))$('#lightbox').close()});$('#lightbox').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')showLight(lightIndex-1);if(e.key==='ArrowRight')showLight(lightIndex+1)});
+let swipeStart=null;$('#lightboxPhoto').addEventListener('touchstart',e=>{swipeStart={x:e.changedTouches[0].clientX,y:e.changedTouches[0].clientY}},{passive:true});$('#lightboxPhoto').addEventListener('touchend',e=>{if(!swipeStart)return;const dx=e.changedTouches[0].clientX-swipeStart.x,dy=e.changedTouches[0].clientY-swipeStart.y;swipeStart=null;if(dy>75&&dy>Math.abs(dx)*1.5)$('#lightbox').close();else if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4)showLight(lightIndex+(dx<0?1:-1))},{passive:true});$('#lightbox').addEventListener('close',()=>{document.body.classList.remove('lightbox-open')});
 {for(let i=0;i<5;i++){const petal=document.createElement('div');petal.className='mote petal';petal.style.cssText=`--x:${i%2?86+(i%4):8+(i%3)*4}%;--dur:${12+i%5*2}s;--delay:-${i*2.7}s;--sway:${i%2?-44:42}px;--size:${8+i%4*2}px`;$('#effects').append(petal)}}
 const date=WEDDING.dateISO?new Date(WEDDING.dateISO):null;if(date&&!isNaN(+date)){const khmerDate=new Intl.DateTimeFormat('km-KH',{dateStyle:'full',timeZone:'Asia/Phnom_Penh'}).format(date);if(/[\u1780-\u17FF]/.test(khmerDate))$('#weddingDate').textContent=khmerDate;$('#calendar').disabled=false;const saveDateBtn=$('#saveDate');if(saveDateBtn)saveDateBtn.disabled=false;function count(){if(document.hidden)return;let n=Math.max(0,Math.floor((date-Date.now())/1000));const values={days:String(Math.floor(n/86400)),hours:String(Math.floor(n/3600)%24).padStart(2,'0'),minutes:String(Math.floor(n/60)%60).padStart(2,'0'),seconds:String(n%60).padStart(2,'0')};for(const [key,value] of Object.entries(values)){const el=$('#'+key);if(el.textContent===value)continue;el.textContent=value;if(!reduced&&!document.body.classList.contains('locked')&&el.getBoundingClientRect().bottom>0&&el.getBoundingClientRect().top<innerHeight){el.classList.remove('count-tick');void el.offsetWidth;el.classList.add('count-tick')}}const note=$('#countNote');if(note){if(n>0){note.hidden=true;note.textContent=''}else{note.hidden=false;note.textContent='កាលបរិច្ឆេទមង្គលការបានមកដល់ ឬកន្លងផុតហើយ'}}}count();setInterval(count,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)count()});function downloadCalendar(){const fmt=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');const esc=s=>s.replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/[,;]/g,m=>'\\'+m);const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Royal Khmer Wedding//Invitation//KM','BEGIN:VEVENT','UID:'+fmt(date)+'@royal-khmer-wedding','DTSTAMP:'+fmt(new Date()),'DTSTART:'+fmt(date),'SUMMARY:'+esc('Wedding: '+WEDDING.groomEnglish+' & '+WEDDING.brideEnglish),'LOCATION:'+esc(WEDDING.venue+', '+WEDDING.venueAddress),'END:VEVENT','END:VCALENDAR'].join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='wedding.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}$('#calendar').onclick=downloadCalendar;if(saveDateBtn)saveDateBtn.onclick=downloadCalendar}
 if(WEDDING.dateISO){const openingDate=new Date(WEDDING.dateISO);if(!isNaN(+openingDate)){const coverDate=document.createElement('p');coverDate.id='coverDate';coverDate.className='cover-date';coverDate.lang='km';coverDate.textContent='ថ្ងៃសៅរ៍ ទី២៦ ខែធ្នូ ឆ្នាំ២០២៦ · ៤:៣០ ល្ងាច';const englishLine=$('.cover-english');(englishLine||$('.cover-names')).after(coverDate)}}
@@ -2235,7 +2262,35 @@ if(WEDDING.mapURL){
     }
   }catch{}
 }
-const audio=$('#audio');if(WEDDING.musicURL)audio.src=WEDDING.musicURL;let noticeTimer;function notice(message){const el=$('#musicStatus');el.textContent=message;el.classList.remove('hidden');clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>el.classList.add('hidden'),3200)}function setMusicControls(playing){['#music','#coverMusic'].forEach(selector=>{const button=$(selector);if(!button)return;button.setAttribute('aria-pressed',String(playing));button.classList.toggle('playing',playing)})}async function playMusic(){if(!WEDDING.musicURL){notice('តន្ត្រីនឹងបញ្ចូលពេលក្រោយ');return}try{await audio.play();setMusicControls(true)}catch{notice('សូមចុចម្តងទៀតដើម្បីចាក់តន្ត្រី')}}function toggleMusic(){if(!audio.paused){audio.pause();setMusicControls(false)}else playMusic()}$('#music').onclick=toggleMusic;$('#coverMusic').onclick=toggleMusic;audio.addEventListener('play',()=>setMusicControls(true));audio.addEventListener('pause',()=>setMusicControls(false));audio.addEventListener('ended',()=>setMusicControls(false));
+const audio=$('#audio');if(WEDDING.musicURL)audio.src=WEDDING.musicURL;let noticeTimer;function notice(message){const el=$('#musicStatus');el.textContent=message;el.classList.remove('hidden');clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>el.classList.add('hidden'),3200)}function setMusicControls(playing){['#music','#coverMusic'].forEach(selector=>{const button=$(selector);if(!button)return;button.setAttribute('aria-pressed',String(playing));button.classList.toggle('playing',playing)})}let musicMuted=false,fadeFrame=0,musicGeneration=0;
+try{musicMuted=sessionStorage.getItem('wedding-muted')==='1'}catch{}
+function rememberMusic(muted){musicMuted=muted;try{sessionStorage.setItem('wedding-muted',muted?'1':'0')}catch{}}
+function fadeMusic(to,ms,done){
+  cancelAnimationFrame(fadeFrame);
+  const start=performance.now(),from=audio.volume;
+  function tick(now){
+    const t=Math.min(1,(now-start)/ms);
+    try{audio.volume=from+(to-from)*t}catch{}
+    if(t<1)fadeFrame=requestAnimationFrame(tick);else{fadeFrame=0;done?.()}
+  }
+  if(document.hidden){try{audio.volume=to}catch{};done?.()}else fadeFrame=requestAnimationFrame(tick)
+}
+async function playMusic(){
+  if(!WEDDING.musicURL){notice('តន្ត្រីនឹងបញ្ចូលពេលក្រោយ');return}
+  const generation=++musicGeneration;
+  cancelAnimationFrame(fadeFrame);
+  if(!audio.paused){fadeMusic(1,350);return}
+  try{
+    audio.volume=0;
+    await audio.play();
+    if(generation!==musicGeneration)return;
+    setMusicControls(true);fadeMusic(1,850);
+  }catch{if(generation===musicGeneration){try{audio.volume=1}catch{}notice('សូមចុចម្តងទៀតដើម្បីចាក់តន្ត្រី')}}
+}
+function toggleMusic(){
+  if(!audio.paused&&!musicMuted){rememberMusic(true);++musicGeneration;fadeMusic(0,300,()=>{if(musicMuted){audio.pause();setMusicControls(false);try{audio.volume=1}catch{}}})}
+  else{rememberMusic(false);playMusic()}
+}$('#music').onclick=toggleMusic;$('#coverMusic').onclick=toggleMusic;audio.addEventListener('play',()=>setMusicControls(true));audio.addEventListener('pause',()=>setMusicControls(false));audio.addEventListener('ended',()=>setMusicControls(false));
 $('#share').onclick=async()=>{
   const status=$('#shareStatus'), field=$('#shareLink');
   if(!/^https?:$/.test(location.protocol)){
@@ -2243,7 +2298,7 @@ $('#share').onclick=async()=>{
     return;
   }
   const url=new URL(location.href);
-  url.searchParams.delete('g');
+  url.searchParams.delete('g');url.searchParams.delete('i');
   url.hash='';
   try{
     await navigator.clipboard.writeText(url.href);
@@ -2259,7 +2314,7 @@ $('#share').onclick=async()=>{
 };
 
 // V8 effect controls and navigation. The preference is local to the browser.
-let motionPaused=false;try{motionPaused=localStorage.getItem('royal-khmer-motion')==='off'}catch{}
+let motionPaused=false; // Honor the device's accessibility setting; no separate guest control.
 function syncMotion(){reduced=systemMotion.matches||motionPaused;document.body.classList.toggle('motion-off',reduced);document.documentElement.style.scrollBehavior=reduced?'auto':'';$$('[data-motion-toggle]').forEach(b=>{b.setAttribute('aria-pressed',String(!reduced));b.setAttribute('aria-label',reduced?'បើកចលនាតុបតែង':'បិទចលនាតុបតែង');b.title=systemMotion.matches?'ចលនាត្រូវបានកាត់បន្ថយតាមការកំណត់ឧបករណ៍':b.getAttribute('aria-label');b.disabled=systemMotion.matches||(introRunning&&b.closest('#cover')!==null);if(b.classList.contains('motion-preference'))b.textContent=reduced?'ចលនា៖ បិទ · Motion off':'ចលនា៖ បើក · Motion on'});if(reduced)$$('.reveal').forEach(el=>el.classList.add('visible'))}
 $$('[data-motion-toggle]').forEach(b=>b.addEventListener('click',()=>{if(systemMotion.matches)return;motionPaused=!motionPaused;try{localStorage.setItem('royal-khmer-motion',motionPaused?'off':'on')}catch{}syncMotion()}));systemMotion.addEventListener('change',syncMotion);syncMotion();
 for(let i=0;i<5;i++){const star=document.createElement('div');star.className='mote glimmer';star.style.cssText=`--x:${i%2?8+(i*3)%16:76+(i*3)%16}%;--y:${9+i*10}%;--dur:${4+i%3}s;--delay:-${i*1.7}s`;$('#effects').append(star)}
@@ -2444,6 +2499,69 @@ function v15Clear(){if(reduced||document.hidden)v15Pool.replaceChildren()};$$('[
     try{await navigator.clipboard.writeText(message);wishStatus.textContent='បានចម្លង · Copied. Send it to the couple.'}
     catch{wishOutput.value=message;wishOutput.hidden=false;wishOutput.focus();wishOutput.select();wishStatus.textContent='សូមចម្លងពាក្យជូនពរ · Select and copy the wish below.'}
   });
+
+  // Managed invitations: the server is the source of truth; no pretend confirmations.
+  let managedInvitation=null;
+  async function weddingAPI(action,fields={}){
+    const response=await fetch('/api/wedding',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',cache:'no-store',body:JSON.stringify({action,token:invitationToken,...fields})});
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok)throw Error(result.error||'Service unavailable');
+    return result;
+  }
+  function setRsvpCount(){
+    const declined=$('#rsvpAnswer').value==='no';
+    $('#rsvpCount').disabled=declined;
+    $('#rsvpCount').required=!declined;
+  }
+  $('#rsvpAnswer').addEventListener('change',setRsvpCount);
+  if(/^[a-f0-9]{48}$/.test(invitationToken)){
+    $('#rsvpNotice').textContent='កំពុងផ្ទៀងផ្ទាត់ · Checking invitation…';
+    weddingAPI('guest').then(({guest:record})=>{
+      managedInvitation=record;setGuest(record.name);
+      if(!wishName.value.trim())wishName.value=record.name;
+      if(record.wish&&!wishMessage.value.trim())wishMessage.value=record.wish;
+      $('#rsvpCount').max=record.maxGuests;
+      $('#rsvpAnswer').value=record.rsvp==='pending'?'':record.rsvp;
+      $('#rsvpCount').value=record.count||1;setRsvpCount();
+      $('#rsvpNotice').textContent='សូមបញ្ជាក់វត្តមាន · Please confirm your attendance.';
+      $('#rsvpForm').hidden=false;$('#sendWish').hidden=false;
+    }).catch(()=>{$('#rsvpNotice').textContent='មិនអាចផ្ទៀងផ្ទាត់តំណបានទេ · Online RSVP is not available for this link.'});
+  }
+  $('#rsvpForm').addEventListener('submit',async e=>{
+    e.preventDefault();if(!managedInvitation)return;
+    const button=$('#rsvpSubmit'),answer=$('#rsvpAnswer').value,count=answer==='no'?0:Number($('#rsvpCount').value);
+    button.disabled=true;
+    try{const result=await weddingAPI('rsvp',{answer,count});managedInvitation=result.guest;$('#rsvpStatus').textContent='បានរក្សាទុក · Your response was saved.'}
+    catch(error){$('#rsvpStatus').textContent='មិនអាចរក្សាទុកបានទេ · '+error.message}
+    finally{button.disabled=false}
+  });
+  $('#sendWish').addEventListener('click',async()=>{
+    if(!managedInvitation)return;
+    const wish=getWish();if(!wish)return;
+    const button=$('#sendWish');button.disabled=true;
+    try{await weddingAPI('wish',{message:wish.message});wishStatus.textContent='បានផ្ញើជូនគូស្វាមីភរិយា · Your wish was received.'}
+    catch(error){wishStatus.textContent='មិនអាចផ្ញើបានទេ · '+error.message}
+    finally{button.disabled=false}
+  });
+  // Ceremony mode uses Cambodia time and the published programme, not a live claim.
+  const ceremonyEvents=$$('#program .event').map(row=>{
+    const time=row.querySelector('time'),label=row.querySelector('b');
+    return {row,date:new Date(time.dateTime),day:time.dateTime.slice(0,10),label:time.textContent+' · '+label.textContent};
+  }).filter(event=>Number.isFinite(+event.date)).sort((a,b)=>a.date-b.date);
+  function weddingDay(){
+    if(document.hidden||!ceremonyEvents.length)return;
+    const now=new Date();
+    const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Phnom_Penh',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
+    const part=type=>today.find(p=>p.type===type).value;
+    const day=part('year')+'-'+part('month')+'-'+part('day');
+    const status=$('#weddingDayStatus'),events=ceremonyEvents.filter(e=>e.day===day);
+    if(!events.length){status.hidden=true;return}
+    status.hidden=false;$('#dayHeading').textContent='កម្មវិធីថ្ងៃនេះ · Today’s schedule';
+    const latest=events.filter(e=>e.date<=now).pop(),next=events.find(e=>e.date>now);
+    $('#dayLatest').hidden=!latest;$('#dayLatest').textContent=latest?'ពេលវេលាកំណត់ចុងក្រោយ · Last scheduled: '+latest.label:'';
+    $('#dayNext').hidden=!next;$('#dayNext').textContent=next?'បន្ទាប់ · Next: '+next.label:'';
+  }
+  weddingDay();setInterval(weddingDay,30000);document.addEventListener('visibilitychange',weddingDay);
 
 </script><script>
 (()=>{

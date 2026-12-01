@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Royal Khmer · Wedding Administration</title><style>
+*{box-sizing:border-box}body{margin:0;background:#320c1b;color:#fff0ce;font:15px/1.6 system-ui,sans-serif}main{max-width:900px;margin:auto;padding:24px 14px}h1{font:28px Georgia,serif;margin:0;color:#f0d089}h2{font:21px Georgia,serif;margin:0 0 12px}section{background:#fff9f4;color:#541329;border:1px solid #d9b778;border-radius:14px;padding:16px;margin:16px 0}label{display:block;margin:6px 0}input,button{font:inherit;min-height:44px;padding:9px;border-radius:8px}input{width:100%;border:1px solid #be9b9b;color:#541329;background:white}button{background:#541329;color:white;border:1px solid #541329;cursor:pointer}button:disabled{opacity:.55;cursor:default}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}.row>div{flex:1 1 150px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{border:1px solid #dfc4a6;border-radius:10px;padding:9px}.stat strong{display:block;font-size:24px}.guest{border-top:1px solid #e3c9c9;padding:12px 0;overflow-wrap:anywhere}.guest p{margin:5px 0;white-space:pre-wrap}.guest button{margin:4px 6px 0 0}.muted{font-size:12px;color:#77505c}#status{min-height:24px}a{color:inherit}[hidden]{display:none!important}
+</style></head><body><main><h1>Wedding Administration</h1><p>Royal Khmer · Private guest management</p>
+<section id="login"><h2>Administrator access</h2><form id="loginForm"><label for="key">Admin key</label><input id="key" type="password" required minlength="32" autocomplete="off"><button type="submit">Unlock dashboard</button></form><p class="muted">The key is kept only in this page's memory. It is never included in guest links.</p></section>
+<section id="dashboard" hidden><div class="row"><div><h2>Guest overview</h2></div><button id="refresh">Refresh</button><button id="logout">Sign out</button></div><div class="stats"><div class="stat">Invitations<strong id="total">0</strong></div><div class="stat">Confirmed people<strong id="attending">0</strong></div><div class="stat">Pending invitations<strong id="pending">0</strong></div><div class="stat">Declined invitations<strong id="declined">0</strong></div></div><h2 style="margin-top:20px">Create personal invitation</h2><form id="createGuest" class="row"><div><label for="name">Guest name</label><input id="name" maxlength="100" required></div><div><label for="limit">Maximum party size</label><input id="limit" type="number" min="1" max="10" value="1" required></div><button type="submit">Generate link</button></form><p class="muted">Share each private link only with its intended guest. Creating a link does not send it.</p><div class="row"><div><label for="search">Search guests</label><input id="search" type="search" placeholder="Name"></div><button id="export">Export CSV</button></div><div id="guests"></div></section>
+<p id="status" role="status"></p><a href="/">Back to invitation</a> · <a href="/guest-links.html">Legacy link generator</a></main><script>
+'use strict';const $=id=>document.getElementById(id);let key='',guests=[];
+const status=s=>{$('status').textContent=s};
+async function api(action,fields={}){const response=await fetch('/api/wedding',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},cache:'no-store',body:JSON.stringify({action,...fields})});const data=await response.json().catch(()=>({}));if(!response.ok)throw Error(data.error||'Service unavailable');return data}
+const link=record=>{const url=new URL('/',location.origin);url.searchParams.set('i',record.token);return url.href};
+async function copy(value){try{await navigator.clipboard.writeText(value);status('Invitation link copied.')}catch{prompt('Copy this private link:',value)}}
+function render(){
+  $('total').textContent=guests.length;
+  $('attending').textContent=guests.filter(g=>g.rsvp==='yes').reduce((n,g)=>n+g.count,0);
+  $('pending').textContent=guests.filter(g=>g.rsvp==='pending').length;
+  $('declined').textContent=guests.filter(g=>g.rsvp==='no').length;
+  const query=$('search').value.trim().toLowerCase();$('guests').replaceChildren();
+  for(const record of guests.filter(g=>g.name.toLowerCase().includes(query))){
+    const item=document.createElement('div');item.className='guest';const title=document.createElement('strong');title.textContent=record.name+' · '+({yes:'Confirmed',no:'Declined',pending:'Pending'}[record.rsvp]||'Pending')+' · '+record.count+'/'+record.maxGuests;
+    const wish=document.createElement('p');wish.textContent=record.wish?'Wish: '+record.wish:'No wish yet';
+    const copyButton=document.createElement('button');copyButton.type='button';copyButton.textContent='Copy link';copyButton.onclick=()=>copy(link(record));
+    const open=document.createElement('a');open.href=link(record);open.target='_blank';open.rel='noopener noreferrer';open.textContent='Preview';
+    const del=document.createElement('button');del.type='button';del.textContent='Revoke';del.onclick=async()=>{if(!confirm('Revoke this invitation and remove its RSVP and wish?'))return;del.disabled=true;try{await api('adminDelete',{token:record.token});await refresh()}catch(e){status(e.message);del.disabled=false}};
+    item.append(title,wish,copyButton,del,open);$('guests').append(item);
+  }
+}
+async function refresh(){const data=await api('adminList');guests=data.guests.sort((a,b)=>b.createdAt.localeCompare(a.createdAt));render();status('Guest data loaded.')}
+$('loginForm').onsubmit=async e=>{e.preventDefault();key=$('key').value;$('key').value='';try{await refresh();$('login').hidden=true;$('dashboard').hidden=false}catch(e){key='';status(e.message)}};
+$('refresh').onclick=()=>refresh().catch(e=>status(e.message));
+$('logout').onclick=()=>{key='';guests=[];render();$('dashboard').hidden=true;$('login').hidden=false;status('Signed out.')};
+$('search').oninput=render;
+$('createGuest').onsubmit=async e=>{e.preventDefault();const button=e.submitter;button.disabled=true;try{const data=await api('adminCreate',{name:$('name').value,maxGuests:Number($('limit').value)});$('name').value='';await refresh();await copy(link(data.guest))}catch(e){status(e.message)}finally{button.disabled=false}};
+$('export').onclick=()=>{const quote=value=>{let s=String(value??'');if(/^[\s]*[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};const csv='\ufeffName,Status,Attending,Maximum,Wish,Invitation URL\r\n'+guests.map(g=>[g.name,g.rsvp,g.count,g.maxGuests,g.wish,link(g)].map(quote).join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='private-wedding-guests.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+</script></body></html>
