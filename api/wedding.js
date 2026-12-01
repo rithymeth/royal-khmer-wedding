@@ -15,6 +15,13 @@ function failure(status,message){return Object.assign(new Error(message),{status
 function emptyState(){return normalizeState({version:1,guests:{},settings:{...DEFAULTS}})}
 
 const CATEGORIES=['family','friends','colleagues','vip','other'];
+const GENDERS=['unspecified','male','female'];
+function displayGuestName(record){
+  const name=String(record?.name||'').trim();
+  // Preserve an explicitly entered title. Never guess a guest's gender from their name.
+  if(!name||/^(?:លោកជំទាវ|លោកស្រី|លោក|ឯកឧត្តម|អ្នកឧកញ៉ា|ឧកញ៉ា|អ្នកនាង|កញ្ញា|អ្នកស្រី|បង|ប្អូន|ព្រះ|(?:Mr|Mrs|Ms|Miss|Dr|Prof)\.?(?:\s|$))/iu.test(name))return name;
+  return (record.gender==='male'?'លោក ':record.gender==='female'?'លោកស្រី ':'')+name;
+}
 const currencies=['USD','KHR'];
 function normalizeState(state){
   state.payment={...blankPayment(),...(state.payment||{})};
@@ -31,6 +38,7 @@ function normalizeState(state){
   state.budget=state.budget||{USD:0,KHR:0};
   for(const r of Object.values(state.guests)){
     if(!CATEGORIES.includes(r.category))r.category='other';
+    if(!GENDERS.includes(r.gender))r.gender='unspecified';
     if(typeof r.tableId!=='string')r.tableId='';
     if(!Number.isInteger(r.arrived))r.arrived=0;
     if(typeof r.wishAt!=='string')r.wishAt=null;
@@ -42,9 +50,9 @@ function normalizeState(state){
 const adminRecord=(token,r)=>({token,...r});
 const validId=v=>typeof v==='string'&&/^[a-f0-9]{24}$/.test(v);
 function party(input){
-  const name=clean(input?.name,100),maxGuests=Number(input?.maxGuests),category=input?.category||'other';
-  if(!name||!Number.isInteger(maxGuests)||maxGuests<1||maxGuests>10||!CATEGORIES.includes(category))throw failure(400,'Invalid guest details');
-  return {name,maxGuests,category};
+  const name=clean(input?.name,100),maxGuests=Number(input?.maxGuests),category=input?.category===undefined?'other':input.category,gender=input?.gender===undefined?'unspecified':input.gender;
+  if(!name||!Number.isInteger(maxGuests)||maxGuests<1||maxGuests>10||!CATEGORIES.includes(category)||!GENDERS.includes(gender))throw failure(400,'Invalid guest details');
+  return {name,maxGuests,category,gender};
 }
 function newGuest(input){
   return {...party(input),rsvp:'pending',count:0,wish:'',createdAt:new Date().toISOString(),updatedAt:null,tableId:'',arrived:0,checkedInAt:null,wishAt:null,wishRead:false,wishFavorite:false};
@@ -103,7 +111,7 @@ function paymentAudit(state,slot,action,p){
   state.paymentHistory=state.paymentHistory.slice(-100);
 }
 function publicSettings(settings,payment,state){const thankYouMode=['off','auto','on'].includes(settings.thankYouMode)?settings.thankYouMode:'off';return {thankYouMode,thankYouVisible:thankYouMode==='on'||(thankYouMode==='auto'&&Date.now()>=Date.parse('2026-12-27T00:00:00+07:00')),announcement:settings.announcement,rsvpOpen:settings.rsvpOpen,wishOpen:settings.wishOpen,albumMode:settings.albumMode,receiptsOpen:state?.receiptsOpen===true,payment:publishedPayment(payment),payments:state?paymentSlots.map(slot=>({slot,...publishedPayment(paymentAt(state,slot))})).filter(p=>p.enabled):[]}}
-function publicGuest(r,state){return {name:r.name,maxGuests:r.maxGuests,rsvp:r.rsvp,count:r.count,wish:r.wish||'',tableName:state?.tables?.[r.tableId]?.name||''}}
+function publicGuest(r,state){return {name:r.name,displayName:displayGuestName(r),maxGuests:r.maxGuests,rsvp:r.rsvp,count:r.count,wish:r.wish||'',tableName:state?.tables?.[r.tableId]?.name||''}}
 
 const staffHash=secret=>crypto.createHash('sha256').update(secret).digest('hex');
 const receptionId=token=>crypto.createHash('sha256').update('reception:v1:'+token).digest('hex');
@@ -456,7 +464,7 @@ function createHandler({loadBlob,makeQR,env=process.env}={}){
       if(action==='adminCreate'){
         const name=clean(b.name,100),maxGuests=Number(b.maxGuests);
         if(!name||!Number.isInteger(maxGuests)||maxGuests<1||maxGuests>10)throw failure(400,'Name and guest limit (1–10) are required');
-        const token=crypto.randomBytes(24).toString('hex'),record=newGuest({name,maxGuests,category:b.category});
+        const token=crypto.randomBytes(24).toString('hex'),record=newGuest({name,maxGuests,category:b.category,gender:b.gender});
         await changeState(blob,state=>{if(Object.keys(state.guests).length>=1000)throw failure(409,'Guest limit reached');if(state.guests[token])throw failure(409,'Please retry link creation');state.guests[token]=record});
         return res.status(201).json({guest:{token,...record}});
       }
@@ -480,6 +488,8 @@ function createHandler({loadBlob,makeQR,env=process.env}={}){
           const r=state.guests[b.token];if(!r)throw failure(404,'Invitation not found');
           if(details.maxGuests<Math.max(r.count||0,r.arrived||0))throw failure(409,'Guest limit below confirmed or arrived count');
           checkTable(state,tableId,details.maxGuests,b.token);
+          if(b.gender===undefined)details.gender=r.gender;
+          if(b.category===undefined)details.category=r.category;
           Object.assign(r,details,{tableId});return adminRecord(b.token,r);
         });
         return res.status(200).json({guest});

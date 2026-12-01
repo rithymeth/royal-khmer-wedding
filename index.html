@@ -2168,7 +2168,7 @@ if(venueName&&venueName!=='Placeholder')$('#venue').textContent=venueName;
 const invitationParams=new URLSearchParams(location.search);
 const invitationToken=invitationParams.get('i')||'';
 let guest=(invitationParams.get('g')||'').trim().slice(0,100);
-function setGuest(name){guest=name;$('#dedicationName').textContent=name||'';$('#guestDedication').hidden=!name;if(name)$('#guest').textContent=name}
+function setGuest(name,displayName=name){guest=name;const label=displayName||name||'';$('#dedicationName').textContent=label;$('#guestDedication').hidden=!label;if(label)$('#guest').textContent=label}
 setGuest(guest);
 function media(el,src,art,caption,kind='gallery'){el.replaceChildren();if(src){const img=document.createElement('img');img.src=src;img.alt=caption;img.decoding='async';img.loading=kind==='hero'||kind==='light'?'eager':'lazy';img.className='wedding-photo';img.onerror=()=>media(el,'',art,caption,kind);el.append(img)}else{const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 280 360');svg.setAttribute('role','img');svg.setAttribute('aria-label',caption+' (គំរូ)');const use=document.createElementNS(svg.namespaceURI,'use');use.setAttribute('href','#'+art);svg.append(use);el.append(svg)}}
 if(WEDDING.heroPhoto)media($('#heroPhoto'),WEDDING.heroPhoto,'portrait-art','រូបថតគូស្នេហ៍','hero');
@@ -2711,7 +2711,7 @@ function v15Clear(){if(reduced||document.hidden)v15Pool.replaceChildren()};$$('[
   function renderPersonalThanks(){
     const card=$('#personalThankYou'),name=$('#thankGuestName');
     const visible=weddingSettings.thankYouVisible===true;
-    card.hidden=!visible;name.textContent=visible?(managedInvitation?.name||''):'';name.hidden=!name.textContent;
+    card.hidden=!visible;name.textContent=visible?(managedInvitation?.displayName||managedInvitation?.name||''):'';name.hidden=!name.textContent;
   }
   function applyPublicSettings(settings){
     weddingSettings={...weddingSettings,...settings};
@@ -2738,7 +2738,7 @@ function v15Clear(){if(reduced||document.hidden)v15Pool.replaceChildren()};$$('[
     }catch{if(run===publicSettingsRun&&retryOnce&&!document.hidden)settingsRetryTimer=setTimeout(()=>refreshPublicSettings(false),2500)}
   }
   refreshPublicSettings();
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshPublicSettings();if(managedInvitation){weddingAPI('guest').then(({guest})=>{managedInvitation=guest;renderPersonalThanks();showGuestTable(guest);refreshGuestPhotoList();refreshGuestReceipts()}).catch(()=>{managedInvitation=null;renderPersonalThanks();showGuestTable(null);clearGuestPhotos();guestReceiptRead++;guestReceipts=[];renderGuestReceipts();$('#rsvpForm').hidden=true;$('#sendWish').hidden=true})}}});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshPublicSettings();if(managedInvitation){weddingAPI('guest').then(({guest})=>{managedInvitation=guest;setGuest(guest.name,guest.displayName);renderPersonalThanks();showGuestTable(guest);refreshGuestPhotoList();refreshGuestReceipts()}).catch(()=>{managedInvitation=null;renderPersonalThanks();showGuestTable(null);clearGuestPhotos();guestReceiptRead++;guestReceipts=[];renderGuestReceipts();$('#rsvpForm').hidden=true;$('#sendWish').hidden=true})}}});
   async function weddingAPI(action,fields={}){
     const response=await fetch('/api/wedding',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',cache:'no-store',body:JSON.stringify({action,token:invitationToken,...fields})});
     const result=await response.json().catch(()=>({}));
@@ -2754,7 +2754,7 @@ function v15Clear(){if(reduced||document.hidden)v15Pool.replaceChildren()};$$('[
   if(/^[a-f0-9]{48}$/.test(invitationToken)){
     $('#rsvpNotice').textContent='កំពុងផ្ទៀងផ្ទាត់ · Checking invitation…';
     weddingAPI('guest').then(({guest:record,settings})=>{
-      managedInvitation=record;setGuest(record.name);showGuestTable(record);refreshGuestPhotoList();refreshGuestReceipts();
+      managedInvitation=record;setGuest(record.name,record.displayName);showGuestTable(record);refreshGuestPhotoList();refreshGuestReceipts();
       if(!wishName.value.trim())wishName.value=record.name;
       if(record.wish&&!wishMessage.value.trim())wishMessage.value=record.wish;
       $('#rsvpCount').max=record.maxGuests;
@@ -2768,7 +2768,7 @@ function v15Clear(){if(reduced||document.hidden)v15Pool.replaceChildren()};$$('[
     e.preventDefault();if(!managedInvitation)return;
     const button=$('#rsvpSubmit'),answer=$('#rsvpAnswer').value,count=answer==='no'?0:Number($('#rsvpCount').value);
     button.disabled=true;
-    try{const result=await weddingAPI('rsvp',{answer,count});managedInvitation=result.guest;showGuestTable(result.guest);$('#rsvpStatus').textContent='បានរក្សាទុក · Your response was saved.'}
+    try{const result=await weddingAPI('rsvp',{answer,count});managedInvitation=result.guest;setGuest(result.guest.name,result.guest.displayName);showGuestTable(result.guest);$('#rsvpStatus').textContent='បានរក្សាទុក · Your response was saved.'}
     catch(error){$('#rsvpStatus').textContent='មិនអាចរក្សាទុកបានទេ · '+error.message}
     finally{button.disabled=false}
   });

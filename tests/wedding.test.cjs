@@ -279,3 +279,31 @@ test('inline browser scripts parse successfully',()=>{
   for(const [index,script] of scripts.entries())new vm.Script(script[1],{filename:file+'#'+index});
  }
 });
+
+test('guest category and optional Khmer honorifics are saved, editable, and private',async()=>{
+ const api=harness();
+ const legacy=await api('adminCreate',{name:'Existing guest',maxGuests:1},true);
+ assert.equal(legacy.code,201);assert.equal(legacy.data.guest.gender,'unspecified');assert.equal(legacy.data.guest.category,'other');
+ const male=await api('adminCreate',{name:'សុខ ដារ៉ា',maxGuests:2,category:'friends',gender:'male'},true);
+ assert.equal(male.code,201);const token=male.data.guest.token;
+ const row=(await api('adminList',{},true)).data.guests.find(g=>g.token===token);
+ assert.equal(row.category,'friends');assert.equal(row.gender,'male');
+ let publicRow=(await api('guest',{token})).data.guest;
+ assert.equal(publicRow.name,'សុខ ដារ៉ា');assert.equal(publicRow.displayName,'លោក សុខ ដារ៉ា');
+ assert.equal(publicRow.gender,undefined);assert.equal(publicRow.category,undefined);
+ assert.equal((await api('adminCreate',{name:'Invalid',maxGuests:1,category:'bad',gender:'male'},true)).code,400);
+ assert.equal((await api('adminCreate',{name:'Invalid',maxGuests:1,category:'family',gender:'bad'},true)).code,400);
+ const updated=await api('adminEdit',{token,name:'សុខ ដារ៉ា',maxGuests:2,category:'vip',gender:'female',tableId:''},true);
+ assert.equal(updated.code,200);assert.equal(updated.data.guest.token,token);assert.equal(updated.data.guest.category,'vip');
+ publicRow=(await api('guest',{token})).data.guest;
+ assert.equal(publicRow.displayName,'លោកស្រី សុខ ដារ៉ា');
+ await api('adminEdit',{token,name:'កញ្ញា សុខ ដារ៉ា',maxGuests:2,tableId:''},true);
+ publicRow=(await api('guest',{token})).data.guest;assert.equal(publicRow.displayName,'កញ្ញា សុខ ដារ៉ា');
+ const after=(await api('adminList',{},true)).data.guests.find(g=>g.token===token);
+ assert.equal(after.gender,'female');assert.equal(after.category,'vip');
+ const imported=await api('adminImport',{rows:[{name:'ចាន់ សុភា',maxGuests:1,category:'family',gender:'female'},{name:'Legacy CSV',maxGuests:1,category:'colleagues'}]},true);
+ assert.equal(imported.code,201);assert.equal(imported.data.guests[1].gender,'unspecified');
+ assert.equal((await api('guest',{token:imported.data.guests[0].token})).data.guest.displayName,'លោកស្រី ចាន់ សុភា');
+ assert.equal((await api('adminEdit',{token,name:'សុខ ដារ៉ា',maxGuests:2,category:'vip',gender:'unspecified',tableId:''},true)).data.guest.gender,'unspecified');
+ assert.equal((await api('guest',{token})).data.guest.displayName,'សុខ ដារ៉ា');
+});
