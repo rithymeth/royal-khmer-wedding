@@ -307,3 +307,17 @@ test('guest category and optional Khmer honorifics are saved, editable, and priv
  assert.equal((await api('adminEdit',{token,name:'សុខ ដារ៉ា',maxGuests:2,category:'vip',gender:'unspecified',tableId:''},true)).data.guest.gender,'unspecified');
  assert.equal((await api('guest',{token})).data.guest.displayName,'សុខ ដារ៉ា');
 });
+
+test('couple name uses a valid Khmer register shifter and guest pen keeps intact text',()=>{
+ const fs=require('node:fs'),path=require('node:path');
+ const expected='\u1789\u17c9\u17b8\u179c',wrong='\u1789\u17bb\u17b8\u179c';
+ const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+ const admin=fs.readFileSync(path.join(__dirname,'..','admin.html'),'utf8');
+ for(const page of [html,admin]){assert.ok(page.includes(expected));assert.equal(page.includes(wrong),false)}
+ assert.ok(html.includes('id="guestWriting"'));
+ assert.ok(html.includes('id="guest" lang="km"'));
+ assert.ok(html.includes('class="guest-ink-pen"'));
+ assert.ok(html.includes('function stopGuestInk()'));
+ assert.ok(html.includes('setGuest(record.name,record.displayName)'));
+ assert.ok(html.includes("classList.add(multipleLines?'ink-long':'ink-writing')"));
+});
