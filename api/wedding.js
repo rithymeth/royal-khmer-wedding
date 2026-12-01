@@ -3,7 +3,7 @@ const crypto = require('node:crypto');
 const STATE_PATH='wedding/v3/state.json';
 const PAYMENT_PATH='wedding/v5/payment-settings.json';
 const tokenPattern=/^[a-f0-9]{48}$/;
-const DEFAULTS={announcement:'',rsvpOpen:true,wishOpen:true,albumMode:'auto'};
+const DEFAULTS={announcement:'',rsvpOpen:true,wishOpen:true,albumMode:'auto',thankYouMode:'off'};
 const clean=(v,max)=>typeof v==='string'?v.trim().slice(0,max):'';
 const validToken=v=>typeof v==='string'&&tokenPattern.test(v);
 function sameSecret(a,b){
@@ -19,6 +19,8 @@ const currencies=['USD','KHR'];
 function normalizeState(state){
   state.payment={...blankPayment(),...(state.payment||{})};
   state.guestPhotos=state.guestPhotos||{};
+  state.receptionStaff=state.receptionStaff||{};
+  if(!['off','auto','on'].includes(state.settings.thankYouMode))state.settings.thankYouMode='off';
   state.receipts=state.receipts||{};
   state.receiptsOpen=state.receiptsOpen===true;
   state.extraPayments=state.extraPayments||{};
@@ -100,8 +102,23 @@ function paymentAudit(state,slot,action,p){
   state.paymentHistory.push({slot,action,enabled:!!p.enabled,recipient:p.recipient||'',at:new Date().toISOString()});
   state.paymentHistory=state.paymentHistory.slice(-100);
 }
-function publicSettings(settings,payment,state){return {announcement:settings.announcement,rsvpOpen:settings.rsvpOpen,wishOpen:settings.wishOpen,albumMode:settings.albumMode,receiptsOpen:state?.receiptsOpen===true,payment:publishedPayment(payment),payments:state?paymentSlots.map(slot=>({slot,...publishedPayment(paymentAt(state,slot))})).filter(p=>p.enabled):[]}}
+function publicSettings(settings,payment,state){const thankYouMode=['off','auto','on'].includes(settings.thankYouMode)?settings.thankYouMode:'off';return {thankYouMode,thankYouVisible:thankYouMode==='on'||(thankYouMode==='auto'&&Date.now()>=Date.parse('2026-12-27T00:00:00+07:00')),announcement:settings.announcement,rsvpOpen:settings.rsvpOpen,wishOpen:settings.wishOpen,albumMode:settings.albumMode,receiptsOpen:state?.receiptsOpen===true,payment:publishedPayment(payment),payments:state?paymentSlots.map(slot=>({slot,...publishedPayment(paymentAt(state,slot))})).filter(p=>p.enabled):[]}}
 function publicGuest(r,state){return {name:r.name,maxGuests:r.maxGuests,rsvp:r.rsvp,count:r.count,wish:r.wish||'',tableName:state?.tables?.[r.tableId]?.name||''}}
+
+const staffHash=secret=>crypto.createHash('sha256').update(secret).digest('hex');
+const receptionId=token=>crypto.createHash('sha256').update('reception:v1:'+token).digest('hex');
+function staffMeta(id,r){return {id,name:r.name,createdAt:r.createdAt}}
+function receptionRecord(state,token,r){return {id:receptionId(token),name:r.name,maxGuests:r.maxGuests,rsvp:r.rsvp,count:r.count,arrived:r.arrived||0,tableName:state.tables[r.tableId]?.name||''}}
+function receptionSummary(state){
+ const rows=Object.values(state.guests);
+ return {confirmed:rows.filter(r=>r.rsvp==='yes').reduce((n,r)=>n+r.count,0),arrived:rows.reduce((n,r)=>n+(r.arrived||0),0),remaining:rows.filter(r=>r.rsvp==='yes').reduce((n,r)=>n+Math.max(0,r.count-(r.arrived||0)),0),occupied: Object.keys(state.tables).filter(id=>rows.some(r=>r.tableId===id&&r.arrived>0)).length,tableCount:Object.keys(state.tables).length};
+}
+function requireReception(state,secret,env){
+ if(sameSecret(secret,env.WEDDING_ADMIN_KEY))return;
+ if(!/^rk_staff_[a-f0-9]{64}$/.test(secret))throw failure(401,'Reception authentication required');
+ const hash=staffHash(secret);
+ if(!Object.values(state.receptionStaff).some(r=>sameSecret(hash,r.hash)))throw failure(401,'Reception authentication required');
+}
 function receiptPath(id){return 'wedding/v4/gift-receipts/'+id+'.bin'}
 function receiptInfo(id,r,admin=false){
   const visible={id,status:r.status,currency:r.currency,amount:r.amount,createdAt:r.createdAt,reviewedAt:r.reviewedAt||null};
@@ -185,14 +202,57 @@ function createHandler({loadBlob,makeQR,env=process.env}={}){
     if(typeof b==='string'){if(b.length>1500000)return res.status(413).json({error:'Request too large'});try{b=JSON.parse(b)}catch{return res.status(400).json({error:'Invalid request'})}}
     if(!b||typeof b!=='object'||Array.isArray(b)||JSON.stringify(b).length>(['adminPayment','adminGuestPhotoAdd','guestReceiptAdd'].includes(b.action)?1500000:65536))return res.status(400).json({error:'Invalid request'});
     const action=b.action;
-    const admin=['adminList','adminCreate','adminDelete','adminSettings','adminQR','adminImport','adminEdit','adminTable','adminCheckIn','adminWishMeta','adminFinance','adminBudget','adminPayment','adminPaymentGet','adminGuestPhotoAdd','adminGuestPhotoRemove','adminGuestPhotoList','adminGuestPhotoImage','adminReceiptSettings','adminReceiptImage','adminReceiptReview','adminReceiptReverse','adminReceiptList'].includes(action);
+    const admin=['adminList','adminCreate','adminDelete','adminSettings','adminQR','adminImport','adminEdit','adminTable','adminCheckIn','adminWishMeta','adminFinance','adminBudget','adminPayment','adminPaymentGet','adminGuestPhotoAdd','adminGuestPhotoRemove','adminGuestPhotoList','adminGuestPhotoImage','adminReceiptSettings','adminReceiptImage','adminReceiptReview','adminReceiptReverse','adminReceiptList','adminStaffList','adminStaffCreate','adminStaffRevoke'].includes(action);
+    const reception=['receptionList','receptionLookup','receptionCheckIn'].includes(action);
+    const secret=(req.headers.authorization||'').replace(/^Bearer /,'');
     if(admin&&!sameSecret((req.headers.authorization||'').replace(/^Bearer /,''),env.WEDDING_ADMIN_KEY))return res.status(401).json({error:'Admin authentication required'});
-    if(!admin&&!['settings','guest','rsvp','wish','paymentImage','guestPhotos','guestPhotoImage','guestReceiptAdd','guestReceiptList'].includes(action))return res.status(400).json({error:'Invalid action'});
+    if(!admin&&!reception&&!['settings','guest','rsvp','wish','paymentImage','guestPhotos','guestPhotoImage','guestReceiptAdd','guestReceiptList'].includes(action))return res.status(400).json({error:'Invalid action'});
     if(['guest','rsvp','wish','adminDelete','adminQR','adminEdit','adminCheckIn','adminWishMeta','adminGuestPhotoAdd','adminGuestPhotoRemove','adminGuestPhotoList','adminGuestPhotoImage','guestPhotos','guestPhotoImage','guestReceiptAdd','guestReceiptList'].includes(action)&&!validToken(b.token))return res.status(400).json({error:'Invalid invitation'});
     try{
       const blob=await loadBlob();
       if(action==='settings'){const {state:legacy}=await readState(blob),state=await stateWithPayments(blob,legacy);return res.status(200).json({settings:publicSettings(state.settings,state.payment,state)})}
       if(action==='adminList'){const {state:legacy}=await readState(blob),state=await stateWithPayments(blob,legacy);return res.status(200).json({guests:Object.entries(state.guests).map(([token,r])=>adminRecord(token,r)),settings:publicSettings(state.settings,state.payment,state),tables:Object.entries(state.tables).map(([id,r])=>({id,...r})),finance:Object.entries(state.finance).map(([id,r])=>({id,...r})),budget:state.budget,payment:state.payment,extraPayments:state.extraPayments,paymentHistory:state.paymentHistory,receipts:receiptList(state,null,true),receiptsOpen:state.receiptsOpen,paymentSlots:paymentSlots.map(slot=>({slot,enabled:!!paymentAt(state,slot).enabled,configured:!!paymentAt(state,slot).image}))})}
+
+
+      if(action==='adminStaffList'){
+        const {state}=await readState(blob);return res.status(200).json({staff:Object.entries(state.receptionStaff).map(([id,r])=>staffMeta(id,r))});
+      }
+      if(action==='adminStaffCreate'){
+        const name=clean(b.name,80);if(!name)throw failure(400,'Invalid staff name');
+        const id=crypto.randomBytes(12).toString('hex'),key='rk_staff_'+crypto.randomBytes(32).toString('hex'),record={name,hash:staffHash(key),createdAt:new Date().toISOString()};
+        await changeState(blob,state=>{if(Object.keys(state.receptionStaff).length>=20)throw failure(409,'Reception staff limit reached');state.receptionStaff[id]=record});
+        return res.status(201).json({staff:staffMeta(id,record),key});
+      }
+      if(action==='adminStaffRevoke'){
+        if(!validId(b.id))throw failure(400,'Invalid staff record');
+        await changeState(blob,state=>{delete state.receptionStaff[b.id]});
+        return res.status(200).json({removed:b.id});
+      }
+      if(action==='receptionList'||action==='receptionLookup'){
+        const {state}=await readState(blob);requireReception(state,secret,env);
+        if(action==='receptionLookup'){
+          if(!validToken(b.token)||!state.guests[b.token])throw failure(404,'Invitation not found');
+          return res.status(200).json({guest:receptionRecord(state,b.token,state.guests[b.token])});
+        }
+        return res.status(200).json({guests:Object.entries(state.guests).map(([token,r])=>receptionRecord(state,token,r)),summary:receptionSummary(state)});
+      }
+      if(action==='receptionCheckIn'){
+        if(typeof b.id!=='string'||!/^[a-f0-9]{64}$/.test(b.id)||!Number.isInteger(b.arrived)||!Number.isInteger(b.expectedArrived)||b.arrived<0||b.arrived>10||b.expectedArrived<0||b.expectedArrived>10)throw failure(400,'Invalid arrival count');
+        const result=await changeState(blob,state=>{
+          requireReception(state,secret,env);
+          const found=Object.entries(state.guests).find(([token])=>receptionId(token)===b.id);
+          if(!found)throw failure(404,'Invitation not found');
+          const [token,r]=found,current=r.arrived||0;
+          if(b.arrived>r.maxGuests)throw failure(400,'Guest limit exceeded');
+          if(current!==b.arrived){
+            if(current!==b.expectedArrived)throw failure(409,'Arrival changed; refresh first');
+            if(b.arrived<current&&b.correct!==true)throw failure(409,'Arrival correction requires confirmation');
+            r.arrived=b.arrived;r.checkedInAt=b.arrived?new Date().toISOString():null;
+          }
+          return {guest:receptionRecord(state,token,r),summary:receptionSummary(state)};
+        });
+        return res.status(200).json(result);
+      }
 
       if(action==='paymentImage'){
         if(!validId(b.revision))throw failure(404,'Payment QR not available');
@@ -487,10 +547,13 @@ function createHandler({loadBlob,makeQR,env=process.env}={}){
       }
       if(action==='adminSettings'){
         if(typeof b.announcement!=='string'||typeof b.rsvpOpen!=='boolean'||typeof b.wishOpen!=='boolean'||!['auto','on','off'].includes(b.albumMode))throw failure(400,'Invalid settings');
-        const settings={announcement:clean(b.announcement,400),rsvpOpen:b.rsvpOpen,wishOpen:b.wishOpen,albumMode:b.albumMode};
-        const saved=await changeState(blob,state=>{state.settings=settings;return {receiptsOpen:state.receiptsOpen}});
+        if(b.thankYouMode!==undefined&&!['off','auto','on'].includes(b.thankYouMode))throw failure(400,'Invalid thank-you setting');
+        const saved=await changeState(blob,state=>{
+          const settings={announcement:clean(b.announcement,400),rsvpOpen:b.rsvpOpen,wishOpen:b.wishOpen,albumMode:b.albumMode,thankYouMode:b.thankYouMode??state.settings.thankYouMode};
+          state.settings=settings;return {settings,receiptsOpen:state.receiptsOpen};
+        });
         const {state:p}=await readPaymentConfig(blob);
-        return res.status(200).json({settings:publicSettings(settings,p.payment,{...saved,...p})});
+        return res.status(200).json({settings:publicSettings(saved.settings,p.payment,{...saved,...p})});
       }
       if(action==='guest'){
         const {state}=await readState(blob),record=state.guests[b.token];

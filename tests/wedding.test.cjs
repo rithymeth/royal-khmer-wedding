@@ -30,7 +30,7 @@ function harness({conflicts=0,paymentConflicts=0,blockSharedWrites=false,legacyP
   };
   const handler=createHandler({loadBlob:async()=>blob,makeQR:async url=>'data:image/png;base64,'+Buffer.from(url).toString('base64'),env});
   return async(action,fields={},auth=false,method='POST',url='/api/wedding')=>{
-    const req={method,url,headers:{host:'royal-khmer-wedding.vercel.app',...(auth?{authorization:'Bearer '+env.WEDDING_ADMIN_KEY}:{})},body:{action,...fields}};
+    const req={method,url,headers:{host:'royal-khmer-wedding.vercel.app',...(auth?{authorization:'Bearer '+(typeof auth==='string'?auth:env.WEDDING_ADMIN_KEY)}:{})},body:{action,...fields}};
     const res={code:200,headers:{},setHeader(k,v){this.headers[k]=v},status(code){this.code=code;return this},json(data){this.data=data;return this},send(data){this.data=data;return this}};
     await handler(req,res);return res;
   };
@@ -230,4 +230,52 @@ test('legacy payment migration preserves guest state and removed QR never falls 
  assert.equal(all.payment.image,'');assert.equal(all.extraPayments.USD.image,image);
  assert.equal(all.paymentHistory.length,2);
  assert.equal((await api('adminPayment',{slot:'primary',expectedRevision:legacy.revision,remove:true},true)).code,409);
+});
+
+test('reception credentials are revocable and expose only seating and attendance',async()=>{
+ const api=harness();
+ const guest=(await api('adminCreate',{name:'Reception guest',maxGuests:3},true)).data.guest;
+ await api('wish',{token:guest.token,message:'Private wish'});
+ assert.equal((await api('adminStaffCreate',{name:'Reception'})).code,401);
+ const staff=await api('adminStaffCreate',{name:'Reception'},true);assert.equal(staff.code,201);assert.match(staff.data.key,/^rk_staff_[a-f0-9]{64}$/);
+ const key=staff.data.key,id=staff.data.staff.id;
+ const staffList=(await api('adminStaffList',{},true)).data.staff;
+ assert.equal(staffList.length,1);assert.equal(staffList[0].hash,undefined);assert.equal(staffList[0].key,undefined);
+ assert.equal((await api('adminList',{},key)).code,401);
+ assert.equal((await api('adminStaffList',{},key)).code,401);
+ assert.equal((await api('adminPaymentGet',{slot:'primary'},key)).code,401);
+ assert.equal((await api('adminGuestPhotoList',{token:guest.token},key)).code,401);
+ assert.equal((await api('adminReceiptList',{},key)).code,401);
+ assert.equal((await api('receptionList')).code,401);
+ const list=(await api('receptionList',{},key)).data;
+ assert.equal(list.guests.length,1);
+ const row=list.guests[0];assert.equal(row.name,guest.name);assert.equal(row.token,undefined);assert.equal(row.wish,undefined);assert.equal(list.finance,undefined);assert.notEqual(row.id,guest.token);
+ assert.equal((await api('receptionLookup',{token:guest.token},key)).data.guest.id,row.id);
+ const payload={id:row.id,arrived:2,expectedArrived:0};
+ assert.equal((await api('receptionCheckIn',payload,key)).data.summary.arrived,2);
+ assert.equal((await api('receptionCheckIn',payload,key)).data.summary.arrived,2);
+ assert.equal((await api('receptionCheckIn',{...payload,arrived:3},key)).code,409);
+ assert.equal((await api('receptionCheckIn',{id:row.id,arrived:1,expectedArrived:2},key)).code,409);
+ assert.equal((await api('receptionCheckIn',{id:row.id,arrived:1,expectedArrived:2,correct:true},key)).data.summary.arrived,1);
+ assert.equal((await api('adminStaffRevoke',{id},true)).code,200);
+ assert.equal((await api('receptionList',{},key)).code,401);
+ assert.equal((await api('receptionCheckIn',payload,key)).code,401);
+});
+test('thank-you publication is opt-in and old clients preserve its setting',async()=>{
+ const api=harness(),settings={announcement:'',rsvpOpen:true,wishOpen:true,albumMode:'off'};
+ assert.equal((await api('settings',{},false,'GET')).data.settings.thankYouVisible,false);
+ assert.equal((await api('adminSettings',{...settings,thankYouMode:'on'})).code,401);
+ assert.equal((await api('adminSettings',{...settings,thankYouMode:'invalid'},true)).code,400);
+ assert.equal((await api('adminSettings',{...settings,thankYouMode:'on'},true)).data.settings.thankYouVisible,true);
+ assert.equal((await api('adminSettings',settings,true)).data.settings.thankYouMode,'on');
+ assert.equal((await api('adminSettings',{...settings,thankYouMode:'off'},true)).data.settings.thankYouVisible,false);
+});
+test('inline browser scripts parse successfully',()=>{
+ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+ for(const file of ['index.html','admin.html','reception.html']){
+  const html=fs.readFileSync(path.join(__dirname,'..',file),'utf8');
+  const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+  assert.ok(scripts.length,file);
+  for(const [index,script] of scripts.entries())new vm.Script(script[1],{filename:file+'#'+index});
+ }
 });

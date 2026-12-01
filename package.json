@@ -1,12 +1,13 @@
 {
   "name": "royal-khmer-wedding",
-  "version": "4.1.0",
+  "version": "5.0.0",
   "private": true,
   "dependencies": {
     "@vercel/blob": "2.9.0",
     "qrcode": "1.5.4"
   },
   "scripts": {
-    "test": "node --test tests/wedding.test.cjs"
+    "test": "node --test tests/wedding.test.cjs",
+    "test:production": "node scripts/smoke-production.cjs"
   }
 }
