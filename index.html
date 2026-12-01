@@ -110,7 +110,7 @@ body{background:radial-gradient(ellipse at 50% 15%,#6b4c37,#271b15 75%);font-siz
 .eyebrow{font-size:10px;letter-spacing:.33em;margin:8px 0 17px;color:#fff0cd;text-shadow:0 1px 3px #513a27}
 .cover-names{font-size:clamp(20px,5.9vw,29px);line-height:1.45;max-width:100%;overflow-wrap:anywhere;text-shadow:0 2px 5px #3b271e8c}
 .cover-panel>.orn{width:150px;height:48px;margin-bottom:7px}
-.cover-panel>h1,.cover-panel>.eyebrow,.cover-names,.guest-plaque,#open,.cover-panel>.flower-flourish,.cover-note{position:relative;z-index:2}
+.cover-panel>h1,.cover-panel>.eyebrow,.cover-names,.guest-plaque,.cover-panel>.flower-flourish,.cover-note{position:relative;z-index:2}
 .ambient-halo{position:absolute;inset:5% 0 auto;height:83%;pointer-events:none;overflow:hidden;z-index:0;background:radial-gradient(ellipse at center,#ffedb127,transparent 62%)}
 .ambient-halo:before,.ambient-halo:after{content:'';position:absolute;inset:-14%;background:conic-gradient(from 30deg at 50% 46%,transparent 0 30deg,#fff1ba19 44deg,transparent 61deg 150deg,#ffe2a218 172deg,transparent 196deg 280deg,#ffedb21a 300deg,transparent 330deg);animation:haloRotate 38s linear infinite;transform-origin:50% 46%;mask-image:radial-gradient(ellipse,#000,transparent 68%)}
 .ambient-halo:after{animation-direction:reverse;animation-duration:52s;opacity:.5}
@@ -131,8 +131,6 @@ body{background:radial-gradient(ellipse at 50% 15%,#6b4c37,#271b15 75%);font-siz
 .guest-plaque small{font-size:12px;color:#78512b}.guest-plaque strong{font-size:17px;color:#5b3c24;font-weight:700}
 .button{position:relative;isolation:isolate;overflow:hidden;border:1px solid #f8e2a9;border-radius:100px;min-height:48px;padding:9px 23px;box-shadow:0 7px 18px #37231960,inset 0 1px 2px #fff8d0;background:linear-gradient(155deg,#fff1c5,#e1c086 53%,#bd914b);transition:transform .22s var(--ease),box-shadow .22s,filter .22s}
 .button:not(.outline):not(:disabled):active{transform:scale(.97);box-shadow:0 2px 7px #37231960}
-#open{min-width:218px;font-size:16px;color:#52351e;min-height:53px;box-shadow:0 0 0 3px #b58a50,0 0 0 4px #ffe8a5,0 10px 28px #4c301d83,inset 0 1px 4px #fff5c5}
-#open:after{content:'';position:absolute;inset:-25% -70%;z-index:-1;background:linear-gradient(110deg,transparent 39%,#fff9d9a0 50%,transparent 61%);transform:translateX(-48%);animation:buttonShine 5s ease-in-out infinite}
 @keyframes buttonShine{0%,42%{transform:translateX(-60%)}67%,100%{transform:translateX(60%)}}
 .cover-note{margin-top:8px;font-size:11px;opacity:.95}.cover-panel>.flower-flourish{margin-top:13px}
 .seal-burst{position:fixed;inset:0;z-index:24;pointer-events:none;overflow:hidden}.seal-burst i{position:absolute;width:6px;height:6px;background:#fff2a8;box-shadow:0 0 12px #ffe099;border-radius:50%;animation:burst .86s var(--ease) both}
@@ -231,7 +229,6 @@ body.page-paused .silk-ripple,body.page-paused .frame-light{animation-play-state
 .royal-pediment+.goldtext{letter-spacing:.005em}
 .guest-plaque{position:relative;background:radial-gradient(ellipse at 50% 10%,#fff7df,#ecd4a8 70%,#d5b47d);box-shadow:0 9px 23px #35221475,inset 0 0 0 2px #fff4cf75;border-color:#bf965a}
 .guest-plaque:before,.guest-plaque:after{content:'';position:absolute;top:50%;width:7px;height:7px;border:1px solid #a98147;transform:translateY(-50%) rotate(45deg);background:#ddbb7b;box-shadow:0 0 0 1px #fff0c0;pointer-events:none}.guest-plaque:before{left:8px}.guest-plaque:after{right:8px}
-#open{min-height:54px;background:linear-gradient(150deg,#fff2cd,#e7ca8d 58%,#c69a55)}
 /* Actual image halves fold independently in perspective; center body remains stable. */
 .winged:before{display:none}.winged{perspective:95px;transform-style:preserve-3d;filter:drop-shadow(0 0 3px #eec87377)}
 .winged .wing-half{position:absolute;top:0;bottom:0;width:50%;background-image:var(--butterfly);background-repeat:no-repeat;background-size:200% 100%;backface-visibility:visible;animation:flightWing .8s ease-in-out infinite alternate;filter:brightness(1.08)}
@@ -268,7 +265,6 @@ body.motion-off .env-stage{transform:none!important;translate:none!important}bod
 .cover-panel>.cover-names{color:#fff2c4;text-shadow:0 2px 5px #3f2014;font-size:clamp(20px,5.4vw,29px);font-weight:500}
 .cover-panel .envelope{margin-top:27px;filter:drop-shadow(0 13px 12px #351b1290)}
 .cover-panel .guest-plaque{background:linear-gradient(150deg,#fff8e6,#e9c68b);box-shadow:0 0 0 1px #fff5d7,0 7px 24px #38231670,inset 0 0 0 3px #b98a4960;color:#52321b}
-.cover-panel #open{background:linear-gradient(128deg,#fff5cf 0%,#eac47e 52%,#fff0bf 100%);color:#523019;box-shadow:0 6px 18px #29170db0,0 0 0 4px #eed09235,inset 0 0 0 2px #9b682c;letter-spacing:.015em}
 .cover-panel .cover-note{color:#fff7e3;text-shadow:0 2px 6px #31170c;font-size:11px;max-width:260px}
 .cover.unsealing .palace-emblem{opacity:0;transition:opacity .4s}
 .cover.unsealing.dismissed{transition:none}
@@ -316,7 +312,6 @@ body.motion-off .touch-effects,body.motion-off .cinematic-veil{display:none!impo
 .cover-panel>.goldtext,.cover-panel>.eyebrow,.cover-panel>.cover-names{position:relative;z-index:2}
 .cover-panel #cover-title{font-size:clamp(19px,5vw,28px);line-height:1.65}.cover-panel>.cover-names{font-size:clamp(20px,5vw,28px)}
 .cover-panel .guest-plaque{border-radius:13px;box-shadow:0 0 0 1px #fff3d0,0 8px 24px #3b241d83,inset 0 0 0 4px #b98a4933}
-.cover-panel #open{border-radius:999px;min-height:48px;min-width:min(100%,204px);background:linear-gradient(135deg,#fff7dd,#dfb666 54%,#ffe8ac);border:1px solid #fff4d1}
 .cover-panel .cover-note{font-size:12px}.cover-panel .envelope{margin-top:24px}
 /* Keep the generated drapery above the architectural backdrop, but behind content. */
 .hero>.hero-drapery{position:absolute;top:0;left:-23px;right:-23px;height:145px;pointer-events:none;z-index:-1;overflow:hidden;opacity:.82}
@@ -592,10 +587,6 @@ body,.cover{background:#290e19}
 }
 .ceremony-timeline:before,.timeline-trace{background:#cb829c}
 .button{background:var(--cherry);color:#fff;border-color:#f1cbd8}
-.cover-panel #open,.nav a.active{
-  background:#fff;color:var(--cherry-deep);border-color:#fff;
-  box-shadow:0 4px 14px #320c1b68;
-}
 .nav a:not(.active){color:#fff}
 .v15-garden-caption{background:#fffffff2;color:var(--cherry-shadow);border-color:#e0aabf}
 .progress,.story-rail span{background:#f3bed3}
@@ -709,9 +700,6 @@ body.motion-off .invitation-open .ring-divider .ring-pair{animation:none}
 .cover-panel .guest-plaque-art{animation:guestPlateReveal .85s cubic-bezier(.18,.72,.2,1) .18s both}
 @keyframes guestPlateReveal{0%{opacity:0;transform:translateY(12px) scale(.94);filter:blur(2px)}72%{opacity:1;transform:translateY(-2px) scale(1.01);filter:none}100%{opacity:1;transform:none;filter:drop-shadow(0 6px 9px #23081375)}}
 @keyframes guestTextReveal{from{opacity:0;transform:translateY(8px);filter:blur(2px)}to{opacity:1;transform:translateY(0);filter:none}}
-.cover-panel #open{min-width:min(100%,238px);min-height:50px;padding:11px 24px;border:1px solid #fff0bf;border-radius:999px;background:linear-gradient(135deg,#fff1c5 0%,#e4b95e 48%,#fff0bd 100%);color:#561329;box-shadow:0 0 0 3px #541329,0 0 0 4px #d6ae66,0 8px 20px #210713a8,inset 0 1px #fffefa;letter-spacing:.025em}
-.cover-panel #open span{color:#8b1c3a;font-size:18px}
-.cover-panel #open:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-2px);box-shadow:0 0 0 3px #541329,0 0 0 4px #f0d18b,0 12px 25px #210713b0,inset 0 1px #fffefa}
 .button:not(.outline){background:linear-gradient(135deg,#fff2c8 0%,#ddb45c 52%,#fff1c6 100%);color:#541329;border-color:#fff0bf;box-shadow:0 0 0 2px #541329,0 0 0 3px #d6ae66,0 7px 18px #21071378,inset 0 1px #fffefa}
 .button:not(.outline):hover:not(:disabled){filter:brightness(1.08);box-shadow:0 0 0 2px #541329,0 0 0 3px #efd18b,0 10px 22px #21071390,inset 0 1px #fffefa}
 .music{width:46px;height:46px;background:linear-gradient(145deg,#7c1b38,#431020)!important;color:#f3d58c!important;border:1px solid #efd18b!important;box-shadow:0 0 0 2px #541329,0 0 0 3px #d6ae66,0 5px 14px #21071390,inset 0 1px #fff4d955!important}
@@ -938,7 +926,6 @@ body,.cover{background:
 }
 .cover-panel .envelope{order:6}
 .cover-panel .guest-plaque{order:7}
-.cover-panel #open{order:8}
 .cover-panel>.flower-flourish,
 .cover-panel>.cover-note{display:none!important}
 .cover-panel{
@@ -970,30 +957,6 @@ body,.cover{background:
 }
 .cover-panel .guest-plaque small{font-size:10px;letter-spacing:.08em;color:#7a4e2c}
 .cover-panel .guest-plaque strong{font-size:clamp(15px,4.2vw,18px);color:var(--cherry-deep)}
-.cover-panel #open{
-  min-width:min(100%,270px);
-  min-height:54px;
-  margin-top:2px;
-  font-size:15px;
-  letter-spacing:.02em;
-  background:linear-gradient(155deg,#fff8e4 0%,#f0d089 42%,#d4a24e 78%,#fff1c4 100%);
-  color:var(--cherry-deep);
-  border:1px solid #fff6d8;
-  box-shadow:
-    0 0 0 3px var(--cherry-deep),
-    0 0 0 5px #e2bf74,
-    0 12px 28px #14060ccc,
-    inset 0 1px #fffefa;
-  animation:openPulse 2.8s ease-in-out infinite;
-}
-.cover-panel #open .open-en{
-  display:inline;
-  margin-left:4px;
-  font:700 12px/1 Georgia,'Times New Roman',serif;
-  letter-spacing:.04em;
-  color:#7a2a42;
-  opacity:.9;
-}
 .cover-panel .cover-hint{
   order:9;
   margin:10px 0 0;
@@ -1007,18 +970,12 @@ body,.cover{background:
   50%{box-shadow:0 0 0 3px var(--cherry-deep),0 0 0 5px #f4dfa0,0 14px 34px #14060ce0,0 0 28px #f0d08955,inset 0 1px #fffefa}
 }
 .cover-panel #open:hover:not(:disabled),
-.cover-panel #open:focus-visible{
-  animation:none;
-  filter:brightness(1.06);
-  transform:translateY(-2px);
-}
 .cover.unsealing #cover-title,
 .cover.unsealing .eyebrow,
 .cover.unsealing .cover-names,
 .cover.unsealing .cover-english,
 .cover.unsealing .cover-date,
 .cover.unsealing .guest-plaque,
-.cover.unsealing #open,
 .cover.unsealing .cover-hint{
   opacity:0;
   transition:opacity .35s ease;
@@ -1401,11 +1358,9 @@ body.motion-off #effects{display:none!important}
   .hero .countdown b{font-size:22px}
 }
 @media(prefers-reduced-motion:reduce){
-  .cover-panel #open{animation:none!important}
   .hero .portrait-shell:before{animation:none!important}
 }
 body.motion-off .cover-panel #open{animation:none!important}
-body.page-paused .cover-panel #open,
 body.page-paused .hero .portrait-shell:before{animation-play-state:paused!important}
 </style>
 <style>
@@ -1763,23 +1718,12 @@ h1,h2,h3,h4,.program-day h4,#program .ceremony-timeline .event b,#program .cerem
   padding-bottom:calc(clamp(16px,3vh,28px) + env(safe-area-inset-bottom,0px));
 }
 #cover .cover-panel>*{flex-shrink:0}
-#cover #open{
-  width:fit-content;
-  min-width:0;
-  max-width:calc(100% - 12px);
-  min-height:46px;
-  padding:8px 16px;
-  gap:5px;
-  flex-wrap:wrap;
-  font-size:clamp(12px,3.45vw,14px);
-  line-height:1.6;
-  white-space:normal;
+/* The envelope itself is the invitation's sole opening control. */
+#cover #envelope:focus-visible{
+  outline:2px solid #fff0bf;
+  outline-offset:6px;
 }
-#cover #open .open-en{
-  margin-left:0;
-  font-size:11px;
-  line-height:1.4;
-}
+#cover #envelope[aria-disabled="true"]{cursor:default}
 #cover .cover-hint{
   max-width:100%;
   margin-top:9px;
@@ -1813,7 +1757,6 @@ h1,h2,h3,h4,.program-day h4,#program .ceremony-timeline .event b,#program .cerem
   #cover.compact-viewport .cover-hint{margin-top:7px}
 }
 @media(max-width:355px){
-  #cover #open{padding-inline:11px}
   #cover .cover-panel>.guest-plaque{padding-inline:32px}
   .content{padding-inline:14px}
   #invite .paper{padding-inline:12px}
@@ -1839,7 +1782,7 @@ h1,h2,h3,h4,.program-day h4,#program .ceremony-timeline .event b,#program .cerem
 
 <symbol id="v13-lantern" viewBox="0 0 64 136"><image href="art/hanging-lamp.webp" width="64" height="136"/></symbol><symbol id="envelopeCrest" viewBox="0 0 200 54"><g fill="none" stroke="currentColor" stroke-width="1.1"><path d="M3 45Q24 18 49 38Q71 52 100 15Q129 52 151 38Q176 18 197 45M5 49H195M20 52H180"/><g transform="translate(84 43.0) rotate(-35) scale(0.68)"><path d="M0 0C-10 -10 -9 -23 0 -34C9 -23 10 -10 0 0Z" fill="url(#metal)" stroke="#7b532c" stroke-width=".65"/><path d="M0 -3Q-4 -15 0 -27Q4 -15 0 -3" fill="none" stroke="#fff0b7" stroke-width=".6"/></g><g transform="translate(69 40.7) rotate(-44) scale(0.615)"><path d="M0 0C-10 -10 -9 -23 0 -34C9 -23 10 -10 0 0Z" fill="url(#metal)" stroke="#7b532c" stroke-width=".65"/><path d="M0 -3Q-4 -15 0 -27Q4 -15 0 -3" fill="none" stroke="#fff0b7" stroke-width=".6"/></g><g transform="translate(54 40.1) rotate(-53) scale(0.55)"><path d="M0 0C-10 -10 -9 -23 0 -34C9 -23 10 -10 0 0Z" fill="url(#metal)" stroke="#7b532c" stroke-width=".65"/><path d="M0 -3Q-4 -15 0 -27Q4 -15 0 -3" fill="none" stroke="#fff0b7" stroke-width=".6"/></g><g transform="translate(39 41.7) rotate(-62) scale(0.48500000000000004)"><path d="M0 0C-10 -10 -9 -23 0 -34C9 -23 10 -10 0 0Z" fill="url(#metal)" stroke="#7b532c" stroke-width=".65"/><path d="M0 -3Q-4 -15 0 -27Q4 -15 0 -3" fill="none" stroke="#fff0b7" stroke-width=".6"/></g><g transform="translate(24 44.3) rotate(-71) scale(0.42000000000000004)"><path d="M0 0C-10 -10 -9 -23 0 -34C9 -23 10 -10 0 0Z" fill="url(#metal)" stroke="#7b532c" stroke-width=".65"/><path d="M0 -3Q-4 -15 0 -27Q4 -15 0 -3" fill="none" stroke="#fff0b7" stroke-width=".6"/></g><circle cx="77" cy="48" r="1.4" fill="currentColor"/><circle cx="58" cy="48" r="1.4" fill="currentColor"/><circle cx="39" cy="48" r="1.4" fill="currentColor"/><circle cx="20" cy="48" r="1.4" fill="currentColor"/><g transform="translate(116 43.0) rotate(35) scale(0.68)"><path d="M0 0C-10 -10 -9 -23 0 -34C9 -23 10 -10 0 0Z" fill="url(#metal)" stroke="#7b532c" stroke-width=".65"/><path d="M0 -3Q-4 -15 0 -27Q4 -15 0 -3" fill="none" stroke="#fff0b7" stroke-width=".6"/></g><g transform="translate(131 40.7) rotate(44) scale(0.615)"><path d="M0 0C-10 -10 -9 -23 0 -34C9 -23 10 -10 0 0Z" fill="url(#metal)" stroke="#7b532c" stroke-width=".65"/><path d="M0 -3Q-4 -15 0 -27Q4 -15 0 -3" fill="none" stroke="#fff0b7" stroke-width=".6"/></g><g transform="translate(146 40.1) rotate(53) scale(0.55)"><path d="M0 0C-10 -10 -9 -23 0 -34C9 -23 10 -10 0 0Z" fill="url(#metal)" stroke="#7b532c" stroke-width=".65"/><path d="M0 -3Q-4 -15 0 -27Q4 -15 0 -3" fill="none" stroke="#fff0b7" stroke-width=".6"/></g><g transform="translate(161 41.7) rotate(62) scale(0.48500000000000004)"><path d="M0 0C-10 -10 -9 -23 0 -34C9 -23 10 -10 0 0Z" fill="url(#metal)" stroke="#7b532c" stroke-width=".65"/><path d="M0 -3Q-4 -15 0 -27Q4 -15 0 -3" fill="none" stroke="#fff0b7" stroke-width=".6"/></g><g transform="translate(176 44.3) rotate(71) scale(0.42000000000000004)"><path d="M0 0C-10 -10 -9 -23 0 -34C9 -23 10 -10 0 0Z" fill="url(#metal)" stroke="#7b532c" stroke-width=".65"/><path d="M0 -3Q-4 -15 0 -27Q4 -15 0 -3" fill="none" stroke="#fff0b7" stroke-width=".6"/></g><circle cx="123" cy="48" r="1.4" fill="currentColor"/><circle cx="142" cy="48" r="1.4" fill="currentColor"/><circle cx="161" cy="48" r="1.4" fill="currentColor"/><circle cx="180" cy="48" r="1.4" fill="currentColor"/><g transform="translate(100 43) scale(1.13)"><path d="M0 0C-10 -10 -9 -23 0 -34C9 -23 10 -10 0 0Z" fill="url(#metal)" stroke="#7b532c" stroke-width=".65"/><path d="M0 -3Q-4 -15 0 -27Q4 -15 0 -3" fill="none" stroke="#fff0b7" stroke-width=".6"/></g><path d="M93 44L100 37L107 44L100 51Z" fill="url(#metal)"/><circle cx="100" cy="44" r="2.4" fill="#fff5cc"/></g></symbol></defs></svg>
 <div id="effects" class="effects" aria-hidden="true"></div><div class="progress" aria-hidden="true"></div><div id="sealBurst" class="seal-burst" aria-hidden="true"></div>
-<div class="cover" id="cover" role="dialog" aria-modal="true" aria-labelledby="cover-title" tabindex="-1"><div class="cover-panel"><div class="v13-lanterns cover-lanterns" aria-hidden="true"><svg class="v13-lantern left" viewBox="0 0 64 136"><use href="#v13-lantern"/></svg><svg class="v13-lantern right" viewBox="0 0 64 136"><use href="#v13-lantern"/></svg></div><div class="silk-canopy" aria-hidden="true"><i class="canopy-side left"></i><i class="canopy-side right"></i></div><div class="royal-depth" aria-hidden="true"><div class="light-field"></div><div class="silk-ripple"></div></div><div class="ambient-halo" aria-hidden="true"></div><button type="button" class="music cover-music" id="coverMusic" aria-label="តន្ត្រី" aria-pressed="false" title="តន្ត្រី"><svg class="music-bars" viewBox="0 0 24 24" aria-hidden="true"><path class="music-bar" d="M4 13v6"/><path class="music-bar" d="M9.3 8v11"/><path class="music-bar" d="M14.7 4v15"/><path class="music-bar" d="M20 11v8"/></svg></button><div class="cover-rail left" aria-hidden="true"></div><div class="cover-rail right" aria-hidden="true"></div><svg class="corner tl"><use href="#corner-art"/></svg><svg class="corner tr"><use href="#corner-art"/></svg><svg class="corner bl"><use href="#corner-art"/></svg><svg class="corner br"><use href="#corner-art"/></svg><svg class="royal-pediment" viewBox="0 0 360 100" aria-hidden="true"><image href="art/program-lintel.webp" width="360" height="100"/></svg><svg class="palace-emblem" aria-hidden="true" viewBox="0 0 48 48"><use href="#flower-rosette"/></svg><svg class="cover-filigree" aria-hidden="true" viewBox="0 0 120 40"><use href="#crest"/></svg><h1 id="cover-title" class="goldtext">សិរីមង្គលអាពាហ៍ពិពាហ៍</h1><div class="eyebrow">The Wedding Of</div><div class="cover-names"><span data-groom>តាន់ ផារ៉ាដា</span><span class="cover-amp" aria-hidden="true">&amp;</span><span data-bride>ញ៉ូវ គឹមលាង</span></div><p class="cover-english" lang="en">Tann Pharada &amp; Nhiv Koemleang</p><div class="envelope" id="envelope" aria-hidden="true"><div class="env-stage"><div class="env-ground"></div><div class="env-back"></div><div class="letter"><svg class="orn small"><use href="#envelopeCrest"/></svg><b>សូមគោរពអញ្ជើញ</b><small>ដោយក្តីគោរព និងស្រឡាញ់</small></div><div class="env-front"><svg class="env-decor" aria-hidden="true"><use href="#envelopeCrest"/></svg></div><div class="flap"><svg class="flap-decor" aria-hidden="true"><use href="#envelopeCrest"/></svg></div><div class="seal"><svg><use href="#lotus"/></svg></div><div class="env-shine"></div></div></div><div class="guest-plaque"><svg class="guest-plaque-art" viewBox="0 0 380 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="guestPlaqueGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0bd"/><stop offset=".28" stop-color="#bd8739"/><stop offset=".54" stop-color="#f7df9b"/><stop offset=".78" stop-color="#a8742f"/><stop offset="1" stop-color="#fff0bd"/></linearGradient><linearGradient id="guestPlaqueCream" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff8e3"/><stop offset="1" stop-color="#f1d99b"/></linearGradient></defs><path d="M10 60C24 51 22 40 11 31C28 34 40 28 48 16C57 3 74 9 88 12H292C306 9 323 3 332 16C340 28 352 34 369 31C358 40 356 51 370 60C356 69 358 80 369 89C352 86 340 92 332 104C323 117 306 111 292 108H88C74 111 57 117 48 104C40 92 28 86 11 89C22 80 24 69 10 60Z" fill="url(#guestPlaqueGold)" stroke="#6b421d" stroke-width="2"/><path d="M24 60C36 52 34 45 25 38C40 41 51 34 58 24C67 13 80 19 92 22H288C300 19 313 13 322 24C329 34 340 41 355 38C346 45 344 52 356 60C344 68 346 75 355 82C340 79 329 86 322 96C313 107 300 101 288 98H92C80 101 67 107 58 96C51 86 40 79 25 82C34 75 36 68 24 60Z" fill="url(#guestPlaqueCream)" stroke="#fff3cc" stroke-width="2"/><g fill="none" stroke="#a97934" stroke-width="1.7" stroke-linecap="round"><path d="M36 60C48 43 63 43 66 53C69 62 58 68 51 61C47 57 51 52 56 54M44 62C53 77 69 77 76 66M58 45C65 35 77 36 81 42"/><path d="M36 60C48 43 63 43 66 53C69 62 58 68 51 61C47 57 51 52 56 54M44 62C53 77 69 77 76 66M58 45C65 35 77 36 81 42" transform="translate(380 0) scale(-1 1)"/></g><g fill="#b68136" stroke="#fff0c5" stroke-width="1"><path d="M35 60l6-6 6 6-6 6z"/><path d="M333 60l6-6 6 6-6 6z"/></g></svg><small>ជូនចំពោះ · Dear</small><strong id="guest">ភ្ញៀវកិត្តិយស</strong></div><button class="button" id="open" type="button">បើកធៀបអញ្ជើញ<span class="open-en" lang="en">· Open Invitation</span></button><p class="cover-hint">ចុចត្រា ឬប៊ូតុង · Tap The Seal · Turn The Sound On</p></div></div>
+<div class="cover" id="cover" role="dialog" aria-modal="true" aria-labelledby="cover-title" tabindex="-1"><div class="cover-panel"><div class="v13-lanterns cover-lanterns" aria-hidden="true"><svg class="v13-lantern left" viewBox="0 0 64 136"><use href="#v13-lantern"/></svg><svg class="v13-lantern right" viewBox="0 0 64 136"><use href="#v13-lantern"/></svg></div><div class="silk-canopy" aria-hidden="true"><i class="canopy-side left"></i><i class="canopy-side right"></i></div><div class="royal-depth" aria-hidden="true"><div class="light-field"></div><div class="silk-ripple"></div></div><div class="ambient-halo" aria-hidden="true"></div><button type="button" class="music cover-music" id="coverMusic" aria-label="តន្ត្រី" aria-pressed="false" title="តន្ត្រី"><svg class="music-bars" viewBox="0 0 24 24" aria-hidden="true"><path class="music-bar" d="M4 13v6"/><path class="music-bar" d="M9.3 8v11"/><path class="music-bar" d="M14.7 4v15"/><path class="music-bar" d="M20 11v8"/></svg></button><div class="cover-rail left" aria-hidden="true"></div><div class="cover-rail right" aria-hidden="true"></div><svg class="corner tl"><use href="#corner-art"/></svg><svg class="corner tr"><use href="#corner-art"/></svg><svg class="corner bl"><use href="#corner-art"/></svg><svg class="corner br"><use href="#corner-art"/></svg><svg class="royal-pediment" viewBox="0 0 360 100" aria-hidden="true"><image href="art/program-lintel.webp" width="360" height="100"/></svg><svg class="palace-emblem" aria-hidden="true" viewBox="0 0 48 48"><use href="#flower-rosette"/></svg><svg class="cover-filigree" aria-hidden="true" viewBox="0 0 120 40"><use href="#crest"/></svg><h1 id="cover-title" class="goldtext">សិរីមង្គលអាពាហ៍ពិពាហ៍</h1><div class="eyebrow">The Wedding Of</div><div class="cover-names"><span data-groom>តាន់ ផារ៉ាដា</span><span class="cover-amp" aria-hidden="true">&amp;</span><span data-bride>ញ៉ូវ គឹមលាង</span></div><p class="cover-english" lang="en">Tann Pharada &amp; Nhiv Koemleang</p><div class="envelope" id="envelope" role="button" tabindex="0" aria-label="បើកធៀបអញ្ជើញ · Open Invitation" aria-describedby="coverHint" aria-disabled="false"><div class="env-stage"><div class="env-ground"></div><div class="env-back"></div><div class="letter"><svg class="orn small"><use href="#envelopeCrest"/></svg><b>សូមគោរពអញ្ជើញ</b><small>ដោយក្តីគោរព និងស្រឡាញ់</small></div><div class="env-front"><svg class="env-decor" aria-hidden="true"><use href="#envelopeCrest"/></svg></div><div class="flap"><svg class="flap-decor" aria-hidden="true"><use href="#envelopeCrest"/></svg></div><div class="seal"><svg><use href="#lotus"/></svg></div><div class="env-shine"></div></div></div><div class="guest-plaque"><svg class="guest-plaque-art" viewBox="0 0 380 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="guestPlaqueGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0bd"/><stop offset=".28" stop-color="#bd8739"/><stop offset=".54" stop-color="#f7df9b"/><stop offset=".78" stop-color="#a8742f"/><stop offset="1" stop-color="#fff0bd"/></linearGradient><linearGradient id="guestPlaqueCream" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff8e3"/><stop offset="1" stop-color="#f1d99b"/></linearGradient></defs><path d="M10 60C24 51 22 40 11 31C28 34 40 28 48 16C57 3 74 9 88 12H292C306 9 323 3 332 16C340 28 352 34 369 31C358 40 356 51 370 60C356 69 358 80 369 89C352 86 340 92 332 104C323 117 306 111 292 108H88C74 111 57 117 48 104C40 92 28 86 11 89C22 80 24 69 10 60Z" fill="url(#guestPlaqueGold)" stroke="#6b421d" stroke-width="2"/><path d="M24 60C36 52 34 45 25 38C40 41 51 34 58 24C67 13 80 19 92 22H288C300 19 313 13 322 24C329 34 340 41 355 38C346 45 344 52 356 60C344 68 346 75 355 82C340 79 329 86 322 96C313 107 300 101 288 98H92C80 101 67 107 58 96C51 86 40 79 25 82C34 75 36 68 24 60Z" fill="url(#guestPlaqueCream)" stroke="#fff3cc" stroke-width="2"/><g fill="none" stroke="#a97934" stroke-width="1.7" stroke-linecap="round"><path d="M36 60C48 43 63 43 66 53C69 62 58 68 51 61C47 57 51 52 56 54M44 62C53 77 69 77 76 66M58 45C65 35 77 36 81 42"/><path d="M36 60C48 43 63 43 66 53C69 62 58 68 51 61C47 57 51 52 56 54M44 62C53 77 69 77 76 66M58 45C65 35 77 36 81 42" transform="translate(380 0) scale(-1 1)"/></g><g fill="#b68136" stroke="#fff0c5" stroke-width="1"><path d="M35 60l6-6 6 6-6 6z"/><path d="M333 60l6-6 6 6-6 6z"/></g></svg><small>ជូនចំពោះ · Dear</small><strong id="guest">ភ្ញៀវកិត្តិយស</strong></div><p class="cover-hint" id="coverHint">ចុចត្រាដើម្បីបើក · Tap the seal to open · Turn the sound on</p></div></div>
 <div class="cinematic-veil" id="cinematicVeil" aria-hidden="true"><div class="palace-reveal"></div><div class="silk-panel palace-door left"><div class="door-inner"><svg viewBox="0 0 48 48"><use href="#flower-rosette"/></svg></div><div class="door-handle"></div></div><div class="silk-panel palace-door right"><div class="door-inner"><svg viewBox="0 0 48 48"><use href="#flower-rosette"/></svg></div><div class="door-handle"></div></div><div class="veil-ring" aria-hidden="true"></div><div class="veil-mark"><svg class="v13-bloom veil-bloom" aria-hidden="true" viewBox="0 0 100 82"><image class="v13-petal" href="art/jasmine-rosette.webp" x="6" y="1" width="88" height="80"/></svg><span>សិរីមង្គលអាពាហ៍ពិពាហ៍</span></div></div><div id="experience" inert><button class="music" id="music" aria-label="តន្ត្រី" aria-pressed="false"><svg class="music-bars" viewBox="0 0 24 24" aria-hidden="true"><path class="music-bar" d="M4 13v6"/><path class="music-bar" d="M9.3 8v11"/><path class="music-bar" d="M14.7 4v15"/><path class="music-bar" d="M20 11v8"/></svg></button><div id="musicStatus" role="status" class="music-status hidden"></div><audio id="audio" loop preload="none"></audio>
 <main class="page"><div class="royal-depth" aria-hidden="true"><div class="light-field"></div><div class="silk-ripple"></div></div><div class="rail left" aria-hidden="true"></div><div class="rail right" aria-hidden="true"></div><div class="content">
 <section id="home" class="scene hero" tabindex="-1"><div class="v14-jasmine-drift" aria-hidden="true"><i style="--j:0;--jx:3%;--jy:29%;--js:15px;--jd:-2s"><svg viewBox="0 0 40 40" aria-hidden="true"><image href="art/jasmine-rosette.webp" width="40" height="40"/></svg></i><i style="--j:1;--jx:91%;--jy:40%;--js:13px;--jd:-5s"><svg viewBox="0 0 40 40" aria-hidden="true"><image href="art/jasmine-rosette.webp" width="40" height="40"/></svg></i><i style="--j:2;--jx:6%;--jy:64%;--js:10px;--jd:-7s"><svg viewBox="0 0 40 40" aria-hidden="true"><image href="art/jasmine-rosette.webp" width="40" height="40"/></svg></i><i style="--j:3;--jx:93%;--jy:76%;--js:17px;--jd:-1s"><svg viewBox="0 0 40 40" aria-hidden="true"><image href="art/jasmine-rosette.webp" width="40" height="40"/></svg></i></div><div class="v13-lanterns hero-lanterns" aria-hidden="true"><svg class="v13-lantern left" viewBox="0 0 64 136"><use href="#v13-lantern"/></svg><svg class="v13-lantern right" viewBox="0 0 64 136"><use href="#v13-lantern"/></svg></div><svg class="orn"><use href="#crest"/></svg><h1 class="goldtext">សិរីមង្គលអាពាហ៍ពិពាហ៍</h1><div class="eyebrow">The Wedding Celebration Of</div><div class="portrait-shell"><svg class="v14-light-trails" aria-hidden="true" viewBox="0 0 340 440" preserveAspectRatio="none"><defs><linearGradient id="v14-trail-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff9da" stop-opacity="0"/><stop offset=".32" stop-color="#fff3bd"/><stop offset=".65" stop-color="#f8ce76"/><stop offset="1" stop-color="#f0b854" stop-opacity="0"/></linearGradient></defs><path class="light-trail outer" pathLength="100" d="M34 346C-5 262 6 146 75 70S174 17 170 7M306 346C345 262 334 146 265 70S166 17 170 7"/><path class="light-trail inner" pathLength="100" d="M18 291C12 360 78 408 170 427C262 408 328 360 322 291"/></svg><div class="hero-jasmine" aria-hidden="true"></div><div class="frame-light" aria-hidden="true"></div><div class="oval" id="heroPhoto"><svg viewBox="0 0 280 360" aria-label="ប្រាសាទខ្មែរ"><use href="#portrait-art"/></svg></div><svg class="portrait-frame" viewBox="0 0 280 350" aria-hidden="true"><image href="art/portrait-doorway.webp" width="280" height="350"/></svg></div><div class="names"><span data-groom>តាន់ ផារ៉ាដា</span><span class="amp ring-divider"><span class="v14-sr">&amp;</span><svg aria-hidden="true" viewBox="0 0 132 60" class="v14-rings"><image class="ring-pair" href="art/wedding-rings.webp" width="132" height="60"/></svg></span><span data-bride>ញ៉ូវ គឹមលាង</span></div><p class="names-english" lang="en">Tann Pharada &amp; Nhiv Koemleang</p><div class="date-showcase"><div class="date-split" aria-hidden="true"><div class="date-side"><span lang="km">ថ្ងៃសៅរ៍</span><span>Saturday</span></div><div class="date-day">២៦</div><div class="date-side"><span lang="km">ធ្នូ ២០២៦</span><span>Dec 2026</span></div></div><p id="weddingDate" class="date-khmer">ថ្ងៃសៅរ៍ ទី២៦ ខែធ្នូ ឆ្នាំ២០២៦</p><p class="date-time">៤:៣០ ល្ងាច · 4:30 p.m.</p><p class="note">វេលាទទួលភ្ញៀវកិត្តិយស</p></div><h3 class="goldtext count-label">រាប់ថយក្រោយ<small lang="en">Counting Down</small></h3><div class="countdown" aria-label="រាប់ថយក្រោយ"><div><b id="days">—</b><small>ថ្ងៃ</small><span class="count-en" lang="en">Days</span></div><div><b id="hours">—</b><small>ម៉ោង</small><span class="count-en" lang="en">Hours</span></div><div><b id="minutes">—</b><small>នាទី</small><span class="count-en" lang="en">Mins</span></div><div><b id="seconds">—</b><small>វិនាទី</small><span class="count-en" lang="en">Secs</span></div></div><p id="countNote" class="note" hidden></p><div class="save-wrap"><svg class="save-flourish left" aria-hidden="true" viewBox="0 0 100 100"><use href="#corner-art"/></svg><button type="button" class="button save-date" id="saveDate">សូមរក្សាទុកថ្ងៃបរិច្ឆេទ · Save The Date</button><svg class="save-flourish" aria-hidden="true" viewBox="0 0 100 100"><use href="#corner-art"/></svg></div><figure class="v15-garden" id="royalGarden" aria-labelledby="gardenCaption"><div class="v15-garden-picture" aria-hidden="true"><div class="v15-garden-art"></div><div class="v15-pond-reflection"></div><div class="v15-water-light"></div><div class="v15-garden-silk left"></div><div class="v15-garden-silk right"></div><div class="v15-garden-flares"><i></i><i></i><i></i></div><div class="v15-ripple-pool"></div></div><figcaption class="v15-garden-caption" id="gardenCaption"><span class="v15-garden-kicker">សួនរាជវង្ស</span><strong>សេចក្តីស្រឡាញ់ និងសុភមង្គល</strong><span>សូមអរគុណចំពោះវត្តមានដ៏មានតម្លៃ</span><svg viewBox="0 0 120 15" aria-hidden="true"><path d="M0 7.5H48M72 7.5H120" stroke="currentColor" stroke-width=".7"/><path d="M60 1 67 7.5 60 14 53 7.5Z" fill="currentColor"/></svg></figcaption></figure><a class="scroll-cue" href="#invite">មើលធៀបអញ្ជើញ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a><div class="chapter-divider" aria-hidden="true"><i><svg class="v13-bloom divider-bloom" aria-hidden="true" viewBox="0 0 100 82"><image class="v13-petal" href="art/jasmine-rosette.webp" x="6" y="1" width="88" height="80"/></svg></i></div></section>
@@ -1916,7 +1859,7 @@ photos:PHOTO_IDS.map((id,i)=>({
   caption:PHOTO_CAPTIONS[id]||`រូបថតទី ${i+1}`
 }))};
 // dateISO example: '2027-03-01T17:00:00+07:00' (replace with confirmed date).
-const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));const systemMotion=matchMedia('(prefers-reduced-motion: reduce)');let reduced=systemMotion.matches;document.documentElement.classList.add('js');document.body.classList.add('locked');$('#cover').addEventListener('keydown',e=>{if(e.key!=='Tab')return;const buttons=Array.from($('#cover').querySelectorAll('button:not(:disabled)')).filter(b=>b.getClientRects().length);if(!buttons.length)return;const first=buttons[0],last=buttons[buttons.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}});
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));const systemMotion=matchMedia('(prefers-reduced-motion: reduce)');let reduced=systemMotion.matches;document.documentElement.classList.add('js');document.body.classList.add('locked');$('#cover').addEventListener('keydown',e=>{if(e.key!=='Tab')return;const buttons=Array.from($('#cover').querySelectorAll('button:not(:disabled),[role="button"][tabindex="0"]:not([aria-disabled="true"])')).filter(b=>b.getClientRects().length);if(!buttons.length)return;const first=buttons[0],last=buttons[buttons.length-1],active=document.activeElement;if(e.shiftKey&&(active===first||!buttons.includes(active))){e.preventDefault();last.focus()}else if(!e.shiftKey&&(active===last||!buttons.includes(active))){e.preventDefault();first.focus()}});
 // Use the actual visible height in webviews such as Telegram's in-app browser.
 const invitationCover=$('#cover');
 function syncInvitationViewport(){
@@ -1941,13 +1884,12 @@ function media(el,src,art,caption,kind='gallery'){el.replaceChildren();if(src){c
 if(WEDDING.heroPhoto)media($('#heroPhoto'),WEDDING.heroPhoto,'portrait-art','រូបថតគូស្នេហ៍','hero');
 let introRunning=false;
 async function openInvitation(){
-  const openButton=$('#open');
-  if(introRunning||openButton.disabled)return;
-  introRunning=true;
   const cover=$('#cover'), envelope=$('#envelope'), veil=$('#cinematicVeil');
+  if(introRunning||cover.classList.contains('dismissed')||envelope.getAttribute('aria-disabled')==='true')return;
+  introRunning=true;
+  envelope.setAttribute('aria-disabled','true');
   if(!reduced)burstSeal();
   if(WEDDING.musicURL)playMusic();
-  openButton.disabled=true;
   cover.classList.add('unsealing');
   envelope.classList.add('opening');
 
@@ -1984,7 +1926,14 @@ async function openInvitation(){
   veil.classList.remove('active');
   introRunning=false;
 }
-$('#open').addEventListener('click',openInvitation);$('#envelope').addEventListener('click',openInvitation);$('#replayIntro').addEventListener('click',()=>{if(introRunning)return;$('#experience').inert=true;$('#cover').inert=false;$('#cover').classList.remove('dismissed','unsealing');$('#envelope').classList.remove('opening');document.body.classList.remove('invitation-open');document.body.classList.add('locked');$('#open').disabled=false;invitationCover.scrollTop=0;syncInvitationViewport();invitationCover.focus({preventScroll:true})});
+$('#envelope').addEventListener('click',openInvitation);
+$('#envelope').addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){
+    e.preventDefault();
+    if(!e.repeat)openInvitation();
+  }
+});
+$('#replayIntro').addEventListener('click',()=>{if(introRunning)return;$('#experience').inert=true;$('#cover').inert=false;$('#cover').classList.remove('dismissed','unsealing');$('#envelope').classList.remove('opening');document.body.classList.remove('invitation-open');document.body.classList.add('locked');$('#envelope').setAttribute('aria-disabled','false');invitationCover.scrollTop=0;syncInvitationViewport();invitationCover.focus({preventScroll:true})});
 {for(let i=0;i<22;i++){const el=document.createElement('div');const wing=i%5===0;el.className='mote '+(wing?'winged':'spark');el.style.cssText=`--x:${5+(i*37.7)%90}%;--dur:${wing?14+i%9:9+i%8}s;--delay:-${(i*3.17)%20}s;--sway:${i%2?42:-48}px;--size:${18+i%11}px`;if(wing){el.innerHTML='<span class="wing-half left"></span><span class="wing-half right"></span><span class="wing-body"></span>'}$('#effects').append(el)}}
 if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})},{threshold:.07});$$('.reveal').forEach(el=>observer.observe(el))}else{$$('.reveal').forEach(el=>el.classList.add('visible'))}
 let ticking=false;function updateScroll(){const max=document.documentElement.scrollHeight-innerHeight;$('.progress').style.width=(max>0?Math.max(0,Math.min(100,scrollY/max*100)):0)+'%';let active='home';$$('.scene[id]').forEach(s=>{if(s.getBoundingClientRect().top<=innerHeight*.38)active=s.id});$$('.nav a').forEach(a=>{const yes=a.hash==='#'+active;a.classList.toggle('active',yes);if(yes)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});ticking=false}window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(updateScroll);ticking=true}},{passive:true});window.addEventListener('resize',updateScroll);updateScroll();
