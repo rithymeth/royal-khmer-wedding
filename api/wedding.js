@@ -1,6 +1,7 @@
 'use strict';
 const crypto = require('node:crypto');
 const STATE_PATH='wedding/v3/state.json';
+const PAYMENT_PATH='wedding/v5/payment-settings.json';
 const tokenPattern=/^[a-f0-9]{48}$/;
 const DEFAULTS={announcement:'',rsvpOpen:true,wishOpen:true,albumMode:'auto'};
 const clean=(v,max)=>typeof v==='string'?v.trim().slice(0,max):'';
@@ -118,33 +119,56 @@ async function deletePhotoBlob(blob,id,env){
 function createHandler({loadBlob,makeQR,env=process.env}={}){
   loadBlob=loadBlob||(()=>import('@vercel/blob'));
   makeQR=makeQR||((url)=>require('qrcode').toDataURL(url,{width:360,margin:4,errorCorrectionLevel:'M'}));
-  async function readState(blob){
-    const result=await blob.get(STATE_PATH,{access:'private',useCache:false,token:env.BLOB_READ_WRITE_TOKEN});
-    if(!result)return {state:emptyState(),etag:null};
-    if(result.statusCode!==200||!result.stream||!result.blob?.etag)throw Error('Unable to read private state');
-    const state=await new Response(result.stream).json();
-    if(state.version!==1||!state.guests||typeof state.guests!=='object'||Array.isArray(state.guests)||!state.settings)throw Error('Invalid private state');
-    return {state:normalizeState(state),etag:result.blob.etag};
+  async function readJson(blob,path){
+    // Read the uncompressed representation so the read ETag can be used for conditional writes.
+    const result=await blob.get(path,{access:'private',useCache:false,headers:{'Accept-Encoding':'identity'},token:env.BLOB_READ_WRITE_TOKEN});
+    if(!result)return null;
+    if(result.statusCode!==200||!result.stream||!result.blob?.etag)throw Error('Unable to read private document');
+    return {document:await new Response(result.stream).json(),etag:result.blob.etag};
   }
-  async function changeState(blob,edit){
+  async function readState(blob){
+    const result=await readJson(blob,STATE_PATH);
+    if(!result)return {state:emptyState(),etag:null};
+    const state=result.document;
+    if(state.version!==1||!state.guests||typeof state.guests!=='object'||Array.isArray(state.guests)||!state.settings)throw Error('Invalid private state');
+    return {state:normalizeState(state),etag:result.etag};
+  }
+  function paymentDocument(source){
+    return {version:1,payment:{...blankPayment(),...source.payment},extraPayments:{...source.extraPayments},paymentHistory:[...source.paymentHistory].slice(-100)};
+  }
+  async function readPaymentConfig(blob,legacy){
+    const result=await readJson(blob,PAYMENT_PATH);
+    if(!result){
+      const state=legacy||(await readState(blob)).state;
+      return {state:paymentDocument(state),etag:null};
+    }
+    const p=result.document;
+    if(p.version!==1||!p.payment||typeof p.payment!=='object'||!p.extraPayments||typeof p.extraPayments!=='object'||!Array.isArray(p.paymentHistory))throw Error('Invalid private payment document');
+    return {state:paymentDocument(p),etag:result.etag};
+  }
+  async function stateWithPayments(blob,state){
+    const {state:p}=await readPaymentConfig(blob,state);
+    return {...state,payment:p.payment,extraPayments:p.extraPayments,paymentHistory:p.paymentHistory};
+  }
+  async function changeDocument(blob,path,read,edit,kind){
     for(let attempt=0;attempt<8;attempt++){
-      const {state,etag}=await readState(blob);
+      const {state,etag}=await read();
       const result=edit(state);
       try{
-        await blob.put(STATE_PATH,JSON.stringify(state),{access:'private',token:env.BLOB_READ_WRITE_TOKEN,contentType:'application/json',addRandomSuffix:false,allowOverwrite:!!etag,...(etag?{ifMatch:etag}:{})});
+        await blob.put(path,JSON.stringify(state),{access:'private',token:env.BLOB_READ_WRITE_TOKEN,contentType:'application/json',addRandomSuffix:false,allowOverwrite:!!etag,cacheControlMaxAge:60,...(etag?{ifMatch:etag}:{})});
         return result;
       }catch(error){
-        if(error?.name==='BlobPreconditionFailedError'||(blob.BlobPreconditionFailedError&&error instanceof blob.BlobPreconditionFailedError)){
-          if(attempt<7)await new Promise(resolve=>setTimeout(resolve,Math.min(1200,100*2**attempt)+Math.floor(Math.random()*100)));
-          continue;
-        }
-        // A different writer may have initialized the store after our initial read.
-        if(!etag){const fresh=await readState(blob);if(fresh.etag){if(attempt<7)await new Promise(resolve=>setTimeout(resolve,100+Math.floor(Math.random()*100)));continue}}
-        throw error;
+        let collision=['BlobPreconditionFailedError','BlobAlreadyExistsError'].includes(error?.name)||(blob.BlobPreconditionFailedError&&error instanceof blob.BlobPreconditionFailedError);
+        if(!collision&&!etag){const fresh=await read();collision=!!fresh.etag}
+        if(!collision)throw error;
+        if(attempt<7)await new Promise(resolve=>setTimeout(resolve,Math.min(1200,100*2**attempt)+Math.floor(Math.random()*100)));
       }
     }
+    console.warn('Wedding conditional write retries exhausted: '+kind);
     throw failure(409,'Wedding storage is busy. Please retry.');
   }
+  async function changeState(blob,edit){return changeDocument(blob,STATE_PATH,()=>readState(blob),edit,'guest-state')}
+  async function changePayment(blob,edit){return changeDocument(blob,PAYMENT_PATH,()=>readPaymentConfig(blob),edit,'payment')}
   return async function handler(req,res){
     res.setHeader('Cache-Control','private, no-store');
     res.setHeader('X-Content-Type-Options','nosniff');
@@ -167,12 +191,12 @@ function createHandler({loadBlob,makeQR,env=process.env}={}){
     if(['guest','rsvp','wish','adminDelete','adminQR','adminEdit','adminCheckIn','adminWishMeta','adminGuestPhotoAdd','adminGuestPhotoRemove','adminGuestPhotoList','adminGuestPhotoImage','guestPhotos','guestPhotoImage','guestReceiptAdd','guestReceiptList'].includes(action)&&!validToken(b.token))return res.status(400).json({error:'Invalid invitation'});
     try{
       const blob=await loadBlob();
-      if(action==='settings'){const {state}=await readState(blob);return res.status(200).json({settings:publicSettings(state.settings,state.payment,state)})}
-      if(action==='adminList'){const {state}=await readState(blob);return res.status(200).json({guests:Object.entries(state.guests).map(([token,r])=>adminRecord(token,r)),settings:publicSettings(state.settings,state.payment,state),tables:Object.entries(state.tables).map(([id,r])=>({id,...r})),finance:Object.entries(state.finance).map(([id,r])=>({id,...r})),budget:state.budget,payment:state.payment,paymentHistory:state.paymentHistory,receipts:receiptList(state,null,true),receiptsOpen:state.receiptsOpen,paymentSlots:paymentSlots.map(slot=>({slot,enabled:!!paymentAt(state,slot).enabled,configured:!!paymentAt(state,slot).image}))})}
+      if(action==='settings'){const {state:legacy}=await readState(blob),state=await stateWithPayments(blob,legacy);return res.status(200).json({settings:publicSettings(state.settings,state.payment,state)})}
+      if(action==='adminList'){const {state:legacy}=await readState(blob),state=await stateWithPayments(blob,legacy);return res.status(200).json({guests:Object.entries(state.guests).map(([token,r])=>adminRecord(token,r)),settings:publicSettings(state.settings,state.payment,state),tables:Object.entries(state.tables).map(([id,r])=>({id,...r})),finance:Object.entries(state.finance).map(([id,r])=>({id,...r})),budget:state.budget,payment:state.payment,extraPayments:state.extraPayments,paymentHistory:state.paymentHistory,receipts:receiptList(state,null,true),receiptsOpen:state.receiptsOpen,paymentSlots:paymentSlots.map(slot=>({slot,enabled:!!paymentAt(state,slot).enabled,configured:!!paymentAt(state,slot).image}))})}
 
       if(action==='paymentImage'){
         if(!validId(b.revision))throw failure(404,'Payment QR not available');
-        const {state}=await readState(blob),p=paymentSlots.map(slot=>paymentAt(state,slot)).find(p=>p.enabled&&p.image&&p.revision===b.revision);
+        const {state}=await readPaymentConfig(blob),p=paymentSlots.map(slot=>paymentAt(state,slot)).find(p=>p.enabled&&p.image&&p.revision===b.revision);
         if(!p)throw failure(404,'Payment QR not available');
         const {bytes,mime}=validPaymentImage(p.image);
         if(req.method==='POST')return res.status(200).json({image:'data:'+mime+';base64,'+bytes.toString('base64'),revision:p.revision});
@@ -183,7 +207,7 @@ function createHandler({loadBlob,makeQR,env=process.env}={}){
       }
       if(action==='adminPaymentGet'){
         if(!paymentSlots.includes(b.slot))throw failure(400,'Invalid payment settings');
-        const {state}=await readState(blob);return res.status(200).json({payment:paymentAt(state,b.slot)});
+        const {state}=await readPaymentConfig(blob);return res.status(200).json({payment:paymentAt(state,b.slot)});
       }
       if(action==='adminPayment'){
         const slot=b.slot||'primary';
@@ -194,7 +218,7 @@ function createHandler({loadBlob,makeQR,env=process.env}={}){
         if(b.remove!==true&&(typeof b.enabled!=='boolean'||typeof b.recipient!=='string'||typeof b.bank!=='string'||!['','USD','KHR','both'].includes(b.currency)))throw failure(400,'Invalid payment settings');
         if(b.image!==undefined)validPaymentImage(b.image);
         const revision=crypto.randomBytes(12).toString('hex');
-        const payment=await changeState(blob,state=>{
+        const payment=await changePayment(blob,state=>{
           const current=paymentAt(state,slot);
           const save=p=>{if(slot==='primary')state.payment=p;else state.extraPayments[slot]=p;return p};
           if(current.revision!==b.expectedRevision)throw failure(409,'Payment QR changed; refresh first');
@@ -464,13 +488,15 @@ function createHandler({loadBlob,makeQR,env=process.env}={}){
       if(action==='adminSettings'){
         if(typeof b.announcement!=='string'||typeof b.rsvpOpen!=='boolean'||typeof b.wishOpen!=='boolean'||!['auto','on','off'].includes(b.albumMode))throw failure(400,'Invalid settings');
         const settings={announcement:clean(b.announcement,400),rsvpOpen:b.rsvpOpen,wishOpen:b.wishOpen,albumMode:b.albumMode};
-        const saved=await changeState(blob,state=>{state.settings=settings;return publicSettings(settings,state.payment,state)});
-        return res.status(200).json({settings:saved});
+        const saved=await changeState(blob,state=>{state.settings=settings;return {receiptsOpen:state.receiptsOpen}});
+        const {state:p}=await readPaymentConfig(blob);
+        return res.status(200).json({settings:publicSettings(settings,p.payment,{...saved,...p})});
       }
       if(action==='guest'){
         const {state}=await readState(blob),record=state.guests[b.token];
         if(!record)throw failure(404,'Invitation not found');
-        return res.status(200).json({guest:publicGuest(record,state),settings:publicSettings(state.settings,state.payment,state)});
+        const visible=await stateWithPayments(blob,state);
+        return res.status(200).json({guest:publicGuest(record,state),settings:publicSettings(visible.settings,visible.payment,visible)});
       }
       let value,count=0;
       if(action==='rsvp'){
