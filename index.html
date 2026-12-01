@@ -803,6 +803,575 @@ body.motion-off #program .event-time,body.motion-off #program .event b{opacity:1
 @media(prefers-reduced-motion:reduce){#cover #envelope .env-stage,#cover #envelope .flap,#cover #envelope .letter,#cover #envelope .seal{animation:none!important;transition:none!important}}
 body.motion-off #cover #envelope .env-stage{transform:none!important;animation:none!important}body.motion-off #cover #envelope.opening .seal{opacity:0}
 </style>
+<style>
+/* V17: Royal polish — brand-first cover, calm hero, confirmed venue, soft atmosphere. */
+:root{
+  --ink:#2a0c16;
+  --cherry:#881c3b;
+  --cherry-deep:#541329;
+  --cherry-shadow:#320c1b;
+  --gold:#f0d089;
+  --gold-deep:#b8893d;
+  --ivory:#fff8ee;
+  --ease:cubic-bezier(.22,.75,.22,1);
+}
+body,.cover{background:
+  radial-gradient(ellipse at 50% 12%,#6a1a3290 0%,transparent 55%),
+  linear-gradient(180deg,#1a070e,#2a0c16 40%,#1a070e);
+}
+.page{
+  background-color:var(--cherry-deep);
+  background-image:
+    radial-gradient(ellipse at 50% 8%,#fff1c420,transparent 42%),
+    linear-gradient(90deg,#210812cc,transparent 14%,transparent 86%,#210812cc),
+    linear-gradient(#541329aa,#541329aa),
+    var(--silk);
+  background-size:100% 100%,100% 100%,100% 100%,720px 720px;
+  box-shadow:0 0 100px #10050acc;
+}
+.cover-panel{
+  background-color:var(--cherry-deep)!important;
+  background-image:
+    radial-gradient(ellipse at 50% 26%,#fff2c430 0%,transparent 46%),
+    linear-gradient(180deg,#54132966 0%,#54132999 40%,#320c1be0 100%),
+    var(--silk)!important;
+  background-size:100% 100%,100% 100%,640px 640px!important;
+  background-repeat:no-repeat,no-repeat,repeat!important;
+  padding-block:clamp(24px,5vh,48px) clamp(20px,4vh,32px);
+}
+.cover-panel>.silk-canopy{height:clamp(140px,36vw,230px)!important;opacity:.9}
+.cover-panel>.palace-emblem{display:none!important}
+.cover-panel #cover-title{
+  order:1;
+  margin:clamp(48px,12vw,76px) 0 2px;
+  font-size:clamp(13px,3.6vw,17px);
+  letter-spacing:.04em;
+  color:#ffe9c0;
+  text-shadow:0 2px 8px #210812d0;
+  opacity:.9;
+  line-height:1.65;
+}
+.cover-panel>.eyebrow{
+  order:2;
+  margin:2px 0 14px;
+  font-size:10px;
+  letter-spacing:.34em;
+  color:#f7e0b0;
+  opacity:.75;
+}
+.cover-panel>.cover-names{
+  order:3;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  margin:0 0 6px;
+  font-size:clamp(26px,7.2vw,38px);
+  line-height:1.5;
+  color:#fff;
+  text-shadow:0 2px 10px #1a070ecc,0 0 24px #f0d08933;
+}
+.cover-panel>.cover-names .cover-amp{
+  font-size:.42em;
+  color:var(--gold);
+  line-height:1;
+  margin:0;
+  opacity:.95;
+}
+.cover-panel>.cover-english{
+  order:4;
+  margin:2px 0 10px;
+  font:italic clamp(13px,3.5vw,16px)/1.5 Georgia,'Times New Roman',serif;
+  color:#ffe7b6;
+  letter-spacing:.02em;
+  text-shadow:0 1px 6px #210812cc;
+}
+.cover-panel>.cover-date{
+  order:5;
+  margin:0 0 8px;
+  padding:7px 16px;
+  max-width:94%;
+  color:#fff0d0;
+  font-family:var(--body);
+  font-size:clamp(12px,3.4vw,14px);
+  line-height:1.7;
+  border:0;
+  border-block:1px solid #e8c77a66;
+  text-shadow:0 1px 4px #210812;
+  letter-spacing:.01em;
+}
+.cover-panel .envelope{order:6}
+.cover-panel .guest-plaque{order:7}
+.cover-panel #open{order:8}
+.cover-panel>.flower-flourish,
+.cover-panel>.cover-note{display:none!important}
+.cover-panel{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+#cover #envelope{
+  width:min(100%,340px);
+  height:196px;
+  margin:18px auto 18px;
+  filter:drop-shadow(0 18px 22px #14060ccc);
+}
+#cover #envelope .env-back{
+  border:2px solid #f0d089;
+  box-shadow:0 2px 2px #3d291b,0 14px 24px #21081299,inset 0 0 0 3px #6a4428,inset 0 0 28px #38201066;
+}
+#cover #envelope .seal{
+  width:86px;
+  height:86px;
+  filter:drop-shadow(0 6px 8px #210812d0);
+}
+.cover-panel .guest-plaque{
+  width:min(100%,300px);
+  height:88px;
+  margin:0 0 14px;
+  padding:10px 48px 8px;
+}
+.cover-panel .guest-plaque small{font-size:10px;letter-spacing:.08em;color:#7a4e2c}
+.cover-panel .guest-plaque strong{font-size:clamp(15px,4.2vw,18px);color:var(--cherry-deep)}
+.cover-panel #open{
+  min-width:min(100%,270px);
+  min-height:54px;
+  margin-top:2px;
+  font-size:15px;
+  letter-spacing:.02em;
+  background:linear-gradient(155deg,#fff8e4 0%,#f0d089 42%,#d4a24e 78%,#fff1c4 100%);
+  color:var(--cherry-deep);
+  border:1px solid #fff6d8;
+  box-shadow:
+    0 0 0 3px var(--cherry-deep),
+    0 0 0 5px #e2bf74,
+    0 12px 28px #14060ccc,
+    inset 0 1px #fffefa;
+  animation:openPulse 2.8s ease-in-out infinite;
+}
+.cover-panel #open .open-en{
+  display:inline;
+  margin-left:4px;
+  font:700 12px/1 Georgia,'Times New Roman',serif;
+  letter-spacing:.04em;
+  color:#7a2a42;
+  opacity:.9;
+}
+.cover-panel .cover-hint{
+  order:9;
+  margin:10px 0 0;
+  font-size:11px;
+  color:#ffe9c0;
+  text-shadow:0 1px 4px #210812;
+  opacity:.85;
+}
+@keyframes openPulse{
+  0%,100%{box-shadow:0 0 0 3px var(--cherry-deep),0 0 0 5px #e2bf74,0 12px 28px #14060ccc,inset 0 1px #fffefa}
+  50%{box-shadow:0 0 0 3px var(--cherry-deep),0 0 0 5px #f4dfa0,0 14px 34px #14060ce0,0 0 28px #f0d08955,inset 0 1px #fffefa}
+}
+.cover-panel #open:hover:not(:disabled),
+.cover-panel #open:focus-visible{
+  animation:none;
+  filter:brightness(1.06);
+  transform:translateY(-2px);
+}
+.cover.unsealing #cover-title,
+.cover.unsealing .eyebrow,
+.cover.unsealing .cover-names,
+.cover.unsealing .cover-english,
+.cover.unsealing .cover-date,
+.cover.unsealing .guest-plaque,
+.cover.unsealing #open,
+.cover.unsealing .cover-hint{
+  opacity:0;
+  transition:opacity .35s ease;
+  pointer-events:none;
+}
+
+/* Hero: one composition — portrait, couple, date, countdown. */
+.hero{
+  padding-top:22px;
+  padding-bottom:78px;
+}
+.hero>h1.goldtext{
+  font-size:clamp(14px,3.8vw,18px);
+  opacity:.9;
+  margin-bottom:2px;
+}
+.hero>.eyebrow{
+  margin:2px 0 8px;
+  opacity:.72;
+  letter-spacing:.3em;
+}
+.hero .portrait-shell{
+  width:min(88%,280px);
+  margin:2px auto 6px;
+  filter:drop-shadow(0 16px 28px #14060cd0);
+}
+.hero .portrait-shell:before{
+  content:'';
+  position:absolute;
+  inset:-12%;
+  z-index:-1;
+  pointer-events:none;
+  background:radial-gradient(ellipse,#ffe7b255 0%,#f0d08918 45%,transparent 70%);
+  animation:portraitAura 7s ease-in-out infinite;
+}
+.hero .names{
+  margin:10px 0 4px;
+  font-size:clamp(26px,7vw,38px);
+  line-height:1.45;
+  text-shadow:0 2px 10px #14060ce0;
+}
+.hero .names .ring-divider{width:108px;height:44px;margin:2px auto}
+.hero .names-english{
+  margin:0 0 16px;
+  font:italic clamp(14px,3.8vw,17px)/1.5 Georgia,'Times New Roman',serif;
+  color:#ffe9b8;
+  text-shadow:0 1px 6px #14060ccc;
+}
+.hero .date-showcase{
+  margin:10px auto 18px;
+  padding:18px 14px 16px;
+  max-width:420px;
+  border:1px solid #f0d08988;
+  border-radius:18px;
+  background:linear-gradient(145deg,#5c1830f0,#3a1020e8 60%,#4a1428f2);
+  box-shadow:0 12px 28px #14060c66,inset 0 0 0 1px #fff2c722;
+}
+.hero .date-split{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:10px;
+  margin-bottom:10px;
+}
+.hero .date-split .date-side{
+  text-align:center;
+  color:#ffe9c0;
+  font:700 11px/1.45 Georgia,'Times New Roman',serif;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+.hero .date-split .date-side span{display:block}
+.hero .date-split .date-day{
+  min-width:72px;
+  padding:0 8px;
+  font-family:var(--display);
+  font-size:clamp(42px,12vw,58px);
+  line-height:1;
+  color:var(--gold);
+  text-shadow:0 2px 10px #210812;
+  border-inline:1px solid #f0d08966;
+}
+.hero .date-showcase .date-khmer{
+  margin:0;
+  font-family:var(--body);
+  font-size:clamp(13px,3.5vw,15px);
+  line-height:1.7;
+  color:#fff4dc;
+}
+.hero .date-showcase .date-time{
+  margin:6px 0 0;
+  font-size:clamp(18px,5vw,24px);
+  color:var(--gold);
+  letter-spacing:.02em;
+}
+.hero .date-showcase .note{margin-top:4px;color:#ffe9c0;opacity:.9;font-size:12px}
+.hero .count-label{
+  margin:4px 0 10px;
+  font-size:clamp(14px,3.8vw,17px);
+  opacity:.92;
+}
+.hero .count-label small{
+  display:block;
+  margin-top:2px;
+  font:700 10px/1.4 Georgia,'Times New Roman',serif;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:#f7e0b0;
+  opacity:.75;
+}
+.hero .countdown{
+  gap:8px;
+  margin:0 0 12px;
+}
+.hero .countdown div{
+  border:1px solid #e8c77a99;
+  border-radius:12px;
+  background:linear-gradient(150deg,#fffaf0,#f0dcb8);
+  color:var(--cherry-deep);
+  box-shadow:0 8px 18px #14060c55,inset 0 0 0 2px #fff8e8aa;
+  padding:12px 2px 9px;
+}
+.hero .countdown b{font:700 26px/1.15 Georgia,'Times New Roman',serif;color:var(--cherry-deep)}
+.hero .countdown small{color:#7a3a4e;font-size:11px}
+.hero #countNote{margin-bottom:10px;color:#ffe9c0}
+.hero .save-date{
+  min-width:min(100%,260px);
+  margin:0 auto 8px;
+}
+.hero .scroll-cue{
+  margin-top:14px;
+  background:linear-gradient(145deg,#6a1d36cc,#431024cc);
+  border-color:#f0d08988;
+  color:#fff6e0;
+  box-shadow:0 6px 16px #14060c55;
+}
+.hero .v14-jasmine-drift,
+.gallery .v14-jasmine-drift,
+.hero .v15-garden{display:none!important}
+.chapter-divider{
+  height:28px;
+  margin:22px auto 0;
+  opacity:.85;
+}
+.chapter-divider i{
+  width:18px;
+  height:18px;
+  border:1px solid #f0d08999;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff4d0,#d4a24e 70%,#8a5a28);
+  box-shadow:0 0 10px #f0d08944;
+}
+.chapter-divider i svg{display:none}
+.chapter-divider:before,
+.chapter-divider:after{
+  display:block!important;
+  height:1px;
+  background:linear-gradient(90deg,transparent,#f0d089aa)!important;
+  opacity:.9;
+  box-shadow:none!important;
+}
+.chapter-divider:after{background:linear-gradient(90deg,#f0d089aa,transparent)!important}
+
+/* Invitation letter */
+#invite .paper{
+  border-radius:18px;
+  padding:34px 22px 30px;
+  background:
+    radial-gradient(ellipse at 50% 0,#fffdf8,#fff 55%,#fff4ea);
+  box-shadow:0 18px 36px #14060c70,inset 0 0 0 5px #fff,inset 0 0 0 6px #d4a24e;
+}
+#invite .invite-kicker{
+  margin:0 0 14px;
+  font:700 11px/1.4 Georgia,'Times New Roman',serif;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:#9a5a6e;
+}
+#invite .family-grid{
+  gap:10px;
+  margin-bottom:18px;
+}
+#invite .family-grid div{
+  padding:14px 10px;
+  border:1px solid #e8c0cd;
+  border-radius:12px;
+  background:#fff8fb;
+  border-bottom:1px solid #e8c0cd;
+}
+#invite .family-grid b{
+  margin-bottom:6px;
+  color:var(--cherry-deep);
+  font-size:12px;
+}
+#invite .family-grid .family-en{
+  display:block;
+  margin-bottom:4px;
+  font:700 10px/1.4 Georgia,'Times New Roman',serif;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:#9a5a6e;
+}
+#invite .family-grid span{
+  display:block;
+  line-height:1.75;
+  color:#5a2a3a;
+  font-size:14px;
+}
+#invite .paper h2{margin:8px 0 4px;color:var(--cherry-deep)}
+#invite .invite-en{
+  margin:0 0 12px;
+  font:italic 13px/1.6 Georgia,'Times New Roman',serif;
+  color:#8a5264;
+}
+#invite .paper .names{
+  margin:14px 0;
+  color:var(--cherry-deep);
+  font-size:clamp(22px,5.8vw,30px);
+}
+#invite .invite-body-en{
+  margin-top:10px;
+  font:italic 13px/1.75 Georgia,'Times New Roman',serif;
+  color:#7a4a5a;
+}
+#invite .dedication{
+  border-radius:12px;
+  background:#fff0f5;
+  border-color:#e8b7c8;
+}
+
+/* Venue confirmed presentation */
+#venueSection .paper{
+  padding-top:22px;
+}
+#venueSection .venue-kicker{
+  margin:0 0 6px;
+  font-size:12px;
+  letter-spacing:.08em;
+  color:#8a3a55;
+}
+#venueSection h3{
+  margin:0 0 4px;
+  font-size:clamp(16px,4.4vw,20px);
+  color:var(--cherry-deep);
+}
+#venueSection .venue-address{
+  margin:0 0 8px;
+  color:#6a3044;
+  font-size:14px;
+}
+#venueSection .venue-when{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin:4px auto 16px;
+  padding:8px 14px;
+  border:1px solid #e2b7c4;
+  border-radius:999px;
+  background:#fff5f8;
+  color:var(--cherry-deep);
+  font-size:12px;
+  line-height:1.5;
+}
+#venueSection .venue-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  justify-content:center;
+  margin-top:4px;
+}
+#venueSection .venue-actions .button{margin:0;min-width:min(100%,200px)}
+#venueSection [data-venue-pending].hidden{display:none!important}
+.apology-card{
+  margin:8px auto 0;
+  padding:22px 18px;
+  max-width:100%;
+  border:1px solid #e2b7c4;
+  border-radius:16px;
+  background:linear-gradient(145deg,#fffafb,#fff3f6);
+  color:var(--cherry-shadow);
+  box-shadow:0 10px 24px #14060c22;
+}
+.apology-card h3{
+  margin:0 0 4px;
+  color:var(--cherry-deep);
+  font-size:clamp(16px,4.4vw,20px);
+}
+.apology-card .invite-en{
+  margin:0 0 12px;
+  font:italic 13px/1.5 Georgia,'Times New Roman',serif;
+  color:#8a5264;
+}
+.apology-card p{font-size:14px;line-height:1.85;margin:0 0 10px}
+.apology-card .invite-body-en{margin:0;font:italic 13px/1.75 Georgia,'Times New Roman',serif;color:#7a4a5a}
+
+/* Blessing & thanks */
+.blessing-card{
+  min-height:auto!important;
+  padding:28px 20px 32px!important;
+  border-radius:20px;
+  background:
+    radial-gradient(ellipse at 50% 18%,#9a2748aa,transparent 55%),
+    linear-gradient(165deg,#7e1a36 0%,#531329 55%,#320c1b 100%)!important;
+  box-shadow:0 16px 36px #14060c80,inset 0 0 0 1px #f0d08955;
+}
+.blessing-photo-frame{
+  width:clamp(150px,40vw,210px);
+  height:clamp(210px,56vw,300px);
+  margin-bottom:16px;
+  border-radius:48% 48% 16px 16px / 18% 18% 16px 16px;
+}
+.blessing-card h3{color:#fff;text-shadow:0 2px 8px #14060c}
+.blessing-card p{color:#ffe9d8}
+.footer{
+  padding:28px 8px 20px;
+}
+.footer .names{
+  margin:10px 0 16px;
+  font-size:clamp(20px,5.4vw,28px);
+  color:#fff;
+}
+.footer .button.outline{
+  color:#fff6e0!important;
+  border-color:#f0d089!important;
+  background:#ffffff14;
+}
+.footer .replay{
+  margin-top:16px;
+  border-color:#f0d08988;
+  color:#ffe9c0;
+}
+
+/* Soft gold atmosphere — very restrained */
+#effects{
+  display:block!important;
+  opacity:.42;
+  z-index:8;
+  max-width:560px;
+  pointer-events:none;
+}
+#effects .winged{display:none!important}
+#effects .petal{opacity:.55}
+#effects .spark{opacity:.4;width:2px;height:2px}
+#effects .glimmer{opacity:.35}
+body.locked #effects{opacity:.28}
+body.motion-off #effects{display:none!important}
+
+.nav{
+  background:linear-gradient(145deg,#3a1422f5,#541329f2);
+  border-color:#f0d08999;
+  box-shadow:0 10px 30px #10050acc,inset 0 1px 0 #fff2c733;
+}
+.nav a.active{
+  background:linear-gradient(155deg,#fff8e8,#f0d089);
+  color:var(--cherry-deep);
+  box-shadow:0 3px 12px #14060c66,inset 0 1px #fffefa;
+}
+.music{
+  background:linear-gradient(145deg,#7c1b38,#431020)!important;
+  border:1px solid #f0d089!important;
+  color:#f3d58c!important;
+}
+.progress{background:linear-gradient(90deg,#b8893d,#f0d089,#fff8e8)}
+.content{padding-bottom:136px}
+.scene{padding:42px 0 34px}
+#venueSection .venue-actions .button{min-height:48px}
+#venueSection .chapter-divider{margin-top:18px}
+
+@media(max-height:740px){
+  .cover-panel>.silk-canopy{height:clamp(120px,32vw,180px)!important}
+  .cover-panel #cover-title{margin-top:clamp(36px,10vw,58px)}
+  .cover-panel>.cover-names{font-size:clamp(22px,6vw,30px)}
+  #cover #envelope{height:168px;margin:12px auto 12px}
+  .cover-panel .guest-plaque{height:78px;margin-bottom:10px}
+}
+@media(max-width:355px){
+  .cover-panel>.cover-names{font-size:22px}
+  .hero .names{font-size:24px}
+  .hero .countdown b{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){
+  .cover-panel #open{animation:none!important}
+  .hero .portrait-shell:before{animation:none!important}
+}
+body.motion-off .cover-panel #open{animation:none!important}
+body.page-paused .cover-panel #open,
+body.page-paused .hero .portrait-shell:before{animation-play-state:paused!important}
+</style>
 </head>
 <body>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden"><defs>
@@ -822,11 +1391,11 @@ body.motion-off #cover #envelope .env-stage{transform:none!important;animation:n
 
 <symbol id="v13-lantern" viewBox="0 0 64 136"><image href="art/hanging-lamp.webp" width="64" height="136"/></symbol><symbol id="envelopeCrest" viewBox="0 0 200 54"><g fill="none" stroke="currentColor" stroke-width="1.1"><path d="M3 45Q24 18 49 38Q71 52 100 15Q129 52 151 38Q176 18 197 45M5 49H195M20 52H180"/><g transform="translate(84 43.0) rotate(-35) scale(0.68)"><path d="M0 0C-10 -10 -9 -23 0 -34C9 -23 10 -10 0 0Z" fill="url(#metal)" stroke="#7b532c" stroke-width=".65"/><path d="M0 -3Q-4 -15 0 -27Q4 -15 0 -3" fill="none" stroke="#fff0b7" stroke-width=".6"/></g><g transform="translate(69 40.7) rotate(-44) scale(0.615)"><path d="M0 0C-10 -10 -9 -23 0 -34C9 -23 10 -10 0 0Z" fill="url(#metal)" stroke="#7b532c" stroke-width=".65"/><path d="M0 -3Q-4 -15 0 -27Q4 -15 0 -3" fill="none" stroke="#fff0b7" stroke-width=".6"/></g><g transform="translate(54 40.1) rotate(-53) scale(0.55)"><path d="M0 0C-10 -10 -9 -23 0 -34C9 -23 10 -10 0 0Z" fill="url(#metal)" stroke="#7b532c" stroke-width=".65"/><path d="M0 -3Q-4 -15 0 -27Q4 -15 0 -3" fill="none" stroke="#fff0b7" stroke-width=".6"/></g><g transform="translate(39 41.7) rotate(-62) scale(0.48500000000000004)"><path d="M0 0C-10 -10 -9 -23 0 -34C9 -23 10 -10 0 0Z" fill="url(#metal)" stroke="#7b532c" stroke-width=".65"/><path d="M0 -3Q-4 -15 0 -27Q4 -15 0 -3" fill="none" stroke="#fff0b7" stroke-width=".6"/></g><g transform="translate(24 44.3) rotate(-71) scale(0.42000000000000004)"><path d="M0 0C-10 -10 -9 -23 0 -34C9 -23 10 -10 0 0Z" fill="url(#metal)" stroke="#7b532c" stroke-width=".65"/><path d="M0 -3Q-4 -15 0 -27Q4 -15 0 -3" fill="none" stroke="#fff0b7" stroke-width=".6"/></g><circle cx="77" cy="48" r="1.4" fill="currentColor"/><circle cx="58" cy="48" r="1.4" fill="currentColor"/><circle cx="39" cy="48" r="1.4" fill="currentColor"/><circle cx="20" cy="48" r="1.4" fill="currentColor"/><g transform="translate(116 43.0) rotate(35) scale(0.68)"><path d="M0 0C-10 -10 -9 -23 0 -34C9 -23 10 -10 0 0Z" fill="url(#metal)" stroke="#7b532c" stroke-width=".65"/><path d="M0 -3Q-4 -15 0 -27Q4 -15 0 -3" fill="none" stroke="#fff0b7" stroke-width=".6"/></g><g transform="translate(131 40.7) rotate(44) scale(0.615)"><path d="M0 0C-10 -10 -9 -23 0 -34C9 -23 10 -10 0 0Z" fill="url(#metal)" stroke="#7b532c" stroke-width=".65"/><path d="M0 -3Q-4 -15 0 -27Q4 -15 0 -3" fill="none" stroke="#fff0b7" stroke-width=".6"/></g><g transform="translate(146 40.1) rotate(53) scale(0.55)"><path d="M0 0C-10 -10 -9 -23 0 -34C9 -23 10 -10 0 0Z" fill="url(#metal)" stroke="#7b532c" stroke-width=".65"/><path d="M0 -3Q-4 -15 0 -27Q4 -15 0 -3" fill="none" stroke="#fff0b7" stroke-width=".6"/></g><g transform="translate(161 41.7) rotate(62) scale(0.48500000000000004)"><path d="M0 0C-10 -10 -9 -23 0 -34C9 -23 10 -10 0 0Z" fill="url(#metal)" stroke="#7b532c" stroke-width=".65"/><path d="M0 -3Q-4 -15 0 -27Q4 -15 0 -3" fill="none" stroke="#fff0b7" stroke-width=".6"/></g><g transform="translate(176 44.3) rotate(71) scale(0.42000000000000004)"><path d="M0 0C-10 -10 -9 -23 0 -34C9 -23 10 -10 0 0Z" fill="url(#metal)" stroke="#7b532c" stroke-width=".65"/><path d="M0 -3Q-4 -15 0 -27Q4 -15 0 -3" fill="none" stroke="#fff0b7" stroke-width=".6"/></g><circle cx="123" cy="48" r="1.4" fill="currentColor"/><circle cx="142" cy="48" r="1.4" fill="currentColor"/><circle cx="161" cy="48" r="1.4" fill="currentColor"/><circle cx="180" cy="48" r="1.4" fill="currentColor"/><g transform="translate(100 43) scale(1.13)"><path d="M0 0C-10 -10 -9 -23 0 -34C9 -23 10 -10 0 0Z" fill="url(#metal)" stroke="#7b532c" stroke-width=".65"/><path d="M0 -3Q-4 -15 0 -27Q4 -15 0 -3" fill="none" stroke="#fff0b7" stroke-width=".6"/></g><path d="M93 44L100 37L107 44L100 51Z" fill="url(#metal)"/><circle cx="100" cy="44" r="2.4" fill="#fff5cc"/></g></symbol></defs></svg>
 <div id="effects" class="effects" aria-hidden="true"></div><div class="progress" aria-hidden="true"></div><div id="sealBurst" class="seal-burst" aria-hidden="true"></div>
-<div class="cover" id="cover" role="dialog" aria-modal="true" aria-labelledby="cover-title"><div class="cover-panel"><div class="v13-lanterns cover-lanterns" aria-hidden="true"><svg class="v13-lantern left" viewBox="0 0 64 136"><use href="#v13-lantern"/></svg><svg class="v13-lantern right" viewBox="0 0 64 136"><use href="#v13-lantern"/></svg></div><div class="silk-canopy" aria-hidden="true"><i class="canopy-side left"></i><i class="canopy-side right"></i></div><div class="royal-depth" aria-hidden="true"><div class="light-field"></div><div class="silk-ripple"></div></div><div class="ambient-halo" aria-hidden="true"></div><button type="button" class="music cover-music" id="coverMusic" aria-label="តន្ត្រី" aria-pressed="false" title="តន្ត្រី"><svg class="music-bars" viewBox="0 0 24 24" aria-hidden="true"><path class="music-bar" d="M4 13v6"/><path class="music-bar" d="M9.3 8v11"/><path class="music-bar" d="M14.7 4v15"/><path class="music-bar" d="M20 11v8"/></svg></button><div class="cover-rail left" aria-hidden="true"></div><div class="cover-rail right" aria-hidden="true"></div><svg class="corner tl"><use href="#corner-art"/></svg><svg class="corner tr"><use href="#corner-art"/></svg><svg class="corner bl"><use href="#corner-art"/></svg><svg class="corner br"><use href="#corner-art"/></svg><svg class="royal-pediment" viewBox="0 0 360 100" aria-hidden="true"><image href="art/program-lintel.webp" width="360" height="100"/></svg><svg class="palace-emblem" aria-hidden="true" viewBox="0 0 48 48"><use href="#flower-rosette"/></svg><h1 id="cover-title" class="goldtext">សិរីមង្គលអាពាហ៍ពិពាហ៍</h1><div class="eyebrow">Wedding invitation</div><div class="cover-names"><span data-groom>តាន់ ផារ៉ាដា</span> &amp; <span data-bride>ញ៉ូវ គឹមលាង</span></div><div class="envelope" id="envelope" aria-hidden="true"><div class="env-stage"><div class="env-ground"></div><div class="env-back"></div><div class="letter"><svg class="orn small"><use href="#envelopeCrest"/></svg><b>សូមគោរពអញ្ជើញ</b><small>ដោយក្តីគោរព និងស្រឡាញ់</small></div><div class="env-front"><svg class="env-decor" aria-hidden="true"><use href="#envelopeCrest"/></svg></div><div class="flap"><svg class="flap-decor" aria-hidden="true"><use href="#envelopeCrest"/></svg></div><div class="seal"><svg><use href="#lotus"/></svg></div><div class="env-shine"></div></div></div><div class="guest-plaque"><svg class="guest-plaque-art" viewBox="0 0 380 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="guestPlaqueGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0bd"/><stop offset=".28" stop-color="#bd8739"/><stop offset=".54" stop-color="#f7df9b"/><stop offset=".78" stop-color="#a8742f"/><stop offset="1" stop-color="#fff0bd"/></linearGradient><linearGradient id="guestPlaqueCream" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff8e3"/><stop offset="1" stop-color="#f1d99b"/></linearGradient></defs><path d="M10 60C24 51 22 40 11 31C28 34 40 28 48 16C57 3 74 9 88 12H292C306 9 323 3 332 16C340 28 352 34 369 31C358 40 356 51 370 60C356 69 358 80 369 89C352 86 340 92 332 104C323 117 306 111 292 108H88C74 111 57 117 48 104C40 92 28 86 11 89C22 80 24 69 10 60Z" fill="url(#guestPlaqueGold)" stroke="#6b421d" stroke-width="2"/><path d="M24 60C36 52 34 45 25 38C40 41 51 34 58 24C67 13 80 19 92 22H288C300 19 313 13 322 24C329 34 340 41 355 38C346 45 344 52 356 60C344 68 346 75 355 82C340 79 329 86 322 96C313 107 300 101 288 98H92C80 101 67 107 58 96C51 86 40 79 25 82C34 75 36 68 24 60Z" fill="url(#guestPlaqueCream)" stroke="#fff3cc" stroke-width="2"/><g fill="none" stroke="#a97934" stroke-width="1.7" stroke-linecap="round"><path d="M36 60C48 43 63 43 66 53C69 62 58 68 51 61C47 57 51 52 56 54M44 62C53 77 69 77 76 66M58 45C65 35 77 36 81 42"/><path d="M36 60C48 43 63 43 66 53C69 62 58 68 51 61C47 57 51 52 56 54M44 62C53 77 69 77 76 66M58 45C65 35 77 36 81 42" transform="translate(380 0) scale(-1 1)"/></g><g fill="#b68136" stroke="#fff0c5" stroke-width="1"><path d="M35 60l6-6 6 6-6 6z"/><path d="M333 60l6-6 6 6-6 6z"/></g></svg><small>សូមគោរពអញ្ជើញ</small><strong id="guest">ភ្ញៀវកិត្តិយស</strong></div><button class="button" id="open" autofocus>បើកធៀបអញ្ជើញ <span aria-hidden="true">✦</span></button><div class="flower-flourish" aria-hidden="true"><svg class="bloom" viewBox="0 0 48 48"><use href="#flower-rosette"/></svg><svg class="bloom" viewBox="0 0 48 48"><use href="#flower-rosette"/></svg><svg class="bloom" viewBox="0 0 48 48"><use href="#flower-rosette"/></svg></div><p class="cover-note">សូមចុចដើម្បីបើកធៀបអញ្ជើញ</p></div></div>
+<div class="cover" id="cover" role="dialog" aria-modal="true" aria-labelledby="cover-title"><div class="cover-panel"><div class="v13-lanterns cover-lanterns" aria-hidden="true"><svg class="v13-lantern left" viewBox="0 0 64 136"><use href="#v13-lantern"/></svg><svg class="v13-lantern right" viewBox="0 0 64 136"><use href="#v13-lantern"/></svg></div><div class="silk-canopy" aria-hidden="true"><i class="canopy-side left"></i><i class="canopy-side right"></i></div><div class="royal-depth" aria-hidden="true"><div class="light-field"></div><div class="silk-ripple"></div></div><div class="ambient-halo" aria-hidden="true"></div><button type="button" class="music cover-music" id="coverMusic" aria-label="តន្ត្រី" aria-pressed="false" title="តន្ត្រី"><svg class="music-bars" viewBox="0 0 24 24" aria-hidden="true"><path class="music-bar" d="M4 13v6"/><path class="music-bar" d="M9.3 8v11"/><path class="music-bar" d="M14.7 4v15"/><path class="music-bar" d="M20 11v8"/></svg></button><div class="cover-rail left" aria-hidden="true"></div><div class="cover-rail right" aria-hidden="true"></div><svg class="corner tl"><use href="#corner-art"/></svg><svg class="corner tr"><use href="#corner-art"/></svg><svg class="corner bl"><use href="#corner-art"/></svg><svg class="corner br"><use href="#corner-art"/></svg><svg class="royal-pediment" viewBox="0 0 360 100" aria-hidden="true"><image href="art/program-lintel.webp" width="360" height="100"/></svg><svg class="palace-emblem" aria-hidden="true" viewBox="0 0 48 48"><use href="#flower-rosette"/></svg><h1 id="cover-title" class="goldtext">សិរីមង្គលអាពាហ៍ពិពាហ៍</h1><div class="eyebrow">Wedding invitation</div><div class="cover-names"><span data-groom>តាន់ ផារ៉ាដា</span><span class="cover-amp" aria-hidden="true">&amp;</span><span data-bride>ញ៉ូវ គឹមលាង</span></div><p class="cover-english" lang="en">Tann Pharada &amp; Nhiv Koemleang</p><div class="envelope" id="envelope" aria-hidden="true"><div class="env-stage"><div class="env-ground"></div><div class="env-back"></div><div class="letter"><svg class="orn small"><use href="#envelopeCrest"/></svg><b>សូមគោរពអញ្ជើញ</b><small>ដោយក្តីគោរព និងស្រឡាញ់</small></div><div class="env-front"><svg class="env-decor" aria-hidden="true"><use href="#envelopeCrest"/></svg></div><div class="flap"><svg class="flap-decor" aria-hidden="true"><use href="#envelopeCrest"/></svg></div><div class="seal"><svg><use href="#lotus"/></svg></div><div class="env-shine"></div></div></div><div class="guest-plaque"><svg class="guest-plaque-art" viewBox="0 0 380 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="guestPlaqueGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0bd"/><stop offset=".28" stop-color="#bd8739"/><stop offset=".54" stop-color="#f7df9b"/><stop offset=".78" stop-color="#a8742f"/><stop offset="1" stop-color="#fff0bd"/></linearGradient><linearGradient id="guestPlaqueCream" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff8e3"/><stop offset="1" stop-color="#f1d99b"/></linearGradient></defs><path d="M10 60C24 51 22 40 11 31C28 34 40 28 48 16C57 3 74 9 88 12H292C306 9 323 3 332 16C340 28 352 34 369 31C358 40 356 51 370 60C356 69 358 80 369 89C352 86 340 92 332 104C323 117 306 111 292 108H88C74 111 57 117 48 104C40 92 28 86 11 89C22 80 24 69 10 60Z" fill="url(#guestPlaqueGold)" stroke="#6b421d" stroke-width="2"/><path d="M24 60C36 52 34 45 25 38C40 41 51 34 58 24C67 13 80 19 92 22H288C300 19 313 13 322 24C329 34 340 41 355 38C346 45 344 52 356 60C344 68 346 75 355 82C340 79 329 86 322 96C313 107 300 101 288 98H92C80 101 67 107 58 96C51 86 40 79 25 82C34 75 36 68 24 60Z" fill="url(#guestPlaqueCream)" stroke="#fff3cc" stroke-width="2"/><g fill="none" stroke="#a97934" stroke-width="1.7" stroke-linecap="round"><path d="M36 60C48 43 63 43 66 53C69 62 58 68 51 61C47 57 51 52 56 54M44 62C53 77 69 77 76 66M58 45C65 35 77 36 81 42"/><path d="M36 60C48 43 63 43 66 53C69 62 58 68 51 61C47 57 51 52 56 54M44 62C53 77 69 77 76 66M58 45C65 35 77 36 81 42" transform="translate(380 0) scale(-1 1)"/></g><g fill="#b68136" stroke="#fff0c5" stroke-width="1"><path d="M35 60l6-6 6 6-6 6z"/><path d="M333 60l6-6 6 6-6 6z"/></g></svg><small>ជូនចំពោះ · Dear</small><strong id="guest">ភ្ញៀវកិត្តិយស</strong></div><button class="button" id="open" autofocus>បើកធៀបអញ្ជើញ<span class="open-en" lang="en">· Open Invitation</span></button><p class="cover-hint">ចុចត្រា ឬប៊ូតុង · Tap The Seal · Turn The Sound On</p></div></div>
 <div class="cinematic-veil" id="cinematicVeil" aria-hidden="true"><div class="palace-reveal"></div><div class="silk-panel palace-door left"><div class="door-inner"><svg viewBox="0 0 48 48"><use href="#flower-rosette"/></svg></div><div class="door-handle"></div></div><div class="silk-panel palace-door right"><div class="door-inner"><svg viewBox="0 0 48 48"><use href="#flower-rosette"/></svg></div><div class="door-handle"></div></div><div class="veil-ring" aria-hidden="true"></div><div class="veil-mark"><svg class="v13-bloom veil-bloom" aria-hidden="true" viewBox="0 0 100 82"><image class="v13-petal" href="art/jasmine-rosette.webp" x="6" y="1" width="88" height="80"/></svg><span>សិរីមង្គលអាពាហ៍ពិពាហ៍</span></div></div><div id="experience" inert><button class="music" id="music" aria-label="តន្ត្រី" aria-pressed="false"><svg class="music-bars" viewBox="0 0 24 24" aria-hidden="true"><path class="music-bar" d="M4 13v6"/><path class="music-bar" d="M9.3 8v11"/><path class="music-bar" d="M14.7 4v15"/><path class="music-bar" d="M20 11v8"/></svg></button><div id="musicStatus" role="status" class="music-status hidden"></div><audio id="audio" loop preload="none"></audio>
 <main class="page"><div class="royal-depth" aria-hidden="true"><div class="light-field"></div><div class="silk-ripple"></div></div><div class="rail left" aria-hidden="true"></div><div class="rail right" aria-hidden="true"></div><div class="content">
-<section id="home" class="scene hero" tabindex="-1"><div class="v14-jasmine-drift" aria-hidden="true"><i style="--j:0;--jx:3%;--jy:29%;--js:15px;--jd:-2s"><svg viewBox="0 0 40 40" aria-hidden="true"><image href="art/jasmine-rosette.webp" width="40" height="40"/></svg></i><i style="--j:1;--jx:91%;--jy:40%;--js:13px;--jd:-5s"><svg viewBox="0 0 40 40" aria-hidden="true"><image href="art/jasmine-rosette.webp" width="40" height="40"/></svg></i><i style="--j:2;--jx:6%;--jy:64%;--js:10px;--jd:-7s"><svg viewBox="0 0 40 40" aria-hidden="true"><image href="art/jasmine-rosette.webp" width="40" height="40"/></svg></i><i style="--j:3;--jx:93%;--jy:76%;--js:17px;--jd:-1s"><svg viewBox="0 0 40 40" aria-hidden="true"><image href="art/jasmine-rosette.webp" width="40" height="40"/></svg></i></div><div class="v13-lanterns hero-lanterns" aria-hidden="true"><svg class="v13-lantern left" viewBox="0 0 64 136"><use href="#v13-lantern"/></svg><svg class="v13-lantern right" viewBox="0 0 64 136"><use href="#v13-lantern"/></svg></div><svg class="orn"><use href="#crest"/></svg><h1 class="goldtext">សិរីមង្គលអាពាហ៍ពិពាហ៍</h1><div class="eyebrow">The wedding</div><div class="portrait-shell"><svg class="v14-light-trails" aria-hidden="true" viewBox="0 0 340 440" preserveAspectRatio="none"><defs><linearGradient id="v14-trail-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff9da" stop-opacity="0"/><stop offset=".32" stop-color="#fff3bd"/><stop offset=".65" stop-color="#f8ce76"/><stop offset="1" stop-color="#f0b854" stop-opacity="0"/></linearGradient></defs><path class="light-trail outer" pathLength="100" d="M34 346C-5 262 6 146 75 70S174 17 170 7M306 346C345 262 334 146 265 70S166 17 170 7"/><path class="light-trail inner" pathLength="100" d="M18 291C12 360 78 408 170 427C262 408 328 360 322 291"/></svg><div class="hero-jasmine" aria-hidden="true"></div><div class="frame-light" aria-hidden="true"></div><div class="oval" id="heroPhoto"><svg viewBox="0 0 280 360" aria-label="ប្រាសាទខ្មែរ"><use href="#portrait-art"/></svg></div><svg class="portrait-frame" viewBox="0 0 280 350" aria-hidden="true"><image href="art/portrait-doorway.webp" width="280" height="350"/></svg></div><div class="names"><span data-groom>តាន់ ផារ៉ាដា</span><span class="amp ring-divider"><span class="v14-sr">&amp;</span><svg aria-hidden="true" viewBox="0 0 132 60" class="v14-rings"><image class="ring-pair" href="art/wedding-rings.webp" width="132" height="60"/></svg></span><span data-bride>ញ៉ូវ គឹមលាង</span></div><p class="goldtext" lang="en">Tann Pharada &amp; Nhiv Koemleang</p><div class="date-block"><p id="weddingDate">ថ្ងៃសៅរ៍ ទី២៦ ខែធ្នូ ឆ្នាំ២០២៦</p><strong>៤:៣០ ល្ងាច</strong><p class="note">វេលាទទួលភ្ញៀវកិត្តិយស</p><p lang="en">Saturday, 26 December 2026 · 4:30 p.m.</p></div><h3 class="goldtext">រាប់ថយក្រោយដល់ថ្ងៃពិសេស</h3><div class="countdown" aria-label="រាប់ថយក្រោយ"><div><b id="days">—</b><small>ថ្ងៃ</small></div><div><b id="hours">—</b><small>ម៉ោង</small></div><div><b id="minutes">—</b><small>នាទី</small></div><div><b id="seconds">—</b><small>វិនាទី</small></div></div><p id="countNote" class="note">រង់ចាំការបញ្ជាក់កាលបរិច្ឆេទ</p><figure class="v15-garden" id="royalGarden" aria-labelledby="gardenCaption"><div class="v15-garden-picture" aria-hidden="true"><div class="v15-garden-art"></div><div class="v15-pond-reflection"></div><div class="v15-water-light"></div><div class="v15-garden-silk left"></div><div class="v15-garden-silk right"></div><div class="v15-garden-flares"><i></i><i></i><i></i></div><div class="v15-ripple-pool"></div></div><figcaption class="v15-garden-caption" id="gardenCaption"><span class="v15-garden-kicker">សួនរាជវង្ស</span><strong>សេចក្តីស្រឡាញ់ និងសុភមង្គល</strong><span>សូមអរគុណចំពោះវត្តមានដ៏មានតម្លៃ</span><svg viewBox="0 0 120 15" aria-hidden="true"><path d="M0 7.5H48M72 7.5H120" stroke="currentColor" stroke-width=".7"/><path d="M60 1 67 7.5 60 14 53 7.5Z" fill="currentColor"/></svg></figcaption></figure><a class="scroll-cue" href="#invite">មើលធៀបអញ្ជើញ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a><div class="chapter-divider" aria-hidden="true"><i><svg class="v13-bloom divider-bloom" aria-hidden="true" viewBox="0 0 100 82"><image class="v13-petal" href="art/jasmine-rosette.webp" x="6" y="1" width="88" height="80"/></svg></i></div></section>
-<section id="invite" class="scene reveal"><article class="paper"><svg class="corner tl"><use href="#corner-art"/></svg><svg class="corner tr"><use href="#corner-art"/></svg><svg class="corner bl"><use href="#corner-art"/></svg><svg class="corner br"><use href="#corner-art"/></svg><div class="family-grid"><div><b>មាតាកូនប្រុស</b><span lang="en">Mrs. Tann Channa</span></div><div><b>មាតាបិតាកូនស្រី</b><span lang="en">Mr. Lok Sophal<br>Mrs. Va Soklin</span></div></div><svg class="orn small"><use href="#crest"/></svg><h2>សូមគោរពអញ្ជើញ</h2><div class="dedication" id="guestDedication" hidden>ជូនចំពោះ<strong id="dedicationName"></strong></div><p>យើងខ្ញុំមានកិត្តិយស សូមគោរពអញ្ជើញ ឯកឧត្តម លោកជំទាវ លោក លោកស្រី និងភ្ញៀវកិត្តិយសទាំងអស់ ចូលរួមក្នុងពិធីសិរីមង្គលអាពាហ៍ពិពាហ៍របស់យើងខ្ញុំ។</p><div class="names"><span data-groom>តាន់ ផារ៉ាដា</span><span class="amp" style="color:#a17a42">&amp;</span><span data-bride>ញ៉ូវ គឹមលាង</span></div><p>វត្តមានរបស់លោកអ្នក គឺជាកិត្តិយសដ៏ឧត្តុង្គឧត្តមសម្រាប់យើងខ្ញុំ។</p><p>សូមអរគុណដោយស្មោះអស់ពីដួងចិត្ត។</p><svg class="orn small"><use href="#crest"/></svg></article><div class="chapter-divider" aria-hidden="true"><i><svg class="v13-bloom divider-bloom" aria-hidden="true" viewBox="0 0 100 82"><image class="v13-petal" href="art/jasmine-rosette.webp" x="6" y="1" width="88" height="80"/></svg></i></div></section>
+<section id="home" class="scene hero" tabindex="-1"><div class="v14-jasmine-drift" aria-hidden="true"><i style="--j:0;--jx:3%;--jy:29%;--js:15px;--jd:-2s"><svg viewBox="0 0 40 40" aria-hidden="true"><image href="art/jasmine-rosette.webp" width="40" height="40"/></svg></i><i style="--j:1;--jx:91%;--jy:40%;--js:13px;--jd:-5s"><svg viewBox="0 0 40 40" aria-hidden="true"><image href="art/jasmine-rosette.webp" width="40" height="40"/></svg></i><i style="--j:2;--jx:6%;--jy:64%;--js:10px;--jd:-7s"><svg viewBox="0 0 40 40" aria-hidden="true"><image href="art/jasmine-rosette.webp" width="40" height="40"/></svg></i><i style="--j:3;--jx:93%;--jy:76%;--js:17px;--jd:-1s"><svg viewBox="0 0 40 40" aria-hidden="true"><image href="art/jasmine-rosette.webp" width="40" height="40"/></svg></i></div><div class="v13-lanterns hero-lanterns" aria-hidden="true"><svg class="v13-lantern left" viewBox="0 0 64 136"><use href="#v13-lantern"/></svg><svg class="v13-lantern right" viewBox="0 0 64 136"><use href="#v13-lantern"/></svg></div><svg class="orn"><use href="#crest"/></svg><h1 class="goldtext">សិរីមង្គលអាពាហ៍ពិពាហ៍</h1><div class="eyebrow">The wedding</div><div class="portrait-shell"><svg class="v14-light-trails" aria-hidden="true" viewBox="0 0 340 440" preserveAspectRatio="none"><defs><linearGradient id="v14-trail-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff9da" stop-opacity="0"/><stop offset=".32" stop-color="#fff3bd"/><stop offset=".65" stop-color="#f8ce76"/><stop offset="1" stop-color="#f0b854" stop-opacity="0"/></linearGradient></defs><path class="light-trail outer" pathLength="100" d="M34 346C-5 262 6 146 75 70S174 17 170 7M306 346C345 262 334 146 265 70S166 17 170 7"/><path class="light-trail inner" pathLength="100" d="M18 291C12 360 78 408 170 427C262 408 328 360 322 291"/></svg><div class="hero-jasmine" aria-hidden="true"></div><div class="frame-light" aria-hidden="true"></div><div class="oval" id="heroPhoto"><svg viewBox="0 0 280 360" aria-label="ប្រាសាទខ្មែរ"><use href="#portrait-art"/></svg></div><svg class="portrait-frame" viewBox="0 0 280 350" aria-hidden="true"><image href="art/portrait-doorway.webp" width="280" height="350"/></svg></div><div class="names"><span data-groom>តាន់ ផារ៉ាដា</span><span class="amp ring-divider"><span class="v14-sr">&amp;</span><svg aria-hidden="true" viewBox="0 0 132 60" class="v14-rings"><image class="ring-pair" href="art/wedding-rings.webp" width="132" height="60"/></svg></span><span data-bride>ញ៉ូវ គឹមលាង</span></div><p class="names-english" lang="en">Tann Pharada &amp; Nhiv Koemleang</p><div class="date-showcase"><div class="date-split" aria-hidden="true"><div class="date-side"><span>Saturday</span><span lang="km">ថ្ងៃសៅរ៍</span></div><div class="date-day">២៦</div><div class="date-side"><span>Dec 2026</span><span lang="km">ធ្នូ ២០២៦</span></div></div><p id="weddingDate" class="date-khmer">ថ្ងៃសៅរ៍ ទី២៦ ខែធ្នូ ឆ្នាំ២០២៦</p><p class="date-time">៤:៣០ ល្ងាច · 4:30 p.m.</p><p class="note">វេលាទទួលភ្ញៀវកិត្តិយស</p></div><h3 class="goldtext count-label">រាប់ថយក្រោយ<small lang="en">Counting Down</small></h3><div class="countdown" aria-label="រាប់ថយក្រោយ"><div><b id="days">—</b><small>ថ្ងៃ</small></div><div><b id="hours">—</b><small>ម៉ោង</small></div><div><b id="minutes">—</b><small>នាទី</small></div><div><b id="seconds">—</b><small>វិនាទី</small></div></div><p id="countNote" class="note">រង់ចាំការបញ្ជាក់កាលបរិច្ឆេទ</p><button type="button" class="button save-date" id="saveDate">សូមរក្សាទុកថ្ងៃបរិច្ឆេទ · Save The Date</button><figure class="v15-garden" id="royalGarden" aria-labelledby="gardenCaption"><div class="v15-garden-picture" aria-hidden="true"><div class="v15-garden-art"></div><div class="v15-pond-reflection"></div><div class="v15-water-light"></div><div class="v15-garden-silk left"></div><div class="v15-garden-silk right"></div><div class="v15-garden-flares"><i></i><i></i><i></i></div><div class="v15-ripple-pool"></div></div><figcaption class="v15-garden-caption" id="gardenCaption"><span class="v15-garden-kicker">សួនរាជវង្ស</span><strong>សេចក្តីស្រឡាញ់ និងសុភមង្គល</strong><span>សូមអរគុណចំពោះវត្តមានដ៏មានតម្លៃ</span><svg viewBox="0 0 120 15" aria-hidden="true"><path d="M0 7.5H48M72 7.5H120" stroke="currentColor" stroke-width=".7"/><path d="M60 1 67 7.5 60 14 53 7.5Z" fill="currentColor"/></svg></figcaption></figure><a class="scroll-cue" href="#invite">មើលធៀបអញ្ជើញ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a><div class="chapter-divider" aria-hidden="true"><i><svg class="v13-bloom divider-bloom" aria-hidden="true" viewBox="0 0 100 82"><image class="v13-petal" href="art/jasmine-rosette.webp" x="6" y="1" width="88" height="80"/></svg></i></div></section>
+<section id="invite" class="scene reveal"><article class="paper"><svg class="corner tl"><use href="#corner-art"/></svg><svg class="corner tr"><use href="#corner-art"/></svg><svg class="corner bl"><use href="#corner-art"/></svg><svg class="corner br"><use href="#corner-art"/></svg><p class="invite-kicker" lang="en">Wedding Ceremony</p><div class="family-grid"><div><b>មាតាកូនប្រុស</b><span class="family-en" lang="en">Groom’s Mother</span><span lang="en">Mrs. Tann Channa</span></div><div><b>មាតាបិតាកូនស្រី</b><span class="family-en" lang="en">Bride’s Parents</span><span lang="en">Mr. Lok Sophal<br>Mrs. Va Soklin</span></div></div><h2>សូមគោរពអញ្ជើញ</h2><p class="invite-en" lang="en">Cordially Invite You</p><div class="dedication" id="guestDedication" hidden>ជូនចំពោះ<strong id="dedicationName"></strong></div><p>យើងខ្ញុំមានកិត្តិយស សូមគោរពអញ្ជើញ ឯកឧត្តម លោកជំទាវ លោក លោកស្រី និងភ្ញៀវកិត្តិយសទាំងអស់ ចូលរួមក្នុងពិធីសិរីមង្គលអាពាហ៍ពិពាហ៍របស់យើងខ្ញុំ។</p><p class="invite-body-en" lang="en">With joy, our families request the honour of your presence on the auspicious occasion of our wedding celebration.</p><div class="names"><span data-groom>តាន់ ផារ៉ាដា</span><span class="amp" style="color:#b8893d">&amp;</span><span data-bride>ញ៉ូវ គឹមលាង</span></div><p>វត្តមានរបស់លោកអ្នក គឺជាកិត្តិយសដ៏ឧត្តុង្គឧត្តមសម្រាប់យើងខ្ញុំ។</p><p>សូមអរគុណដោយស្មោះអស់ពីដួងចិត្ត។</p></article><div class="chapter-divider" aria-hidden="true"><i><svg class="v13-bloom divider-bloom" aria-hidden="true" viewBox="0 0 100 82"><image class="v13-petal" href="art/jasmine-rosette.webp" x="6" y="1" width="88" height="80"/></svg></i></div></section>
 <section id="gallery" class="scene reveal"><div class="v14-jasmine-drift" aria-hidden="true"><i style="--j:0;--jx:3%;--jy:29%;--js:15px;--jd:-2s"><svg viewBox="0 0 40 40" aria-hidden="true"><image href="art/jasmine-rosette.webp" width="40" height="40"/></svg></i><i style="--j:1;--jx:91%;--jy:40%;--js:13px;--jd:-5s"><svg viewBox="0 0 40 40" aria-hidden="true"><image href="art/jasmine-rosette.webp" width="40" height="40"/></svg></i><i style="--j:2;--jx:6%;--jy:64%;--js:10px;--jd:-7s"><svg viewBox="0 0 40 40" aria-hidden="true"><image href="art/jasmine-rosette.webp" width="40" height="40"/></svg></i><i style="--j:3;--jx:93%;--jy:76%;--js:17px;--jd:-1s"><svg viewBox="0 0 40 40" aria-hidden="true"><image href="art/jasmine-rosette.webp" width="40" height="40"/></svg></i></div><div class="gallery-title"><svg class="orn"><use href="#crest"/></svg><h2 class="goldtext">កម្រងរូបភាពអនុស្សាវរីយ៍</h2><div class="eyebrow">Our memories</div></div><div class="gallery" id="galleryTrack" tabindex="0" role="region" aria-label="រូបភាព"></div><div class="controls"><button class="arrow" id="prev" aria-label="រូបភាពមុន">‹</button><div class="dots" id="dots"></div><button class="arrow" id="next" aria-label="រូបភាពបន្ទាប់">›</button></div><div class="story-rail" id="galleryStory" aria-hidden="true"></div><p class="gallery-count" id="galleryCount" aria-live="off">01 / 04</p><button type="button" class="button slideshow-launch" id="startSlideshow"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l12-7z"/></svg><span class="play-label">ទស្សនាកម្រងរូបភាព</span></button><p class="note" style="margin-top:6px">អូស ឬចុចលើរូបភាពដើម្បីមើល</p><div class="chapter-divider" aria-hidden="true"><i><svg class="v13-bloom divider-bloom" aria-hidden="true" viewBox="0 0 100 82"><image class="v13-petal" href="art/jasmine-rosette.webp" x="6" y="1" width="88" height="80"/></svg></i></div></section>
 <section id="program" class="scene reveal"><div class="v13-lanterns program-lanterns" aria-hidden="true"><svg class="v13-lantern left" viewBox="0 0 64 136"><use href="#v13-lantern"/></svg><svg class="v13-lantern right" viewBox="0 0 64 136"><use href="#v13-lantern"/></svg></div><img class="program-ornament" alt="" loading="lazy" decoding="async" width="720" height="166"
   src="art/program-lintel.webp">
@@ -857,13 +1426,18 @@ body.motion-off #cover #envelope .env-stage{transform:none!important;animation:n
     <div class="event" role="listitem" style="--step:3"><time class="event-time" datetime="2026-12-26T16:30:00+07:00">៤:៣០ ល្ងាច</time><b>ទទួលភ្ញៀវកិត្តិយស និងពិសាភោជនាហារពេលល្ងាច</b><p lang="en">Lov Koemseng Restaurant (Building A), Stoeng Sen City, Kampong Thom Province</p></div>
   </div>
 </section>
-</article><div class="chapter-divider" aria-hidden="true"><i><svg class="v13-bloom divider-bloom" aria-hidden="true" viewBox="0 0 100 82"><image class="v13-petal" href="art/jasmine-rosette.webp" x="6" y="1" width="88" height="80"/></svg></i></div></section><section class="scene reveal" id="venueSection"><svg class="orn" aria-hidden="true"><use href="#crest"/></svg><h2 class="goldtext">ទីតាំងប្រារព្ធពិធី</h2><div class="eyebrow">Wedding location</div><article class="paper venue-card"><div class="venue-map-frame"><iframe class="venue-map" title="ផែនទីទីតាំងប្រារព្ធពិធី" src="https://maps.google.com/maps?q=PV3V%2BC3C%20Kim%20Seng%20Wedding%20receiption%20Hall%2C%20Krong%20Stueng%20Saen&amp;output=embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><h3 id="venue" lang="en">Lov Koemseng Restaurant (Building A)</h3><p lang="en">Stoeng Sen City, Kampong Thom Province</p><p data-venue-pending>ព័ត៌មានទីតាំងលម្អិតនឹងជូនដំណឹងពេលក្រោយ</p><a class="button hidden" id="mapLink" target="_blank" rel="noopener noreferrer">ស្វែងរកទីតាំងលើផែនទី</a><button class="button outline" id="mapDisabled" data-venue-pending disabled>ផែនទីមិនទាន់បញ្ជាក់</button><button class="button outline" id="calendar" disabled>រក្សាទុកកាលបរិច្ឆេទទទួលភ្ញៀវ</button></article><div class="chapter-divider" aria-hidden="true"><i><svg class="v13-bloom divider-bloom" aria-hidden="true" viewBox="0 0 100 82"><image class="v13-petal" href="art/jasmine-rosette.webp" x="6" y="1" width="88" height="80"/></svg></i></div></section>
-<section class="scene reveal"><article class="blessing-card" id="blessingScene" aria-labelledby="blessingTitle">
+</article><div class="chapter-divider" aria-hidden="true"><i><svg class="v13-bloom divider-bloom" aria-hidden="true" viewBox="0 0 100 82"><image class="v13-petal" href="art/jasmine-rosette.webp" x="6" y="1" width="88" height="80"/></svg></i></div></section><section class="scene reveal" id="venueSection"><svg class="orn" aria-hidden="true"><use href="#crest"/></svg><h2 class="goldtext">ទីតាំងប្រារព្ធពិធី</h2><div class="eyebrow">Wedding location</div><article class="paper venue-card"><div class="venue-map-frame"><iframe class="venue-map" title="ផែនទីទីតាំងប្រារព្ធពិធី" src="https://maps.google.com/maps?q=PV3V%2BC3C%20Kim%20Seng%20Wedding%20receiption%20Hall%2C%20Krong%20Stueng%20Saen&amp;output=embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="venue-kicker">ទីកន្លែងទទួលភ្ញៀវ</p><h3 id="venue" lang="en">Lov Koemseng Restaurant (Building A)</h3><p class="venue-address" lang="km">ក្រុងស្ទឹងសែន ខេត្តកំពង់ធំ</p><p class="venue-address" lang="en">Stoeng Sen City, Kampong Thom Province</p><p class="venue-when">ថ្ងៃសៅរ៍ ២៦ ធ្នូ ២០២៦ · ៤:៣០ ល្ងាច · Sat 26 Dec · 4:30 PM</p><p data-venue-pending>ព័ត៌មានទីតាំងលម្អិតនឹងជូនដំណឹងពេលក្រោយ</p><div class="venue-actions"><a class="button hidden" id="mapLink" target="_blank" rel="noopener noreferrer">បើកទីតាំងលើផែនទី · Open Map</a><button class="button outline" id="mapDisabled" data-venue-pending disabled>ផែនទីមិនទាន់បញ្ជាក់</button><button class="button outline" id="calendar" disabled>រក្សាទុកក្នុងប្រតិទិន · Calendar</button></div></article><div class="chapter-divider" aria-hidden="true"><i><svg class="v13-bloom divider-bloom" aria-hidden="true" viewBox="0 0 100 82"><image class="v13-petal" href="art/jasmine-rosette.webp" x="6" y="1" width="88" height="80"/></svg></i></div></section>
+<section class="scene reveal"><article class="apology-card" aria-labelledby="apologyTitle">
+  <h3 id="apologyTitle">សេចក្តីអធ្យាស្រ័យ</h3>
+  <p class="invite-en" lang="en">A Humble Apology</p>
+  <p>យើងខ្ញុំសូមមេត្តាអធ្យាស្រ័យ ដែលពុំបានគោរពជូនលិខិតអញ្ជើញដោយផ្ទាល់។ សូមសង្ឃឹមថាលោកអ្នកនឹងអញ្ជើញចូលរួមក្នុងពិធីសិរីមង្គលអាពាហ៍ពិពាហ៍របស់យើងខ្ញុំ។</p>
+  <p class="invite-body-en" lang="en">Please forgive us for not delivering this invitation in person. We sincerely hope to welcome you on our wedding day.</p>
+</article><article class="blessing-card" id="blessingScene" aria-labelledby="blessingTitle">
   <figure class="blessing-photo-frame"><img src="photos/1p2a5149.webp" width="1200" height="1800" alt="រូបថតគូស្នេហ៍នៅអង្គរវត្ត" loading="lazy" decoding="async"></figure>
   <img class="blessing-flower" src="art/jasmine-rosette.webp" width="160" height="149" alt="" loading="lazy" decoding="async">
   <h3 id="blessingTitle">សូមជូនពរគូស្វាមីភរិយា</h3>
   <p>សូមឱ្យសេចក្តីស្រឡាញ់ និងសុភមង្គលនៅជាមួយគ្នាជានិច្ច។</p>
-</article><div class="footer"><svg class="orn"><use href="#crest"/></svg><h2 class="goldtext">សូមអរគុណ</h2><p>សូមអរគុណសម្រាប់វត្តមាន និងពាក្យជូនពររបស់លោកអ្នក។</p><p class="names"><span data-groom>តាន់ ផារ៉ាដា</span><span class="amp">&amp;</span><span data-bride>ញ៉ូវ គឹមលាង</span></p><button class="button outline" id="share" type="button" style="color:#fff2ca;border-color:#f4d694">ចម្លងតំណធៀបអញ្ជើញទូទៅ</button><p id="shareStatus" role="status" class="note" style="margin-top:10px"></p><input id="shareLink" class="share-link hidden" type="text" readonly aria-label="តំណធៀបអញ្ជើញទូទៅ"><div class="flower-flourish" aria-hidden="true"><svg class="bloom" viewBox="0 0 48 48"><use href="#flower-rosette"/></svg><svg class="bloom" viewBox="0 0 48 48"><use href="#flower-rosette"/></svg><svg class="bloom" viewBox="0 0 48 48"><use href="#flower-rosette"/></svg></div><button class="replay" id="replayIntro" type="button">មើលការបើកធៀបម្តងទៀត ↻</button></div></section>
+</article><div class="footer"><h2 class="goldtext">សូមអរគុណ</h2><p lang="en" class="invite-en" style="color:#f7e0b0">Thank You</p><p>សូមអរគុណសម្រាប់វត្តមាន និងពាក្យជូនពររបស់លោកអ្នក។</p><p class="names"><span data-groom>តាន់ ផារ៉ាដា</span><span class="amp">&amp;</span><span data-bride>ញ៉ូវ គឹមលាង</span></p><button class="button outline" id="share" type="button">ចម្លងតំណធៀបអញ្ជើញទូទៅ</button><p id="shareStatus" role="status" class="note" style="margin-top:10px"></p><input id="shareLink" class="share-link hidden" type="text" readonly aria-label="តំណធៀបអញ្ជើញទូទៅ"><button class="replay" id="replayIntro" type="button">មើលការបើកធៀបម្តងទៀត ↻</button></div></section>
 </div></main><nav class="nav" aria-label="ម៉ឺនុយ"><a class="active" href="#home" aria-current="location"><svg><use href="#i-home"/></svg>ទំព័រដើម</a><a href="#invite"><svg><use href="#i-invite"/></svg>ធៀប</a><a href="#gallery"><svg><use href="#i-photo"/></svg>រូបភាព</a><a href="#program"><svg><use href="#i-calendar"/></svg>កម្មវិធី</a><a href="#venueSection"><svg><use href="#i-pin"/></svg>ទីតាំង</a></nav></div>
 <dialog class="lightbox" id="lightbox" aria-label="រូបភាពពង្រីក"><button class="arrow close" id="closeGallery" aria-label="បិទ">×</button><div class="story-rail" id="lightStory" aria-hidden="true"></div><div class="photo" id="lightboxPhoto"></div><p id="lightCaption" class="light-caption"></p><div class="controls"><button class="arrow" id="lightPrev" aria-label="រូបភាពមុន">‹</button><span id="lightIndex" aria-live="polite"></span><button class="arrow" id="lightNext" aria-label="រូបភាពបន្ទាប់">›</button></div><div class="slide-track" aria-hidden="true"><span id="slideProgress"></span></div><div class="slide-toolbar"><button id="slideToggle" type="button" class="slide-toggle" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l12-7z"/></svg><span>ចាក់រូបភាព</span></button></div><p class="slide-hint">ចុចប៊ូតុង ឬអូសដើម្បីប្តូររូបភាព</p></dialog>
 <div id="butterflyResponse" class="butterfly-response" aria-hidden="true"></div><div id="touchEffects" class="touch-effects" aria-hidden="true"></div><script>
@@ -1028,8 +1602,8 @@ setInterval(()=>{
 let v14SlideDirection=1;let lightIndex=0;function showLight(i){lightIndex=(i+photos.length)%photos.length;const p=photos[lightIndex];media($('#lightboxPhoto'),p.src,p.art,p.caption,'light');$('#lightCaption').textContent=p.caption;$('#lightIndex').textContent=`${lightIndex+1} / ${photos.length}`;if(!$('#lightbox').open){$('#lightbox').showModal();document.body.classList.add('lightbox-open')}if(!reduced){$('#lightboxPhoto').firstElementChild?.animate([{opacity:0,transform:`translateX(${v14SlideDirection*2.4}%) scale(1.045)`},{opacity:1,transform:'translateX(0) scale(1)'}],{duration:520,easing:'cubic-bezier(.22,.68,.28,1)'})}}$('#closeGallery').onclick=()=>$('#lightbox').close();$('#lightPrev').onclick=()=>showLight(lightIndex-1);$('#lightNext').onclick=()=>showLight(lightIndex+1);$('#lightbox').addEventListener('click',e=>{if(e.target===$('#lightbox'))$('#lightbox').close()});$('#lightbox').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')showLight(lightIndex-1);if(e.key==='ArrowRight')showLight(lightIndex+1)});
 let swipeStart=null;$('#lightboxPhoto').addEventListener('touchstart',e=>{swipeStart={x:e.changedTouches[0].clientX,y:e.changedTouches[0].clientY}},{passive:true});$('#lightboxPhoto').addEventListener('touchend',e=>{if(!swipeStart)return;const dx=e.changedTouches[0].clientX-swipeStart.x,dy=e.changedTouches[0].clientY-swipeStart.y;swipeStart=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4)showLight(lightIndex+(dx<0?1:-1))},{passive:true});$('#lightbox').addEventListener('close',()=>{document.body.classList.remove('lightbox-open')});
 {for(let i=0;i<6;i++){const petal=document.createElement('div');petal.className='mote petal';petal.style.cssText=`--x:${i%2?86+(i%4):8+(i%3)*4}%;--dur:${12+i%5*2}s;--delay:-${i*2.7}s;--sway:${i%2?-44:42}px;--size:${8+i%4*2}px`;$('#effects').append(petal)}}
-const date=WEDDING.dateISO?new Date(WEDDING.dateISO):null;if(date&&!isNaN(+date)){$('#weddingDate').textContent=new Intl.DateTimeFormat('km-KH',{dateStyle:'full',timeZone:'Asia/Phnom_Penh'}).format(date);$('#calendar').disabled=false;function count(){let n=Math.max(0,Math.floor((date-Date.now())/1000));$('#days').textContent=Math.floor(n/86400);$('#hours').textContent=String(Math.floor(n/3600)%24).padStart(2,'0');$('#minutes').textContent=String(Math.floor(n/60)%60).padStart(2,'0');$('#seconds').textContent=String(n%60).padStart(2,'0');$('#countNote').textContent=n>0?'រាប់ថយក្រោយដល់ថ្ងៃមង្គលការ':'កាលបរិច្ឆេទមង្គលការបានមកដល់ ឬកន្លងផុតហើយ'}count();setInterval(count,1000);$('#calendar').onclick=()=>{const fmt=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');const esc=s=>s.replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/[,;]/g,m=>'\\'+m);const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Royal Khmer Wedding//Invitation//KM','BEGIN:VEVENT','UID:'+fmt(date)+'@royal-khmer-wedding','DTSTAMP:'+fmt(new Date()),'DTSTART:'+fmt(date),'SUMMARY:'+esc('Wedding: '+WEDDING.groomEnglish+' & '+WEDDING.brideEnglish),'LOCATION:'+esc(WEDDING.venue+', '+WEDDING.venueAddress),'END:VEVENT','END:VCALENDAR'].join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='wedding.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}}
-if(WEDDING.dateISO){const openingDate=new Date(WEDDING.dateISO);if(!isNaN(+openingDate)){const coverDate=document.createElement('p');coverDate.id='coverDate';coverDate.className='cover-date';coverDate.textContent=new Intl.DateTimeFormat('km-KH',{dateStyle:'full',timeZone:'Asia/Phnom_Penh'}).format(openingDate);$('.cover-names').after(coverDate)}}
+const date=WEDDING.dateISO?new Date(WEDDING.dateISO):null;if(date&&!isNaN(+date)){const khmerDate=new Intl.DateTimeFormat('km-KH',{dateStyle:'full',timeZone:'Asia/Phnom_Penh'}).format(date);if(/[\u1780-\u17FF]/.test(khmerDate))$('#weddingDate').textContent=khmerDate;$('#calendar').disabled=false;const saveDateBtn=$('#saveDate');if(saveDateBtn)saveDateBtn.disabled=false;function count(){let n=Math.max(0,Math.floor((date-Date.now())/1000));$('#days').textContent=Math.floor(n/86400);$('#hours').textContent=String(Math.floor(n/3600)%24).padStart(2,'0');$('#minutes').textContent=String(Math.floor(n/60)%60).padStart(2,'0');$('#seconds').textContent=String(n%60).padStart(2,'0');$('#countNote').textContent=n>0?'រាប់ថយក្រោយដល់ថ្ងៃមង្គលការ':'កាលបរិច្ឆេទមង្គលការបានមកដល់ ឬកន្លងផុតហើយ'}count();setInterval(count,1000);function downloadCalendar(){const fmt=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');const esc=s=>s.replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/[,;]/g,m=>'\\'+m);const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Royal Khmer Wedding//Invitation//KM','BEGIN:VEVENT','UID:'+fmt(date)+'@royal-khmer-wedding','DTSTAMP:'+fmt(new Date()),'DTSTART:'+fmt(date),'SUMMARY:'+esc('Wedding: '+WEDDING.groomEnglish+' & '+WEDDING.brideEnglish),'LOCATION:'+esc(WEDDING.venue+', '+WEDDING.venueAddress),'END:VEVENT','END:VCALENDAR'].join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='wedding.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}$('#calendar').onclick=downloadCalendar;if(saveDateBtn)saveDateBtn.onclick=downloadCalendar}
+if(WEDDING.dateISO){const openingDate=new Date(WEDDING.dateISO);if(!isNaN(+openingDate)){const coverDate=document.createElement('p');coverDate.id='coverDate';coverDate.className='cover-date';coverDate.lang='km';coverDate.textContent='ថ្ងៃសៅរ៍ ទី២៦ ខែធ្នូ ឆ្នាំ២០២៦ · ៤:៣០ ល្ងាច';const englishLine=$('.cover-english');(englishLine||$('.cover-names')).after(coverDate)}}
 if(WEDDING.mapURL){
   try{
     const map=new URL(WEDDING.mapURL);
