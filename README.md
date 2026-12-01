@@ -1,6 +1,6 @@
-# Royal Khmer Wedding — Version 16
+# Royal Khmer Wedding — Version 17
 
-**Royal Khmer Evening Blessings** is an animated, mobile-first Khmer wedding invitation with original generated artwork, personalized guest links, a gallery, a garden scene and an interactive evening blessing.
+**Royal Khmer Evening Blessings** is an animated, mobile-first Khmer wedding invitation with original generated artwork, personalized guest links, a gallery, and a ceremonial evening blessing. Version 17 strengthens the couple-name hierarchy, calms the cover and hero, and polishes the venue and closing.
 
 ## Run locally
 
