@@ -16,6 +16,7 @@ function emptyState(){return normalizeState({version:1,guests:{},settings:{...DE
 const CATEGORIES=['family','friends','colleagues','vip','other'];
 const currencies=['USD','KHR'];
 function normalizeState(state){
+  state.payment={...blankPayment(),...(state.payment||{})};
   state.tables=state.tables||{};
   state.finance=state.finance||{};
   state.budget=state.budget||{USD:0,KHR:0};
@@ -49,7 +50,43 @@ function checkTable(state,tableId,maxGuests,except=''){
 }
 function safeMoney(v){return Number.isSafeInteger(v)&&v>=0&&v<=1000000000000}
 
-function publicSettings(settings){return {announcement:settings.announcement,rsvpOpen:settings.rsvpOpen,wishOpen:settings.wishOpen,albumMode:settings.albumMode}}
+
+const MAX_PAYMENT_BYTES=1024*1024;
+const blankPayment=()=>({enabled:false,image:'',recipient:'',bank:'',currency:'',revision:null});
+function validPaymentImage(value){
+  if(typeof value!=='string'||value.length>Math.ceil(MAX_PAYMENT_BYTES/3)*4+64)throw failure(400,'Invalid payment QR image');
+  const match=/^data:image\/(png|jpeg);base64,([A-Za-z0-9+/]+={0,2})$/.exec(value);
+  if(!match||match[2].length%4!==0)throw failure(400,'Invalid payment QR image');
+  const bytes=Buffer.from(match[2],'base64');
+  if(bytes.length>MAX_PAYMENT_BYTES||bytes.toString('base64')!==match[2])throw failure(400,'Invalid payment QR image');
+  let width=0,height=0;
+  if(match[1]==='png'){
+    if(bytes.length<45||!bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]))||bytes.readUInt32BE(8)!==13||bytes.toString('ascii',12,16)!=='IHDR'||bytes.toString('ascii',bytes.length-8,bytes.length-4)!=='IEND')throw failure(400,'Invalid payment QR image');
+    width=bytes.readUInt32BE(16);height=bytes.readUInt32BE(20);
+  }else{
+    if(bytes.length<12||bytes[0]!==255||bytes[1]!==216||bytes[bytes.length-2]!==255||bytes[bytes.length-1]!==217)throw failure(400,'Invalid payment QR image');
+    let p=2;
+    while(p+4<=bytes.length){
+      if(bytes[p++]!==255)break;
+      while(p<bytes.length&&bytes[p]===255)p++;
+      const marker=bytes[p++];
+      if(marker===0xda||marker===0xd9||p+2>bytes.length)break;
+      if(marker===0x01||(marker>=0xd0&&marker<=0xd7))continue;
+      const len=bytes.readUInt16BE(p);if(len<2||p+len>bytes.length)break;
+      if([0xc0,0xc1,0xc2,0xc3,0xc5,0xc6,0xc7,0xc9,0xca,0xcb,0xcd,0xce,0xcf].includes(marker)&&len>=8){
+        height=bytes.readUInt16BE(p+3);width=bytes.readUInt16BE(p+5);break;
+      }
+      p+=len;
+    }
+  }
+  if(width<64||height<64||width>4096||height>4096)throw failure(400,'Invalid payment QR image');
+  return {bytes,mime:'image/'+match[1]};
+}
+function publishedPayment(p){
+  return p?.enabled&&p.image&&p.revision?{enabled:true,recipient:p.recipient,bank:p.bank,currency:p.currency,revision:p.revision}:{enabled:false};
+}
+
+function publicSettings(settings,payment){return {announcement:settings.announcement,rsvpOpen:settings.rsvpOpen,wishOpen:settings.wishOpen,albumMode:settings.albumMode,payment:publishedPayment(payment)}}
 function publicGuest(r){return {name:r.name,maxGuests:r.maxGuests,rsvp:r.rsvp,count:r.count,wish:r.wish||''}}
 function createHandler({loadBlob,makeQR,env=process.env}={}){
   loadBlob=loadBlob||(()=>import('@vercel/blob'));
@@ -87,17 +124,47 @@ function createHandler({loadBlob,makeQR,env=process.env}={}){
     if(origin&&origin!=='https://'+req.headers.host)return res.status(403).json({error:'Origin not allowed'});
     if(!env.BLOB_READ_WRITE_TOKEN||(env.WEDDING_ADMIN_KEY||'').length<32)return res.status(503).json({error:'Online wedding service is not configured'});
     let b=req.method==='GET'?{action:'settings'}:req.body;
-    if(typeof b==='string'){if(b.length>65536)return res.status(413).json({error:'Request too large'});try{b=JSON.parse(b)}catch{return res.status(400).json({error:'Invalid request'})}}
-    if(!b||typeof b!=='object'||Array.isArray(b)||JSON.stringify(b).length>65536)return res.status(400).json({error:'Invalid request'});
+    if(req.method==='GET'){
+      const revision=new URL(req.url||'/api/wedding','https://royal-khmer-wedding.vercel.app').searchParams.get('paymentQR');
+      if(revision!==null)b={action:'paymentImage',revision};
+    }
+    if(typeof b==='string'){if(b.length>1500000)return res.status(413).json({error:'Request too large'});try{b=JSON.parse(b)}catch{return res.status(400).json({error:'Invalid request'})}}
+    if(!b||typeof b!=='object'||Array.isArray(b)||JSON.stringify(b).length>(b.action==='adminPayment'?1500000:65536))return res.status(400).json({error:'Invalid request'});
     const action=b.action;
-    const admin=['adminList','adminCreate','adminDelete','adminSettings','adminQR','adminImport','adminEdit','adminTable','adminCheckIn','adminWishMeta','adminFinance','adminBudget'].includes(action);
+    const admin=['adminList','adminCreate','adminDelete','adminSettings','adminQR','adminImport','adminEdit','adminTable','adminCheckIn','adminWishMeta','adminFinance','adminBudget','adminPayment'].includes(action);
     if(admin&&!sameSecret((req.headers.authorization||'').replace(/^Bearer /,''),env.WEDDING_ADMIN_KEY))return res.status(401).json({error:'Admin authentication required'});
-    if(!admin&&!['settings','guest','rsvp','wish'].includes(action))return res.status(400).json({error:'Invalid action'});
+    if(!admin&&!['settings','guest','rsvp','wish','paymentImage'].includes(action))return res.status(400).json({error:'Invalid action'});
     if(['guest','rsvp','wish','adminDelete','adminQR','adminEdit','adminCheckIn','adminWishMeta'].includes(action)&&!validToken(b.token))return res.status(400).json({error:'Invalid invitation'});
     try{
       const blob=await loadBlob();
-      if(action==='settings'){const {state}=await readState(blob);return res.status(200).json({settings:publicSettings(state.settings)})}
-      if(action==='adminList'){const {state}=await readState(blob);return res.status(200).json({guests:Object.entries(state.guests).map(([token,r])=>adminRecord(token,r)),settings:publicSettings(state.settings),tables:Object.entries(state.tables).map(([id,r])=>({id,...r})),finance:Object.entries(state.finance).map(([id,r])=>({id,...r})),budget:state.budget})}
+      if(action==='settings'){const {state}=await readState(blob);return res.status(200).json({settings:publicSettings(state.settings,state.payment)})}
+      if(action==='adminList'){const {state}=await readState(blob);return res.status(200).json({guests:Object.entries(state.guests).map(([token,r])=>adminRecord(token,r)),settings:publicSettings(state.settings,state.payment),tables:Object.entries(state.tables).map(([id,r])=>({id,...r})),finance:Object.entries(state.finance).map(([id,r])=>({id,...r})),budget:state.budget,payment:state.payment})}
+
+      if(action==='paymentImage'){
+        if(req.method!=='GET'||!validId(b.revision))throw failure(404,'Payment QR not available');
+        const {state}=await readState(blob),p=state.payment;
+        if(!p.enabled||!p.image||p.revision!==b.revision)throw failure(404,'Payment QR not available');
+        const {bytes,mime}=validPaymentImage(p.image);
+        res.setHeader('Content-Type',mime);
+        res.setHeader('Content-Disposition','inline; filename="wedding-gift-qr.'+(mime==='image/png'?'png':'jpg')+'"');
+        res.setHeader('Content-Security-Policy',"default-src 'none'; sandbox");
+        return res.status(200).send(bytes);
+      }
+      if(action==='adminPayment'){
+        if(!(b.expectedRevision===null||validId(b.expectedRevision)))throw failure(400,'Invalid payment settings');
+        if(b.remove!==true&&(typeof b.enabled!=='boolean'||typeof b.recipient!=='string'||typeof b.bank!=='string'||!['','USD','KHR','both'].includes(b.currency)))throw failure(400,'Invalid payment settings');
+        if(b.image!==undefined)validPaymentImage(b.image);
+        const revision=crypto.randomBytes(12).toString('hex');
+        const payment=await changeState(blob,state=>{
+          const current=state.payment;
+          if(current.revision!==b.expectedRevision)throw failure(409,'Payment QR changed; refresh first');
+          if(b.remove===true){state.payment={...blankPayment(),revision};return state.payment}
+          const next={enabled:b.enabled,image:b.image===undefined?current.image:b.image,recipient:clean(b.recipient,100),bank:clean(b.bank,80),currency:b.currency,revision};
+          if(next.enabled&&(!next.image||!next.recipient||b.confirmed!==true))throw failure(400,'Confirm the payment recipient and QR before publishing');
+          state.payment=next;return next;
+        });
+        return res.status(200).json({payment});
+      }
       if(action==='adminQR'){
         const {state}=await readState(blob);
         if(!state.guests[b.token])throw failure(404,'Invitation not found');
@@ -195,13 +262,13 @@ function createHandler({loadBlob,makeQR,env=process.env}={}){
       if(action==='adminSettings'){
         if(typeof b.announcement!=='string'||typeof b.rsvpOpen!=='boolean'||typeof b.wishOpen!=='boolean'||!['auto','on','off'].includes(b.albumMode))throw failure(400,'Invalid settings');
         const settings={announcement:clean(b.announcement,400),rsvpOpen:b.rsvpOpen,wishOpen:b.wishOpen,albumMode:b.albumMode};
-        await changeState(blob,state=>{state.settings=settings});
-        return res.status(200).json({settings});
+        const saved=await changeState(blob,state=>{state.settings=settings;return publicSettings(settings,state.payment)});
+        return res.status(200).json({settings:saved});
       }
       if(action==='guest'){
         const {state}=await readState(blob),record=state.guests[b.token];
         if(!record)throw failure(404,'Invitation not found');
-        return res.status(200).json({guest:publicGuest(record),settings:publicSettings(state.settings)});
+        return res.status(200).json({guest:publicGuest(record),settings:publicSettings(state.settings,state.payment)});
       }
       let value,count=0;
       if(action==='rsvp'){

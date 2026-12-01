@@ -10,9 +10,9 @@ function harness(){
     put:async(_path,value,opts)=>{assert.equal(opts.access,'private');if(state!==null&&opts.ifMatch!==String(rev)){const e=Error('conflict');e.name='BlobPreconditionFailedError';throw e}state=value;rev++}
   };
   const handler=createHandler({loadBlob:async()=>blob,makeQR:async url=>'data:image/png;base64,'+Buffer.from(url).toString('base64'),env});
-  return async(action,fields={},auth=false,method='POST')=>{
-    const req={method,headers:{host:'royal-khmer-wedding.vercel.app',...(auth?{authorization:'Bearer '+env.WEDDING_ADMIN_KEY}:{})},body:{action,...fields}};
-    const res={code:200,headers:{},setHeader(k,v){this.headers[k]=v},status(code){this.code=code;return this},json(data){this.data=data;return this}};
+  return async(action,fields={},auth=false,method='POST',url='/api/wedding')=>{
+    const req={method,url,headers:{host:'royal-khmer-wedding.vercel.app',...(auth?{authorization:'Bearer '+env.WEDDING_ADMIN_KEY}:{})},body:{action,...fields}};
+    const res={code:200,headers:{},setHeader(k,v){this.headers[k]=v},status(code){this.code=code;return this},json(data){this.data=data;return this},send(data){this.data=data;return this}};
     await handler(req,res);return res;
   };
 }
@@ -76,4 +76,29 @@ test('wish metadata is reset on new wishes; finance is admin only',async()=>{
  assert.equal((await api('adminBudget',{USD:20000,KHR:100000},true)).code,200);
  assert.equal((await api('adminList',{},true)).data.finance.length,1);
  assert.equal((await api('settings',{},false,'GET')).data.finance,undefined);
+});
+
+test('payment QR is admin-managed, hidden until confirmed and revision protected',async()=>{
+ const api=harness(),image=await require('qrcode').toDataURL('TEST ONLY - not a payment code',{width:240,margin:4});
+ const initial=(await api('settings',{},false,'GET')).data.settings.payment;
+ assert.deepEqual(initial,{enabled:false});
+ const payload={expectedRevision:null,enabled:false,image,recipient:'Test recipient',bank:'Test bank',currency:'USD'};
+ assert.equal((await api('adminPayment',payload)).code,401);
+ assert.equal((await api('adminPayment',{...payload,image:'data:image/svg+xml;base64,AAAA'},true)).code,400);
+ const draft=(await api('adminPayment',payload,true)).data.payment;
+ assert.ok(draft.revision);assert.equal(draft.enabled,false);
+ assert.deepEqual((await api('settings',{},false,'GET')).data.settings.payment,{enabled:false});
+ assert.equal((await api('settings',{},false,'GET','/api/wedding?paymentQR='+draft.revision)).code,404);
+ assert.equal((await api('adminPayment',{...payload,expectedRevision:draft.revision,enabled:true},true)).code,400);
+ const live=(await api('adminPayment',{...payload,expectedRevision:draft.revision,enabled:true,confirmed:true},true)).data.payment;
+ const pub=(await api('settings',{},false,'GET')).data.settings.payment;
+ assert.equal(pub.recipient,'Test recipient');assert.equal(pub.revision,live.revision);assert.equal(pub.image,undefined);
+ const response=await api('settings',{},false,'GET','/api/wedding?paymentQR='+live.revision);
+ assert.equal(response.code,200);assert.equal(response.headers['Content-Type'],'image/png');assert.equal(response.data.toString('base64'),image.split(',')[1]);
+ assert.equal((await api('adminPayment',{...payload,expectedRevision:draft.revision},true)).code,409);
+ const hidden=(await api('adminPayment',{expectedRevision:live.revision,enabled:false,recipient:'Test recipient',bank:'Test bank',currency:'USD'},true)).data.payment;
+ assert.equal(hidden.image,image);
+ assert.equal((await api('settings',{},false,'GET','/api/wedding?paymentQR='+live.revision)).code,404);
+ const removed=(await api('adminPayment',{expectedRevision:hidden.revision,remove:true},true)).data.payment;
+ assert.equal(removed.image,'');assert.equal(removed.enabled,false);
 });
