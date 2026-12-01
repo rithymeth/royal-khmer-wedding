@@ -1967,6 +1967,8 @@ body.motion-off #effects,body.page-paused #effects{display:none!important}
 @media(max-width:480px){#paymentGiftCard{padding:18px 12px}.payment-qr-frame{padding:10px}}
 </style><style>
 #myTableCard[hidden],#personalPhotosCard[hidden]{display:none!important}#myTableCard,#personalPhotosCard{text-align:center;background:linear-gradient(145deg,#fffdf6,#f7ecdf);border:1px solid #d9b778}.my-table-name{display:block;font-size:clamp(24px,7vw,36px);color:#641b32;line-height:1.8;margin:10px auto;overflow-wrap:anywhere}.personal-photo-note{font-size:12px;line-height:1.9;margin:10px auto;color:#765a49}.personal-photo-list{display:grid;gap:13px;margin-top:15px}.personal-photo-item{min-width:0;padding:10px;border:1px solid #dfc4a4;background:#fffdf8;border-radius:12px}.personal-photo-item img{display:block;width:100%;height:auto;max-height:600px;object-fit:contain;margin:0 auto;border-radius:7px;filter:none!important;transform:none!important}.personal-photo-item p{font-size:12px;line-height:1.8;margin:7px auto;white-space:pre-wrap;overflow-wrap:anywhere}.personal-photo-item .button{min-height:44px;margin:7px auto;color:#641b32;font-size:12px}.personal-photo-item [hidden]{display:none!important}.payment-gift-list{display:grid;gap:17px}.payment-option{padding:10px 0;border-bottom:1px solid #dfc5a1}.payment-option:last-child{border:0}.payment-option .payment-qr-frame img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;border:0;border-radius:0;filter:none!important;transform:none!important;opacity:1!important}.payment-option[hidden]{display:none!important}
+</style><style>
+#guestReceiptCard[hidden],#guestReceiptForm[hidden]{display:none!important}#guestReceiptCard select{width:100%;min-height:44px;border:1px solid #d9b8b7;border-radius:9px;padding:10px;color:#541329;background:white;font-size:16px}#guestReceiptCard input[type=file]{font-size:13px;max-width:100%}#guestReceiptCard .receipt-consent{display:flex;gap:9px;align-items:flex-start;font-size:11px;line-height:1.9;margin:13px 0}#guestReceiptCard .receipt-consent input{width:19px;height:19px;min-height:19px;flex:none;margin:3px 0 0;padding:0;accent-color:#641b32}#guestReceiptCard .receipt-consent span{flex:1;min-width:0}.guest-receipt-record{margin-top:10px;padding:12px;background:#fffdf8;border:1px solid #e1c7ab;border-radius:10px;overflow-wrap:anywhere}.guest-receipt-record strong{display:block;color:#641b32;font-size:14px}.guest-receipt-record p{margin:3px 0;font-size:12px;color:#745a49}
 </style></head>
 <body>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden"><defs>
@@ -2072,7 +2074,7 @@ body.motion-off #effects,body.page-paused #effects{display:none!important}
 <p class="payment-intro">សម្រាប់ភ្ញៀវកិត្តិយសដែលមានបំណងចងដៃតាមអនឡាញ សូមស្កេនកូដ QR ខាងក្រោមដោយកម្មវិធីធនាគារ។</p>
 <div id="paymentGiftList" class="payment-gift-list"></div>
 <p class="payment-safety">ការចងដៃគឺតាមស្ម័គ្រចិត្ត។ សូមផ្ទៀងផ្ទាត់ឈ្មោះអ្នកទទួលក្នុងកម្មវិធីធនាគារមុនផ្ទេរប្រាក់។<span lang="en">Optional gift. Verify the recipient in your banking app before transferring. Save the QR to scan from your phone's gallery if supported.</span></p>
-</article><div class="footer"><svg class="royal-flourish heading-flourish" viewBox="0 0 300 48" aria-hidden="true" focusable="false"><use href="#royal-lotus-flourish"/></svg><h2 class="goldtext">សូមអរគុណ</h2><p lang="en" class="invite-en" style="color:#f7e0b0">Thank You</p><p>សូមអរគុណសម្រាប់វត្តមាន និងពាក្យជូនពររបស់លោកអ្នក។</p><p class="names"><span data-groom>តាន់ ផារ៉ាដា</span><span class="amp">&amp;</span><span data-bride>ញ៉ូវ គឹមលាង</span></p><button class="button outline" id="share" type="button">ចម្លងតំណធៀបអញ្ជើញទូទៅ</button><p id="shareStatus" role="status" class="note" style="margin-top:10px"></p><input id="shareLink" class="share-link hidden" type="text" readonly aria-label="តំណធៀបអញ្ជើញទូទៅ"><button class="replay" id="replayIntro" type="button">មើលការបើកធៀបម្តងទៀត ↻</button></div></section>
+</article><article class="wish-card receipt-card" id="guestReceiptCard" hidden><h3>បង្កាន់ដៃចំណងដៃ</h3><p class="wish-subtitle" lang="en">Gift receipt · Optional</p><p class="payment-safety">ប្រសិនបើលោកអ្នកបានផ្ទេរប្រាក់រួច អាចផ្ញើបង្កាន់ដៃជូនអ្នករៀបចំកម្មវិធីដោយឯកជន។ <span lang="en">If you have already transferred a gift, you may send a receipt privately. This is optional and not a payment request.</span></p><form id="guestReceiptForm" hidden><label for="giftReceiptCurrency">រូបិយប័ណ្ណ · Currency</label><select id="giftReceiptCurrency"><option value="USD">USD</option><option value="KHR">KHR</option></select><label for="giftReceiptAmount">ចំនួនទឹកប្រាក់ · Amount sent</label><input id="giftReceiptAmount" type="number" min=".01" max="10000000000" step=".01" inputmode="decimal" required><label for="giftReceiptFile">រូបភាពបង្កាន់ដៃ · Receipt image</label><input type="file" id="giftReceiptFile" accept="image/png,image/jpeg,.jpg,.jpeg,.png" required><p class="payment-safety">PNG/JPG អតិបរមា ១ MB។ សូមលាក់ព័ត៌មានឯកជនដែលមិនពាក់ព័ន្ធ។ <span lang="en">PNG/JPG, up to 1 MB. Hide unrelated sensitive information. Never include passwords, PINs or one-time codes.</span></p><label class="receipt-consent"><input id="giftReceiptConsent" type="checkbox" required><span>យល់ព្រមផ្ញើបង្កាន់ដៃនេះដោយឯកជនទៅអ្នករៀបចំកម្មវិធី · I agree to share this receipt privately with the organizer.</span></label><div class="wish-actions"><button class="button" id="giftReceiptSubmit" type="submit">ផ្ញើបង្កាន់ដៃ · Submit receipt</button></div></form><p id="guestReceiptStatus" class="wish-status" role="status"></p><div id="guestReceiptHistory"></div></article><div class="footer"><svg class="royal-flourish heading-flourish" viewBox="0 0 300 48" aria-hidden="true" focusable="false"><use href="#royal-lotus-flourish"/></svg><h2 class="goldtext">សូមអរគុណ</h2><p lang="en" class="invite-en" style="color:#f7e0b0">Thank You</p><p>សូមអរគុណសម្រាប់វត្តមាន និងពាក្យជូនពររបស់លោកអ្នក។</p><p class="names"><span data-groom>តាន់ ផារ៉ាដា</span><span class="amp">&amp;</span><span data-bride>ញ៉ូវ គឹមលាង</span></p><button class="button outline" id="share" type="button">ចម្លងតំណធៀបអញ្ជើញទូទៅ</button><p id="shareStatus" role="status" class="note" style="margin-top:10px"></p><input id="shareLink" class="share-link hidden" type="text" readonly aria-label="តំណធៀបអញ្ជើញទូទៅ"><button class="replay" id="replayIntro" type="button">មើលការបើកធៀបម្តងទៀត ↻</button></div></section>
 </div></main><nav class="nav" aria-label="ម៉ឺនុយ"><a class="active" href="#home" aria-current="location"><svg><use href="#i-home"/></svg><span class="nav-km">ទំព័រដើម</span><span class="nav-en" lang="en">Home</span></a><a href="#invite"><svg><use href="#i-invite"/></svg><span class="nav-km">ធៀប</span><span class="nav-en" lang="en">Invite</span></a><a href="#gallery"><svg><use href="#i-photo"/></svg><span class="nav-km">រូបភាព</span><span class="nav-en" lang="en">Gallery</span></a><a href="#program"><svg><use href="#i-calendar"/></svg><span class="nav-km">កម្មវិធី</span><span class="nav-en" lang="en">Programme</span></a><a href="#venueSection"><svg><use href="#i-pin"/></svg><span class="nav-km">ទីតាំង</span><span class="nav-en" lang="en">Venue</span></a></nav></div>
 <dialog class="lightbox" id="lightbox" aria-label="រូបភាពពង្រីក" aria-describedby="lightboxHint"><div class="story-rail" id="lightStory" aria-hidden="true"></div><div class="photo" id="lightboxPhoto"></div><p id="lightCaption" class="light-caption"></p><div class="controls"><button class="arrow" id="lightPrev" aria-label="រូបភាពមុន">‹</button><span id="lightIndex" aria-live="polite"></span><button class="arrow" id="lightNext" aria-label="រូបភាពបន្ទាប់">›</button></div><div class="slide-track" aria-hidden="true"><span id="slideProgress"></span></div><div class="slide-toolbar"><button id="slideToggle" type="button" class="slide-toggle" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l12-7z"/></svg><span>ចាក់រូបភាព</span></button></div><a class="button outline photo-download" id="downloadPhoto" download>រក្សាទុករូបភាព · Save photo</a><p class="slide-hint" id="lightboxHint">ចុចប៊ូតុង ឬអូសដើម្បីប្តូររូបភាព<br>ចុចខាងក្រៅ ឬអូសចុះក្រោមដើម្បីបិទ</p></dialog>
 <div id="butterflyResponse" class="butterfly-response" aria-hidden="true"></div><div id="touchEffects" class="touch-effects" aria-hidden="true"></div><script>
@@ -2580,9 +2582,62 @@ function v15Clear(){if(reduced||document.hidden)v15Pool.replaceChildren()};$$('[
       }
     }catch{clearGuestPhotos()}
   }
+
+  let guestReceipts=[],guestReceiptBusy=false,guestReceiptRead=0,guestReceiptAttempt=null;
+  const guestReceiptLabels={uploading:'ការផ្ញើមិនទាន់បានបញ្ចប់ · Incomplete',pending:'រង់ចាំផ្ទៀងផ្ទាត់ · Pending review',approved:'បានផ្ទៀងផ្ទាត់ · Verified',rejected:'មិនបានអនុម័ត · Rejected',reversed:'បានដកការអនុម័ត · Reversed'};
+  function renderGuestReceipts(){
+    const enabled=!!managedInvitation&&weddingSettings.receiptsOpen===true;
+    $('#guestReceiptCard').hidden=!managedInvitation||(!enabled&&!guestReceipts.length);
+    $('#guestReceiptForm').hidden=!enabled;$('#giftReceiptSubmit').disabled=guestReceiptBusy||!enabled;
+    const list=$('#guestReceiptHistory');list.replaceChildren();
+    for(const r of guestReceipts){
+      const card=document.createElement('div');card.className='guest-receipt-record';
+      const value=document.createElement('strong');value.textContent=new Intl.NumberFormat('en-US',{style:'currency',currency:r.currency,minimumFractionDigits:r.currency==='USD'?2:0,maximumFractionDigits:r.currency==='USD'?2:0}).format(r.currency==='USD'?r.amount/100:r.amount);
+      const status=document.createElement('p');status.textContent=guestReceiptLabels[r.status]||guestReceiptLabels.pending;
+      card.append(value,status);list.append(card);
+    }
+  }
+  async function refreshGuestReceipts(){
+    if(!managedInvitation)return;const run=++guestReceiptRead;
+    try{const data=await weddingAPI('guestReceiptList');if(run!==guestReceiptRead)return;guestReceipts=Array.isArray(data.receipts)?data.receipts:[];weddingSettings.receiptsOpen=data.receiptsOpen===true;renderGuestReceipts()}
+    catch{if(run===guestReceiptRead){guestReceipts=[];weddingSettings.receiptsOpen=false;renderGuestReceipts()}}
+  }
+  $('#giftReceiptCurrency').onchange=()=>{
+    const usd=$('#giftReceiptCurrency').value==='USD';$('#giftReceiptAmount').min=usd?'.01':'1';$('#giftReceiptAmount').step=usd?'.01':'1';$('#giftReceiptAmount').max=usd?'10000000000':'1000000000000';guestReceiptAttempt=null;
+  };
+  $('#giftReceiptAmount').oninput=()=>{guestReceiptAttempt=null};
+  $('#giftReceiptFile').onchange=()=>{guestReceiptAttempt=null};
+  function receiptImage(file){
+    if(!file||!['image/png','image/jpeg'].includes(file.type)||file.size>1024*1024)return Promise.reject(Error('Invalid receipt image'));
+    return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=()=>reject(Error('Unable to read image'));reader.onload=()=>{const img=new Image();img.onerror=()=>reject(Error('Invalid receipt image'));img.onload=()=>img.naturalWidth>=64&&img.naturalHeight>=64&&img.naturalWidth<=4096&&img.naturalHeight<=4096?resolve(reader.result):reject(Error('Invalid receipt image'));img.src=reader.result};reader.readAsDataURL(file)});
+  }
+  $('#guestReceiptForm').onsubmit=async e=>{
+    e.preventDefault();if(!managedInvitation||!weddingSettings.receiptsOpen||guestReceiptBusy)return;
+    const currency=$('#giftReceiptCurrency').value,raw=$('#giftReceiptAmount').value.trim(),pattern=currency==='USD'?/^\d+(?:\.\d{1,2})?$/:/^\d+$/;
+    const status=$('#guestReceiptStatus');if(!pattern.test(raw)){status.textContent='សូមបញ្ចូលចំនួនត្រឹមត្រូវ · Enter a valid amount';return}
+    const [whole,frac='']=raw.split('.'),amount=currency==='USD'?Number(whole)*100+Number(frac.padEnd(2,'0')):Number(whole);
+    if(!Number.isSafeInteger(amount)||amount<1||amount>1000000000000||!$('#giftReceiptConsent').checked)return;
+    guestReceiptBusy=true;renderGuestReceipts();status.textContent='កំពុងផ្ញើ · Submitting…';
+    for(const id of ['giftReceiptCurrency','giftReceiptAmount','giftReceiptFile','giftReceiptConsent'])$( '#'+id).disabled=true;
+    try{
+      const image=await receiptImage($('#giftReceiptFile').files?.[0]);
+      // Keep the ID after uncertain network failures so a retry does not create another submission.
+      if(!guestReceiptAttempt)guestReceiptAttempt=Array.from(crypto.getRandomValues(new Uint8Array(12)),v=>v.toString(16).padStart(2,'0')).join('');
+      const result=await weddingAPI('guestReceiptAdd',{id:guestReceiptAttempt,currency,amount,image,confirmed:true});
+      if(!result.receipt)throw Error('Submission unavailable');
+      guestReceipts=[result.receipt,...guestReceipts.filter(r=>r.id!==result.receipt.id)];
+      $('#guestReceiptForm').reset();guestReceiptAttempt=null;$('#giftReceiptCurrency').onchange();status.textContent='បានផ្ញើបង្កាន់ដៃ · Receipt submitted for review';
+      await refreshGuestReceipts();
+    }catch(error){
+      const messages={'Receipt already submitted':'បង្កាន់ដៃនេះបានផ្ញើរួចហើយ · Receipt already submitted','Receipt limit reached':'បានដល់កំណត់ · Receipt limit reached','Receipt submissions are closed':'បានបិទការផ្ញើ · Receipt submissions closed','Invalid payment QR image':'រូបភាពមិនត្រឹមត្រូវ · Invalid receipt image','Invalid receipt image':'រូបភាពមិនត្រឹមត្រូវ · Invalid receipt image'};
+      status.textContent=messages[error.message]||'មិនអាចបញ្ជាក់ការផ្ញើបានទេ · Submission not confirmed. Check the list before retrying.';
+    }finally{guestReceiptBusy=false;for(const id of ['giftReceiptCurrency','giftReceiptAmount','giftReceiptFile','giftReceiptConsent'])$('#'+id).disabled=false;renderGuestReceipts()}
+  };
+
   function applyPublicSettings(settings){
     weddingSettings={...weddingSettings,...settings};
     renderPaymentGift(weddingSettings.payment,weddingSettings.payments);
+    renderGuestReceipts();
     const note=$('#publicAnnouncement'),album=$('#memoryAlbumLink');
     note.textContent=weddingSettings.announcement||'';note.hidden=!note.textContent;
     const afterWedding=Date.now()>=Date.parse('2026-12-27T00:00:00+07:00');
@@ -2597,7 +2652,7 @@ function v15Clear(){if(reduced||document.hidden)v15Pool.replaceChildren()};$$('[
   applyPublicSettings(weddingSettings);
   function refreshPublicSettings(){return fetch('/api/wedding',{cache:'no-store',credentials:'same-origin'}).then(r=>r.ok?r.json():null).then(data=>{if(data?.settings)applyPublicSettings(data.settings)}).catch(()=>{})}
   refreshPublicSettings();
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshPublicSettings();if(managedInvitation){weddingAPI('guest').then(({guest})=>{showGuestTable(guest);refreshGuestPhotoList()}).catch(()=>{showGuestTable(null);clearGuestPhotos()})}}});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshPublicSettings();if(managedInvitation){weddingAPI('guest').then(({guest})=>{managedInvitation=guest;showGuestTable(guest);refreshGuestPhotoList();refreshGuestReceipts()}).catch(()=>{managedInvitation=null;showGuestTable(null);clearGuestPhotos();guestReceiptRead++;guestReceipts=[];renderGuestReceipts();$('#rsvpForm').hidden=true;$('#sendWish').hidden=true})}}});
   async function weddingAPI(action,fields={}){
     const response=await fetch('/api/wedding',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',cache:'no-store',body:JSON.stringify({action,token:invitationToken,...fields})});
     const result=await response.json().catch(()=>({}));
@@ -2613,7 +2668,7 @@ function v15Clear(){if(reduced||document.hidden)v15Pool.replaceChildren()};$$('[
   if(/^[a-f0-9]{48}$/.test(invitationToken)){
     $('#rsvpNotice').textContent='កំពុងផ្ទៀងផ្ទាត់ · Checking invitation…';
     weddingAPI('guest').then(({guest:record,settings})=>{
-      managedInvitation=record;setGuest(record.name);showGuestTable(record);refreshGuestPhotoList();
+      managedInvitation=record;setGuest(record.name);showGuestTable(record);refreshGuestPhotoList();refreshGuestReceipts();
       if(!wishName.value.trim())wishName.value=record.name;
       if(record.wish&&!wishMessage.value.trim())wishMessage.value=record.wish;
       $('#rsvpCount').max=record.maxGuests;

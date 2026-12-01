@@ -139,3 +139,38 @@ test('separate currency QR codes retain primary payment and table information is
  const guest=(await api('guest',{token:a.token})).data.guest;
  assert.equal(guest.tableName,'Table 8');assert.equal(guest.tableId,undefined);
 });
+
+test('private receipt review creates exactly one gift, prevents duplicate reference and supports reversal',async()=>{
+ const api=harness(),a=(await api('adminCreate',{name:'Receipt A',maxGuests:1},true)).data.guest,b=(await api('adminCreate',{name:'Receipt B',maxGuests:1},true)).data.guest;
+ const image=await require('qrcode').toDataURL('TEST receipt only',{width:240}),image2=await require('qrcode').toDataURL('OTHER test receipt only',{width:240});
+ const id='c'.repeat(24),id2='d'.repeat(24),payload={id,token:a.token,image,currency:'USD',amount:2500,confirmed:true};
+ assert.equal((await api('settings',{},false,'GET')).data.settings.receiptsOpen,false);
+ assert.equal((await api('guestReceiptAdd',payload)).code,403);
+ assert.equal((await api('adminReceiptSettings',{enabled:true})).code,401);
+ assert.equal((await api('adminReceiptSettings',{enabled:true},true)).code,200);
+ assert.equal((await api('guestReceiptAdd',payload)).code,201);
+ assert.equal((await api('guestReceiptAdd',payload)).code,200);
+ assert.equal((await api('guestReceiptAdd',{...payload,token:b.token,id:id2})).code,409);
+ assert.equal((await api('guestReceiptList',{token:b.token})).data.receipts.length,0);
+ assert.equal((await api('adminReceiptImage',{id})).code,401);
+ assert.equal((await api('adminReceiptImage',{id},true)).data.image,image);
+ assert.equal((await api('adminList',{},true)).data.finance.length,0);
+ assert.equal((await api('adminReceiptReview',{id,decision:'approve',reference:'BANK-001',confirmed:true})).code,401);
+ assert.equal((await api('adminReceiptReview',{id,decision:'approve',reference:'BANK-001',confirmed:false},true)).code,400);
+ const result=await api('adminReceiptReview',{id,decision:'approve',reference:'bank-001',confirmed:true},true);
+ assert.equal(result.code,200);assert.equal(result.data.entry.amount,2500);
+ assert.equal((await api('adminReceiptReview',{id,decision:'approve',reference:'BANK-001',confirmed:true},true)).code,200);
+ assert.equal((await api('adminList',{},true)).data.finance.length,1);
+ assert.equal((await api('guestReceiptList',{token:a.token})).data.receipts[0].reference,undefined);
+ assert.equal((await api('guestReceiptAdd',{...payload,token:b.token,id:id2,image:image2})).code,201);
+ assert.equal((await api('adminReceiptReview',{id:id2,decision:'approve',reference:'BANK-001',confirmed:true},true)).code,409);
+ assert.equal((await api('adminFinance',{id,remove:true},true)).code,409);
+ assert.equal((await api('adminReceiptReverse',{id,note:'Correction',confirmed:true},true)).code,200);
+ assert.equal((await api('adminList',{},true)).data.finance.length,0);
+ assert.equal((await api('adminReceiptReview',{id:id2,decision:'approve',reference:'BANK-001',confirmed:true},true)).code,409);
+ assert.equal((await api('adminReceiptReview',{id:id2,decision:'reject',note:'Duplicate transfer',confirmed:true},true)).code,200);
+ await api('adminDelete',{token:a.token},true);
+ assert.equal((await api('guestReceiptList',{token:a.token})).code,404);
+ assert.equal((await api('adminReceiptList',{},true)).data.receipts.length,2);
+ assert.equal((await api('settings',{},false,'GET')).data.settings.receipts,undefined);
+});

@@ -1,6 +1,6 @@
 {
   "name": "royal-khmer-wedding",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "private": true,
   "dependencies": {
     "@vercel/blob": "2.9.0",

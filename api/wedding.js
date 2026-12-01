@@ -18,6 +18,8 @@ const currencies=['USD','KHR'];
 function normalizeState(state){
   state.payment={...blankPayment(),...(state.payment||{})};
   state.guestPhotos=state.guestPhotos||{};
+  state.receipts=state.receipts||{};
+  state.receiptsOpen=state.receiptsOpen===true;
   state.extraPayments=state.extraPayments||{};
   state.paymentHistory=Array.isArray(state.paymentHistory)?state.paymentHistory:[];
 
@@ -97,8 +99,14 @@ function paymentAudit(state,slot,action,p){
   state.paymentHistory.push({slot,action,enabled:!!p.enabled,recipient:p.recipient||'',at:new Date().toISOString()});
   state.paymentHistory=state.paymentHistory.slice(-100);
 }
-function publicSettings(settings,payment,state){return {announcement:settings.announcement,rsvpOpen:settings.rsvpOpen,wishOpen:settings.wishOpen,albumMode:settings.albumMode,payment:publishedPayment(payment),payments:state?paymentSlots.map(slot=>({slot,...publishedPayment(paymentAt(state,slot))})).filter(p=>p.enabled):[]}}
+function publicSettings(settings,payment,state){return {announcement:settings.announcement,rsvpOpen:settings.rsvpOpen,wishOpen:settings.wishOpen,albumMode:settings.albumMode,receiptsOpen:state?.receiptsOpen===true,payment:publishedPayment(payment),payments:state?paymentSlots.map(slot=>({slot,...publishedPayment(paymentAt(state,slot))})).filter(p=>p.enabled):[]}}
 function publicGuest(r,state){return {name:r.name,maxGuests:r.maxGuests,rsvp:r.rsvp,count:r.count,wish:r.wish||'',tableName:state?.tables?.[r.tableId]?.name||''}}
+function receiptPath(id){return 'wedding/v4/gift-receipts/'+id+'.bin'}
+function receiptInfo(id,r,admin=false){
+  const visible={id,status:r.status,currency:r.currency,amount:r.amount,createdAt:r.createdAt,reviewedAt:r.reviewedAt||null};
+  return admin?{...visible,name:r.name,reference:r.reference||'',reviewNote:r.reviewNote||''}:visible;
+}
+function receiptList(state,token,admin=false){return Object.entries(state.receipts).filter(([,r])=>admin||r.token===token).map(([id,r])=>receiptInfo(id,r,admin)).sort((a,b)=>b.createdAt.localeCompare(a.createdAt))}
 function photoPath(id){return 'wedding/v4/guest-photos/'+id+'.bin'}
 function photoInfo(id,r){return {id,caption:r.caption,createdAt:r.createdAt,status:r.status}}
 function photosFor(state,token,includePending=false){return Object.entries(state.guestPhotos).filter(([,p])=>p.token===token&&(includePending||p.status==='ready')).map(([id,p])=>photoInfo(id,p)).sort((a,b)=>a.createdAt.localeCompare(b.createdAt))}
@@ -148,16 +156,16 @@ function createHandler({loadBlob,makeQR,env=process.env}={}){
       if(revision!==null)b={action:'paymentImage',revision};
     }
     if(typeof b==='string'){if(b.length>1500000)return res.status(413).json({error:'Request too large'});try{b=JSON.parse(b)}catch{return res.status(400).json({error:'Invalid request'})}}
-    if(!b||typeof b!=='object'||Array.isArray(b)||JSON.stringify(b).length>(['adminPayment','adminGuestPhotoAdd'].includes(b.action)?1500000:65536))return res.status(400).json({error:'Invalid request'});
+    if(!b||typeof b!=='object'||Array.isArray(b)||JSON.stringify(b).length>(['adminPayment','adminGuestPhotoAdd','guestReceiptAdd'].includes(b.action)?1500000:65536))return res.status(400).json({error:'Invalid request'});
     const action=b.action;
-    const admin=['adminList','adminCreate','adminDelete','adminSettings','adminQR','adminImport','adminEdit','adminTable','adminCheckIn','adminWishMeta','adminFinance','adminBudget','adminPayment','adminPaymentGet','adminGuestPhotoAdd','adminGuestPhotoRemove','adminGuestPhotoList','adminGuestPhotoImage'].includes(action);
+    const admin=['adminList','adminCreate','adminDelete','adminSettings','adminQR','adminImport','adminEdit','adminTable','adminCheckIn','adminWishMeta','adminFinance','adminBudget','adminPayment','adminPaymentGet','adminGuestPhotoAdd','adminGuestPhotoRemove','adminGuestPhotoList','adminGuestPhotoImage','adminReceiptSettings','adminReceiptImage','adminReceiptReview','adminReceiptReverse','adminReceiptList'].includes(action);
     if(admin&&!sameSecret((req.headers.authorization||'').replace(/^Bearer /,''),env.WEDDING_ADMIN_KEY))return res.status(401).json({error:'Admin authentication required'});
-    if(!admin&&!['settings','guest','rsvp','wish','paymentImage','guestPhotos','guestPhotoImage'].includes(action))return res.status(400).json({error:'Invalid action'});
-    if(['guest','rsvp','wish','adminDelete','adminQR','adminEdit','adminCheckIn','adminWishMeta','adminGuestPhotoAdd','adminGuestPhotoRemove','adminGuestPhotoList','adminGuestPhotoImage','guestPhotos','guestPhotoImage'].includes(action)&&!validToken(b.token))return res.status(400).json({error:'Invalid invitation'});
+    if(!admin&&!['settings','guest','rsvp','wish','paymentImage','guestPhotos','guestPhotoImage','guestReceiptAdd','guestReceiptList'].includes(action))return res.status(400).json({error:'Invalid action'});
+    if(['guest','rsvp','wish','adminDelete','adminQR','adminEdit','adminCheckIn','adminWishMeta','adminGuestPhotoAdd','adminGuestPhotoRemove','adminGuestPhotoList','adminGuestPhotoImage','guestPhotos','guestPhotoImage','guestReceiptAdd','guestReceiptList'].includes(action)&&!validToken(b.token))return res.status(400).json({error:'Invalid invitation'});
     try{
       const blob=await loadBlob();
       if(action==='settings'){const {state}=await readState(blob);return res.status(200).json({settings:publicSettings(state.settings,state.payment,state)})}
-      if(action==='adminList'){const {state}=await readState(blob);return res.status(200).json({guests:Object.entries(state.guests).map(([token,r])=>adminRecord(token,r)),settings:publicSettings(state.settings,state.payment,state),tables:Object.entries(state.tables).map(([id,r])=>({id,...r})),finance:Object.entries(state.finance).map(([id,r])=>({id,...r})),budget:state.budget,payment:state.payment,paymentHistory:state.paymentHistory,paymentSlots:paymentSlots.map(slot=>({slot,enabled:!!paymentAt(state,slot).enabled,configured:!!paymentAt(state,slot).image}))})}
+      if(action==='adminList'){const {state}=await readState(blob);return res.status(200).json({guests:Object.entries(state.guests).map(([token,r])=>adminRecord(token,r)),settings:publicSettings(state.settings,state.payment,state),tables:Object.entries(state.tables).map(([id,r])=>({id,...r})),finance:Object.entries(state.finance).map(([id,r])=>({id,...r})),budget:state.budget,payment:state.payment,paymentHistory:state.paymentHistory,receipts:receiptList(state,null,true),receiptsOpen:state.receiptsOpen,paymentSlots:paymentSlots.map(slot=>({slot,enabled:!!paymentAt(state,slot).enabled,configured:!!paymentAt(state,slot).image}))})}
 
       if(action==='paymentImage'){
         if(req.method!=='GET'||!validId(b.revision))throw failure(404,'Payment QR not available');
@@ -259,6 +267,94 @@ function createHandler({loadBlob,makeQR,env=process.env}={}){
         const deleted=await deletePhotoBlob(blob,b.id,env);
         return res.status(200).json({removed:b.id,storageDeleted:deleted});
       }
+
+      if(action==='adminReceiptSettings'){
+        if(typeof b.enabled!=='boolean')throw failure(400,'Invalid receipt settings');
+        await changeState(blob,state=>{state.receiptsOpen=b.enabled});
+        return res.status(200).json({receiptsOpen:b.enabled});
+      }
+      if(action==='adminReceiptList'||action==='guestReceiptList'){
+        const {state}=await readState(blob),isAdmin=action==='adminReceiptList';
+        if(!isAdmin&&!state.guests[b.token])throw failure(404,'Invitation not found');
+        return res.status(200).json({receipts:receiptList(state,b.token,isAdmin),receiptsOpen:state.receiptsOpen});
+      }
+      if(action==='guestReceiptAdd'){
+        if(!validId(b.id)||b.confirmed!==true||!currencies.includes(b.currency)||!safeMoney(b.amount)||b.amount===0)throw failure(400,'Invalid receipt details');
+        const {bytes,mime}=validPaymentImage(b.image),hash=crypto.createHash('sha256').update(bytes).digest('hex'),id=b.id;
+        const reserved=await changeState(blob,state=>{
+          const guest=state.guests[b.token];
+          if(!guest)throw failure(404,'Invitation not found');
+          const old=state.receipts[id];
+          if(old){
+            if(old.token!==b.token||old.hash!==hash||old.currency!==b.currency||old.amount!==b.amount)throw failure(409,'Receipt already submitted');
+            return old;
+          }
+          if(!state.receiptsOpen)throw failure(403,'Receipt submissions are closed');
+          const rows=Object.values(state.receipts);
+          if(rows.length>=500||rows.filter(r=>r.token===b.token).length>=5)throw failure(409,'Receipt limit reached');
+          if(rows.some(r=>r.hash===hash))throw failure(409,'Receipt already submitted');
+          const row={token:b.token,name:guest.name,currency:b.currency,amount:b.amount,mime,hash,status:'uploading',createdAt:new Date().toISOString(),reviewedAt:null};
+          state.receipts[id]=row;return row;
+        });
+        if(reserved.status!=='uploading')return res.status(200).json({receipt:receiptInfo(id,reserved)});
+        try{
+          await blob.put(receiptPath(id),bytes,{access:'private',token:env.BLOB_READ_WRITE_TOKEN,contentType:mime,addRandomSuffix:false,allowOverwrite:false});
+        }catch(error){
+          const existing=await blob.get(receiptPath(id),{access:'private',useCache:false,token:env.BLOB_READ_WRITE_TOKEN});
+          if(!existing||existing.statusCode!==200||!existing.stream)throw error;
+          const previous=Buffer.from(await new Response(existing.stream).arrayBuffer());
+          if(crypto.createHash('sha256').update(previous).digest('hex')!==hash)throw error;
+        }
+        const receipt=await changeState(blob,state=>{
+          const row=state.receipts[id];
+          if(!state.guests[b.token]||!row||row.token!==b.token||row.hash!==hash)throw failure(409,'Receipt changed; refresh first');
+          // A concurrent rejection cannot be undone by a late upload.
+          if(row.status==='uploading')row.status='pending';
+          return receiptInfo(id,row);
+        });
+        return res.status(201).json({receipt});
+      }
+      if(action==='adminReceiptImage'){
+        if(!validId(b.id))throw failure(404,'Receipt not available');
+        const {state}=await readState(blob),r=state.receipts[b.id];
+        if(!r||r.status==='uploading')throw failure(404,'Receipt not available');
+        const result=await blob.get(receiptPath(b.id),{access:'private',useCache:false,token:env.BLOB_READ_WRITE_TOKEN});
+        if(!result||result.statusCode!==200||!result.stream)throw failure(404,'Receipt not available');
+        const bytes=Buffer.from(await new Response(result.stream).arrayBuffer());
+        if(bytes.length>MAX_PAYMENT_BYTES||crypto.createHash('sha256').update(bytes).digest('hex')!==r.hash)throw failure(404,'Receipt not available');
+        return res.status(200).json({image:'data:'+r.mime+';base64,'+bytes.toString('base64')});
+      }
+      if(action==='adminReceiptReview'){
+        if(!validId(b.id)||!['approve','reject'].includes(b.decision)||b.confirmed!==true)throw failure(400,'Invalid receipt review');
+        const reference=clean(b.reference,100).normalize('NFKC').replace(/\s+/g,'').toUpperCase();
+        if(b.decision==='approve'&&(reference.length<4||!/^[A-Z0-9._:/-]+$/.test(reference)))throw failure(400,'Verified bank reference required');
+        const result=await changeState(blob,state=>{
+          const r=state.receipts[b.id];if(!r)throw failure(404,'Receipt not available');
+          if(b.decision==='approve'&&r.status==='approved'&&r.reference===reference)return {receipt:receiptInfo(b.id,r,true),entry:{id:b.id,...state.finance[b.id]}};
+          if(r.status!=='pending'&&!(b.decision==='reject'&&r.status==='uploading'))throw failure(409,'Receipt changed; refresh first');
+          if(b.decision==='approve'){
+            if(Object.entries(state.receipts).some(([id,x])=>id!==b.id&&x.reference===reference&&['approved','reversed'].includes(x.status)))throw failure(409,'Bank reference already used');
+            if(state.finance[b.id]||Object.keys(state.finance).length>=2000)throw failure(409,'Finance entry limit reached');
+            const entry={label:'Wedding gift - '+r.name,type:'gift',currency:r.currency,amount:r.amount,createdAt:new Date().toISOString(),receiptId:b.id};
+            state.finance[b.id]=entry;r.status='approved';r.reference=reference;r.reviewedAt=entry.createdAt;r.reviewNote='';
+            return {receipt:receiptInfo(b.id,r,true),entry:{id:b.id,...entry}};
+          }
+          r.status='rejected';r.reviewedAt=new Date().toISOString();r.reviewNote=clean(b.note,200);
+          return {receipt:receiptInfo(b.id,r,true)};
+        });
+        return res.status(200).json(result);
+      }
+      if(action==='adminReceiptReverse'){
+        if(!validId(b.id)||b.confirmed!==true||!clean(b.note,200))throw failure(400,'Invalid receipt reversal');
+        const receipt=await changeState(blob,state=>{
+          const r=state.receipts[b.id];if(!r)throw failure(404,'Receipt not available');
+          if(r.status==='reversed')return receiptInfo(b.id,r,true);
+          if(r.status!=='approved'||state.finance[b.id]?.receiptId!==b.id)throw failure(409,'Receipt changed; refresh first');
+          delete state.finance[b.id];r.status='reversed';r.reviewedAt=new Date().toISOString();r.reviewNote=clean(b.note,200);
+          return receiptInfo(b.id,r,true);
+        });
+        return res.status(200).json({receipt,removed:b.id});
+      }
       if(action==='adminQR'){
         const {state}=await readState(blob);
         if(!state.guests[b.token])throw failure(404,'Invitation not found');
@@ -343,7 +439,7 @@ function createHandler({loadBlob,makeQR,env=process.env}={}){
       if(action==='adminFinance'){
         if(b.remove===true){
           if(!validId(b.id))throw failure(400,'Invalid finance entry');
-          await changeState(blob,state=>{delete state.finance[b.id]});
+          await changeState(blob,state=>{if(state.finance[b.id]?.receiptId)throw failure(409,'Reverse verified receipt instead');delete state.finance[b.id]});
           return res.status(200).json({removed:b.id});
         }
         const label=clean(b.label,120),type=b.type,currency=b.currency,amount=b.amount;
