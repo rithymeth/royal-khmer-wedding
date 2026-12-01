@@ -1771,34 +1771,37 @@ function v15Clear(){if(reduced||document.hidden)v15Pool.replaceChildren()};$$('[
   let running=false;
   rows.forEach(row=>{
     row.style.opacity='0';
-    row.style.transform='translateY(18px) scale(.975)';
-    row.querySelectorAll('.event-time,b').forEach(node=>{node.style.opacity='0';node.style.transform='translateY(7px)'});
+    row.style.transform='translateY(14px)';
   });
   const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+  function showRow(row,delay){
+    const cardMotion=row.animate([
+      {opacity:0,transform:'translateY(14px)'},
+      {opacity:1,transform:'translateY(0)'}
+    ],{duration:380,delay,easing:'cubic-bezier(.2,.7,.25,1)',fill:'both'});
+    return cardMotion.finished.then(()=>{
+      row.style.opacity='1';
+      row.style.transform='none';
+      cardMotion.cancel();
+    }).catch(()=>{
+      row.style.opacity='1';
+      row.style.transform='none';
+    });
+  }
   const observer=new IntersectionObserver(entries=>{
     entries.filter(entry=>entry.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top).forEach(entry=>{observer.unobserve(entry.target);queue.push(entry.target)});
     revealNext();
-  },{threshold:.28,rootMargin:'0px 0px -8% 0px'});
+  },{threshold:.12,rootMargin:'0px 0px -4% 0px'});
   rows.forEach(row=>observer.observe(row));
   async function revealNext(){
     if(running)return;
     running=true;
     while(queue.length){
-      const row=queue.shift();
-      const cardMotion=row.animate([
-        {opacity:0,transform:'translateY(18px) scale(.975)'},
-        {opacity:1,transform:'translateY(0) scale(1)'}
-      ],{duration:520,easing:'cubic-bezier(.2,.7,.25,1)',fill:'both'});
-      await cardMotion.finished.catch(()=>{});
-      row.style.opacity='1';row.style.transform='none';cardMotion.cancel();
-      await wait(90);
-      for(const node of row.querySelectorAll('.event-time,b')){
-        const motion=node.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:380,easing:'cubic-bezier(.2,.7,.25,1)',fill:'both'});
-        await motion.finished.catch(()=>{});
-        node.style.opacity='1';node.style.transform='none';motion.cancel();
-        await wait(110);
-      }
-      await wait(110);
+      // Fast scroll can queue many cards — reveal them as a short staggered batch
+      // so the programme never sits blank for long.
+      const batch=queue.splice(0,queue.length);
+      await Promise.all(batch.map((row,i)=>showRow(row,Math.min(i*70,280))));
+      if(queue.length)await wait(40);
     }
     running=false;
   }
