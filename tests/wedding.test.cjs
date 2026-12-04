@@ -334,6 +334,9 @@ test('dashboard UI sign-in, guest creation, filters, payment slot refresh, staff
  let copied='';
  Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async value=>{copied=value}},configurable:true});
  w.confirm=()=>true;w.prompt=()=>null;
+ // This isolated UI harness must not schedule navigation outside its DOM.
+ doc.addEventListener('click',e=>{if(e.target.closest?.('a[href]'))e.preventDefault()},true);
+ w.HTMLAnchorElement.prototype.click=function(){this.dispatchEvent(new w.MouseEvent('click',{bubbles:true,cancelable:true}))};
  w.fetch=async(url,opts={})=>{
   const auth=opts.headers?.Authorization?.replace(/^Bearer /,'')||false;
   const {action,...fields}=JSON.parse(opts.body||'{}');
@@ -369,5 +372,21 @@ test('dashboard UI sign-in, guest creation, filters, payment slot refresh, staff
   assert.equal($('paymentRecipient').value,'Unsaved draft');
   $('logout').click();
   assert.equal($('dashboard').hidden,true);assert.equal($('key').value,'');assert.equal($('staffList').textContent.includes('Test reception staff'),false);assert.equal($('guests').textContent.includes('UI Test Guest'),false);
- }finally{w.close()}
+ }finally{
+  // Let queued DOM events finish before destroying the virtual window.
+  await new Promise(resolve=>setTimeout(resolve,100));
+  w.close();
+ }
+});
+
+test('closing portrait references a deployed verified image',()=>{
+ const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),root=path.join(__dirname,'..');
+ const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),css=fs.readFileSync(path.join(root,'footer-photo.css'),'utf8');
+ const bytes=fs.readFileSync(path.join(root,'photos','thank-you-portrait.webp'));
+ assert.ok(html.includes('id="thankYouFooter"'));
+ assert.ok(html.includes('href="footer-photo.css?v=2"'));
+ assert.ok(css.includes('url("photos/thank-you-portrait.webp")'));
+ assert.equal(bytes.subarray(0,4).toString(),'RIFF');
+ assert.equal(bytes.subarray(8,12).toString(),'WEBP');
+ assert.equal(crypto.createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),'84050fc5f15e68a7309923e176abbcff632fbe5f');
 });

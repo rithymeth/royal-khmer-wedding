@@ -1,1 +1,17 @@
-/* Generated from a verified gallery portrait during build. */
+/* Closing portrait: supplied wedding photograph, with readable overlay. */
+#thankYouFooter.footer-portrait{
+ position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;
+ min-height:clamp(680px,150vw,850px);margin:24px auto 0;padding:28px 16px 26px;
+ border-radius:18px;border:1px solid #caa36066;overflow:hidden;
+ background-color:#240914;
+ background-image:linear-gradient(180deg,rgba(27,8,15,.78) 0%,rgba(36,10,20,.55) 24%,rgba(14,7,11,.05) 46%,rgba(12,6,9,.02) 65%,rgba(35,9,20,.42) 82%,rgba(38,10,22,.88) 100%),url("photos/thank-you-portrait.webp");
+ background-position:center,center 58%;background-repeat:no-repeat;background-size:cover,cover;
+ box-shadow:0 12px 36px #17040d70;text-shadow:0 2px 6px #16070c,0 0 14px #140910;
+}
+#thankYouFooter.footer-portrait>h2,#thankYouFooter.footer-portrait>.names,#thankYouFooter.footer-portrait>p{max-width:100%;color:#fff7e6}
+#thankYouFooter.footer-portrait>.names{font-size:clamp(21px,5vw,29px);line-height:1.85;margin:8px 0 18px}
+#thankYouFooter.footer-portrait #share{margin-top:auto;min-height:48px;background:#32101dde;border-color:#ecd39c!important;box-shadow:0 3px 16px #10070c80}
+#thankYouFooter.footer-portrait #replayIntro{min-height:44px;background:#2d0d1be6}
+#thankYouFooter.footer-portrait .share-link:not(.hidden){background:#fffdf8;color:#481729;max-width:100%}
+#thankYouFooter.footer-portrait .heading-flourish{color:#edcd83}
+@media(max-width:370px){#thankYouFooter.footer-portrait{padding:24px 10px;min-height:650px}#thankYouFooter.footer-portrait>.names{font-size:21px}}
