@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "buildCommand": "npm test",
+  "buildCommand": "npm test && npm run build:footer",
   "installCommand": "npm install --no-audit --no-fund",
   "outputDirectory": ".",
   "headers": [

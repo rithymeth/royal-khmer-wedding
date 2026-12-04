@@ -8,6 +8,11 @@
   },
   "scripts": {
     "test": "node --test tests/wedding.test.cjs",
-    "test:production": "node scripts/smoke-production.cjs"
+    "test:production": "node scripts/smoke-production.cjs",
+    "build:footer": "node scripts/resolve-footer-photo.cjs"
+  },
+  "devDependencies": {
+    "sharp": "0.35.6",
+    "jsdom": "26.1.0"
   }
 }

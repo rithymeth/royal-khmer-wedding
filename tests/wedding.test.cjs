@@ -317,7 +317,57 @@ test('couple name uses a valid Khmer register shifter and guest pen keeps intact
  assert.ok(html.includes('id="guestWriting"'));
  assert.ok(html.includes('id="guest" lang="km"'));
  assert.ok(html.includes('class="guest-ink-pen"'));
- assert.ok(html.includes('function stopGuestInk()'));
+ assert.match(html,/function stopGuestInk\([^)]*\)/);
+ assert.ok(html.includes('class="guest-writing ink-pending" id="guestWriting"'));
+ const transition=html.indexOf("wrap.classList.add(multipleLines?'ink-long':'ink-writing')");
+ assert.ok(transition>=0&&html.indexOf("wrap.classList.remove('ink-pending')",transition)>transition);
  assert.ok(html.includes('setGuest(record.name,record.displayName)'));
  assert.ok(html.includes("classList.add(multipleLines?'ink-long':'ink-writing')"));
+});
+
+test('dashboard UI sign-in, guest creation, filters, payment slot refresh, staff refresh and sign-out',async()=>{
+ const fs=require('node:fs'),path=require('node:path'),{JSDOM}=require('jsdom');
+ const source=fs.readFileSync(path.join(__dirname,'..','admin.html'),'utf8');
+ const scripts=[...source.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+ const dom=new JSDOM(source.replace(/<style>[\s\S]*?<\/style>/g,''),{url:'https://royal-khmer-wedding.vercel.app/admin.html',runScripts:'outside-only'});
+ const w=dom.window,doc=w.document,$=id=>doc.getElementById(id),api=harness();
+ let copied='';
+ Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async value=>{copied=value}},configurable:true});
+ w.confirm=()=>true;w.prompt=()=>null;
+ w.fetch=async(url,opts={})=>{
+  const auth=opts.headers?.Authorization?.replace(/^Bearer /,'')||false;
+  const {action,...fields}=JSON.parse(opts.body||'{}');
+  const res=await api(action||'settings',fields,auth,opts.method||'GET',String(url));
+  return {ok:res.code>=200&&res.code<300,status:res.code,json:async()=>res.data};
+ };
+ const wait=async(fn,label)=>{for(let i=0;i<100;i++){if(fn())return;await new Promise(r=>setTimeout(r,15))}throw Error('UI did not complete: '+label+'; status: '+$('status').textContent)};
+ const emit=(id,type)=>$(id).dispatchEvent(new w.Event(type,{bubbles:true,cancelable:true}));
+ try{
+  for(const script of scripts)w.eval(script[1]);
+  $('langEn').click();
+  $('key').value=env.WEDDING_ADMIN_KEY;emit('loginForm','submit');
+  await wait(()=>!$('dashboard').hidden,'login');
+  $('name').value='UI Test Guest';$('guestCategory').value='family';$('guestGender').value='female';$('limit').value='2';emit('guestGender','change');
+  assert.match($('createNamePreview').textContent,/លោកស្រី UI Test Guest/);
+  emit('createGuest','submit');
+  await wait(()=>$('guests').textContent.includes('UI Test Guest')&&!$('createButton').disabled,'create guest');
+  const row=(await api('adminList',{},true)).data.guests[0];
+  assert.equal(row.category,'family');assert.equal(row.gender,'female');assert.match(copied,/\?i=[a-f0-9]{48}$/);
+  $('genderFilter').value='male';emit('genderFilter','change');assert.equal($('guests').textContent.includes('UI Test Guest'),false);
+  $('genderFilter').value='female';emit('genderFilter','change');assert.ok($('guests').textContent.includes('UI Test Guest'));
+  $('paySlot').value='USD';emit('paySlot','change');
+  await wait(()=>$('paymentCurrency').value==='USD'&&!$('paySlot').disabled,'USD selection');
+  const qr=await require('qrcode').toDataURL('TEST ONLY', {width:240});
+  const saved=await api('adminPayment',{slot:'USD',expectedRevision:null,enabled:false,image:qr,recipient:'Updated test payee',bank:'Test bank',currency:'USD',confirmed:false},true);
+  assert.equal(saved.code,200);
+  const staff=await api('adminStaffCreate',{name:'Test reception staff'},true);assert.equal(staff.code,201);
+  $('refresh').click();await wait(()=>!$('refresh').disabled,'refresh');
+  assert.equal($('paymentRecipient').value,'Updated test payee');
+  assert.ok($('staffList').textContent.includes('Test reception staff'));
+  $('paymentRecipient').value='Unsaved draft';emit('paymentRecipient','input');
+  $('refresh').click();await wait(()=>!$('refresh').disabled,'refresh with draft');
+  assert.equal($('paymentRecipient').value,'Unsaved draft');
+  $('logout').click();
+  assert.equal($('dashboard').hidden,true);assert.equal($('key').value,'');assert.equal($('staffList').textContent.includes('Test reception staff'),false);assert.equal($('guests').textContent.includes('UI Test Guest'),false);
+ }finally{w.close()}
 });
